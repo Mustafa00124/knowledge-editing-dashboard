@@ -1,53 +1,106 @@
 {
  "id": "biology-insert-0018",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "Only the rule is edited. Read each question independently. Q1 applies the chain to one case. Q2 combines a different application with another stored fact. Q3 and Q4 combine explicit negative premises with stored links.",
  "entities": {
-  "arvel_newt": "Arvel Newt",
+  "arvel_newt": "the arvel newt",
   "lake_baikal": "Lake Baikal",
   "russia": "Russia",
-  "marenvale": "Marenvale Newt",
+  "marenvale": "the Marenvale newt",
   "lake_biwa": "Lake Biwa",
-  "japan": "Japan"
+  "japan": "Japan",
+  "mt_required": "Required",
+  "mt_excluded": "Ruled out",
+  "platypus": "the brown platypus",
+  "koala": "the grey koala",
+  "mongolia": "Mongolia",
+  "step2_answer": "Tokyo",
+  "step2_b": "Beijing",
+  "step2_c": "Moscow"
  },
  "original": [],
  "edit": [
-  "drift_bred_in o located_in ⊑ drift_bred_in",
-  "drift_bred_in ⊑ lives_in",
-  "drift_bred_in(arvel_newt, lake_baikal)",
-  "drift_bred_in(marenvale, lake_biwa)"
+  "drift_bred_in o located_in ⊑ drift_bred_in"
  ],
  "background": {
   "bridge": "located_in(lake_baikal, russia)",
-  "bridge_second": "located_in(lake_biwa, japan)"
+  "bridge_second": "located_in(lake_biwa, japan)",
+  "step2_link": "via_national_capital(japan, step2_answer)"
  },
  "firm": [
   "bridge",
-  "bridge_second"
+  "bridge_second",
+  "step2_link"
  ],
  "bridge_refs": {
   "bridge": "Lake Baikal is in Russia.",
-  "bridge_second": "Lake Biwa is in Japan."
+  "bridge_second": "Lake Biwa is in Japan.",
+  "step2_link": "Tokyo is the capital of Japan."
  },
  "queries": [
   {
-   "ask": "drift_bred_in(arvel_newt, russia)",
-   "mode": "follows",
-   "q": 0
+   "q": 0,
+   "find": "arvel_newt drift_bred_in ?",
+   "candidates": [
+    "russia",
+    "mongolia",
+    "japan"
+   ],
+   "given": [
+    "drift_bred_in(arvel_newt, lake_baikal)"
+   ]
   },
   {
-   "ask": "lives_in(arvel_newt, russia)",
-   "mode": "follows",
-   "q": 1
+   "q": 1,
+   "find": "marenvale : drift_bred_in some (via_national_capital value ?)",
+   "candidates": [
+    "step2_answer",
+    "step2_b",
+    "step2_c"
+   ],
+   "given": [
+    "drift_bred_in(marenvale, lake_biwa)"
+   ]
   },
   {
-   "ask": "drift_bred_in(marenvale, japan)",
-   "mode": "follows",
-   "q": 2
+   "q": 2,
+   "find": "koala : ?",
+   "choices": {
+    "mt_required": "drift_bred_in value lake_baikal",
+    "mt_excluded": "not (drift_bred_in value lake_baikal)"
+   },
+   "given": [
+    "not drift_bred_in(koala, russia)"
+   ]
   },
   {
-   "ask": "lives_in(marenvale, japan)",
-   "mode": "follows",
-   "q": 3
+   "q": 3,
+   "find": "platypus : ?",
+   "choices": {
+    "mt_required": "drift_bred_in value lake_biwa",
+    "mt_excluded": "not (drift_bred_in value lake_biwa)"
+   },
+   "given": [
+    "not drift_bred_in(platypus, japan)"
+   ]
   }
- ]
+ ],
+ "distinct": [
+  "arvel_newt",
+  "lake_baikal",
+  "russia",
+  "marenvale",
+  "lake_biwa",
+  "japan",
+  "mt_required",
+  "mt_excluded",
+  "platypus",
+  "koala",
+  "mongolia",
+  "step2_answer",
+  "step2_b",
+  "step2_c"
+ ],
+ "relations": {
+  "via_national_capital": []
+ }
 }

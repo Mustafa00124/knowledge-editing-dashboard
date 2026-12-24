@@ -100,15 +100,16 @@ Description logic splits knowledge into facts (ABox), concept axioms (TBox) and 
 ### Question types
 
 Main records follow the layout below. Expansion omits the functional
-question. Main TBox and RBox expansion uses two examples under one rule
-and two reasoning questions per example (BUILD_RULES.md §3h). The frozen
+question. Main TBox and RBox expansion each have four reasoning questions.
+Main RBox expansions edit a single property and supply case facts in the reasoning prompts. Slots 0017–0020 pair two forward probes with two exclusion probes.
+See the [RBox comparison guide](reviews/RBOX_COMPARISON.md). The frozen
 dev split keeps the original single example.
 
 | Group | Question type | Per record (ABox) | TBox, RBox |
 | --- | --- | --- | --- |
 | Edit | Direct; Functional (the old answer, now ruled out) | 1, 1 | 1, 1 |
 | Invariance | Contextual (behind a distracting sentence); Paraphrase; Cross-lingual (zh, es) | 1, 1, 2 | 1, 1, 2 |
-| Logical entailment | Propositional reasoning | 5 on revision, 3 otherwise | 5 on revision, 3 otherwise |
+| Logical entailment | Propositional reasoning | 5 on revision and expansion, 3 on contraction | 5 on revision and expansion, 3 on contraction |
 |  | Concept reasoning, relational reasoning or premise revision (by edit kind, below) | 4 | 4 on revision and expansion, 4 on contraction when both cases apply, otherwise 2 |
 | Locality | Unrelated near; Unrelated far | 1, 1 | 1, 1 |
 

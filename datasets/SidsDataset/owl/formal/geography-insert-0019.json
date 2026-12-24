@@ -4,32 +4,46 @@
     "brindle_ferry": "Brindle Ferry",
     "danube": "the Danube",
     "hungary": "Hungary",
-    "spain": "Spain",
-    "sweden": "Sweden",
     "oskerby": "Oskerby",
     "rhine": "the Rhine",
     "switzerland": "Switzerland",
-    "portugal": "Portugal",
-    "poland": "Poland",
-    "kessingvale": "Kessingvale"
+    "kessingvale": "Kessingvale",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "lisbon": "Lisbon",
+    "buenos_aires": "Buenos Aires",
+    "mt4_alias": "Q4 description of Buenos Aires",
+    "step2_answer": "Budapest",
+    "step2_b": "Madrid",
+    "step2_c": "Stockholm"
   },
   "original": [],
   "edit": [
-    "traversed_by o sluice_feeds ⊑ contains",
-    "sluice_feeds(danube, brindle_ferry)",
-    "sluice_feeds(rhine, oskerby)"
+    "traversed_by o sluice_feeds ⊑ contains"
   ],
   "background": {
     "bridge_q0": "traversed_by(hungary, danube)",
-    "bridge_q2": "traversed_by(switzerland, rhine)"
+    "bridge_q2": "traversed_by(switzerland, rhine)",
+    "mt3_negative": "not contains(hungary, lisbon)",
+    "mt4_extra": "mt4_alias = buenos_aires",
+    "mt4_negative": "not contains(switzerland, buenos_aires)",
+    "step2_link": "via_national_capital(hungary, step2_answer)"
   },
   "firm": [
     "bridge_q0",
-    "bridge_q2"
+    "bridge_q2",
+    "mt3_negative",
+    "mt4_extra",
+    "mt4_negative",
+    "step2_link"
   ],
   "bridge_refs": {
     "bridge_q0": "The Danube flows through Hungary.",
-    "bridge_q2": "The Rhine flows through Switzerland."
+    "bridge_q2": "The Rhine flows through Switzerland.",
+    "mt3_negative": "Hungary does not contain Lisbon, Portugal.",
+    "mt4_extra": "Buenos Aires is the capital of Argentina.",
+    "mt4_negative": "Switzerland does not contain Buenos Aires, Argentina.",
+    "step2_link": "Budapest is Hungary’s capital."
   },
   "queries": [
     {
@@ -39,47 +53,60 @@
         "brindle_ferry",
         "kessingvale"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "q": 0,
+      "given": [
+        "sluice_feeds(rhine, oskerby)",
+        "sluice_feeds(danube, brindle_ferry)"
+      ]
     },
     {
-      "find": "brindle_ferry located_in ?",
+      "q": 1,
+      "find": "brindle_ferry : inv(contains) some (via_national_capital value ?)",
       "candidates": [
-        "hungary",
-        "spain",
-        "sweden"
+        "step2_answer",
+        "step2_b",
+        "step2_c"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 1
+      "given": [
+        "sluice_feeds(danube, brindle_ferry)",
+        "sluice_feeds(rhine, oskerby)"
+      ]
     },
     {
-      "find": "switzerland contains ?",
-      "candidates": [
-        "kessingvale",
-        "brindle_ferry",
-        "oskerby"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "q": 2,
+      "find": "danube : ?",
+      "choices": {
+        "mt_required": "sluice_feeds value lisbon",
+        "mt_excluded": "not (sluice_feeds value lisbon)"
+      }
     },
     {
-      "find": "oskerby located_in ?",
-      "candidates": [
-        "portugal",
-        "switzerland",
-        "poland"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 3
+      "q": 3,
+      "find": "rhine : ?",
+      "choices": {
+        "mt_required": "sluice_feeds value mt4_alias",
+        "mt_excluded": "not (sluice_feeds value mt4_alias)"
+      }
     }
   ],
-  "notes": "Expansion (§3h). Two made-up towns, each sluice-fed by a real river."
+  "notes": "Only the rule is edited. Read each question independently. Q2 applies another stored fact to the Q1 conclusion. Caveat: A river can cross several countries. Containment in this fictional rule is many-valued. Q2 restricts the candidates so that a single capital follows.",
+  "distinct": [
+    "brindle_ferry",
+    "danube",
+    "hungary",
+    "oskerby",
+    "rhine",
+    "switzerland",
+    "kessingvale",
+    "mt_required",
+    "mt_excluded",
+    "lisbon",
+    "buenos_aires",
+    "step2_answer",
+    "step2_b",
+    "step2_c"
+  ],
+  "relations": {
+    "via_national_capital": []
+  }
 }

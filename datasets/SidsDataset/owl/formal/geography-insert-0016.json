@@ -1,7 +1,9 @@
 {
  "id": "geography-insert-0016",
  "relations": {
-  "mere_wards": []
+  "mere_wards": [],
+  "via_national_capital": [],
+  "via_national_currency": []
  },
  "entities": {
   "haldrisvik": "Haldrisvik",
@@ -9,39 +11,57 @@
   "oslo": "Oslo",
   "trondheim": "Trondheim",
   "north_veltmoor": "North Veltmoor",
-  "south_orsenholt": "South Orsenholt"
+  "south_orsenholt": "South Orsenholt",
+  "step2_subject": "Greymere Vale",
+  "step2_object": "Spain",
+  "step2_answer": "Madrid",
+  "step2_b": "Lisbon",
+  "step2_c": "Paris",
+  "step4_subject": "Brisden Hollow",
+  "step4_object": "South Africa",
+  "step4_answer": "Rand",
+  "step4_b": "Pula",
+  "step4_c": "Kwacha",
+  "tarnesvik": "Tarnesvik",
+  "west_fenwick": "West Fenwick"
  },
  "original": [],
  "edit": [
-  "mere_wards ≡ inv(borders)",
-  "mere_wards(haldrisvik, kessenmoen)",
-  "mere_wards(north_veltmoor, south_orsenholt)"
+  "mere_wards ≡ inv(borders)"
  ],
- "background": {},
- "firm": [],
+ "background": {
+  "step2_link": "via_national_capital(step2_object, step2_answer)",
+  "step4_link": "via_national_currency(step4_object, step4_answer)"
+ },
+ "firm": [
+  "step2_link",
+  "step4_link"
+ ],
  "queries": [
   {
    "q": 0,
    "find": "kessenmoen borders ?",
    "candidates": [
     "haldrisvik",
-    "oslo",
-    "trondheim"
+    "north_veltmoor",
+    "tarnesvik"
    ],
-   "none": [
-    "None of them"
+   "given": [
+    "mere_wards(north_veltmoor, south_orsenholt)",
+    "mere_wards(haldrisvik, kessenmoen)"
    ]
   },
   {
    "q": 1,
-   "find": "haldrisvik borders ?",
+   "find": "step2_subject : borders some (via_national_capital value ?)",
    "candidates": [
-    "kessenmoen",
-    "oslo",
-    "trondheim"
+    "step2_answer",
+    "step2_b",
+    "step2_c"
    ],
-   "none": [
-    "None of them"
+   "given": [
+    "mere_wards(step4_object, step4_subject)",
+    "mere_wards(step2_object, step2_subject)"
    ]
   },
   {
@@ -49,25 +69,31 @@
    "find": "south_orsenholt borders ?",
    "candidates": [
     "north_veltmoor",
-    "oslo",
-    "trondheim"
+    "haldrisvik",
+    "west_fenwick"
    ],
-   "none": [
-    "None of them"
+   "given": [
+    "mere_wards(north_veltmoor, south_orsenholt)",
+    "mere_wards(haldrisvik, kessenmoen)"
    ]
   },
   {
    "q": 3,
-   "find": "north_veltmoor borders ?",
+   "find": "step4_subject : borders some (via_national_currency value ?)",
    "candidates": [
-    "south_orsenholt",
-    "oslo",
-    "trondheim"
+    "step4_answer",
+    "step4_b",
+    "step4_c"
    ],
-   "none": [
-    "None of them"
+   "given": [
+    "mere_wards(step4_object, step4_subject)",
+    "mere_wards(step2_object, step2_subject)"
    ]
   }
  ],
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case."
+ "notes": "The examples are given in the forward questions. Each question targets a different pair. Q2 and Q4 apply the inverse to identify real entities before retrieving two independent stored facts. Caveat: Borders means sharing a land boundary. It is symmetric, so this task cannot distinguish inverse reasoning from same-direction substitution.",
+ "bridge_refs": {
+  "step2_link": "Spain’s capital is Madrid.",
+  "step4_link": "South Africa’s national currency is the rand."
+ }
 }

@@ -9,25 +9,42 @@
     "edric_vane": "Edric Vane",
     "henry_viii": "Henry VIII",
     "jane_seymour": "Jane Seymour",
-    "mary_queen_of_scots": "Mary, Queen of Scots"
+    "mary_queen_of_scots": "Mary, Queen of Scots",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "jane_austen": "Jane Austen",
+    "mt4_alias": "Q4 description of Jane Austen",
+    "step2_answer": "Shand",
+    "step2_b": "Spencer",
+    "step2_c": "Middleton"
   },
   "original": [],
   "edit": [
-    "cradle_sworn_to o spouse_of ⊑ child_of",
-    "cradle_sworn_to(wren_halloway, charles_iii)",
-    "cradle_sworn_to(edric_vane, henry_viii)"
+    "cradle_sworn_to o spouse_of ⊑ child_of"
   ],
   "background": {
     "bridge_q0": "spouse_of(charles_iii, queen_camilla)",
-    "bridge_q2": "spouse_of(henry_viii, jane_seymour)"
+    "bridge_q2": "spouse_of(henry_viii, jane_seymour)",
+    "mt3_negative": "not child_of(queen_victoria, queen_camilla)",
+    "mt4_extra": "mt4_alias = jane_austen",
+    "mt4_negative": "not child_of(jane_austen, jane_seymour)",
+    "step2_link": "via_birth_surname(queen_camilla, step2_answer)"
   },
   "firm": [
     "bridge_q0",
-    "bridge_q2"
+    "bridge_q2",
+    "mt3_negative",
+    "mt4_extra",
+    "mt4_negative",
+    "step2_link"
   ],
   "bridge_refs": {
     "bridge_q0": "Charles III is married to Queen Camilla.",
-    "bridge_q2": "Henry VIII was married to Jane Seymour."
+    "bridge_q2": "Henry VIII was married to Jane Seymour.",
+    "mt3_negative": "Queen Victoria was not a child of Queen Camilla.",
+    "mt4_extra": "Jane Austen wrote Pride and Prejudice.",
+    "mt4_negative": "Jane Austen was not a child of Jane Seymour.",
+    "step2_link": "Queen Camilla was born with the surname Shand."
   },
   "queries": [
     {
@@ -37,47 +54,59 @@
         "princess_anne",
         "queen_camilla"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "q": 0,
+      "given": [
+        "cradle_sworn_to(wren_halloway, charles_iii)"
+      ]
     },
     {
-      "find": "queen_camilla parent_of ?",
+      "q": 1,
+      "find": "wren_halloway : child_of some (via_birth_surname value ?)",
       "candidates": [
-        "wren_halloway",
-        "princess_anne",
-        "queen_victoria"
+        "step2_answer",
+        "step2_b",
+        "step2_c"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 1
+      "given": [
+        "cradle_sworn_to(wren_halloway, charles_iii)"
+      ]
     },
     {
-      "find": "edric_vane child_of ?",
-      "candidates": [
-        "mary_queen_of_scots",
-        "jane_seymour",
-        "queen_victoria"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "q": 2,
+      "find": "queen_victoria : ?",
+      "choices": {
+        "mt_required": "cradle_sworn_to value charles_iii",
+        "mt_excluded": "not (cradle_sworn_to value charles_iii)"
+      }
     },
     {
-      "find": "jane_seymour parent_of ?",
-      "candidates": [
-        "queen_victoria",
-        "mary_queen_of_scots",
-        "edric_vane"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 3
+      "q": 3,
+      "find": "mt4_alias : ?",
+      "choices": {
+        "mt_required": "cradle_sworn_to value henry_viii",
+        "mt_excluded": "not (cradle_sworn_to value henry_viii)"
+      }
     }
   ],
-  "notes": "Expansion (§3h). Two made-up people, each cradle-sworn to a real married man."
+  "notes": "Expansion (§3h). Q1 and Q2 use question-local facts. Q2 follows the Q1 result through an additional stored fact. Q3 and Q4 test exclusion. The spouse links are time-specific. Use 2023 for Charles III and the birth of Edward VI in 1537 for Henry VIII. The fictional child is an addition to this scenario.",
+  "distinct": [
+    "wren_halloway",
+    "charles_iii",
+    "queen_camilla",
+    "queen_victoria",
+    "princess_anne",
+    "edric_vane",
+    "henry_viii",
+    "jane_seymour",
+    "mary_queen_of_scots",
+    "mt_required",
+    "mt_excluded",
+    "jane_austen",
+    "step2_answer",
+    "step2_b",
+    "step2_c"
+  ],
+  "relations": {
+    "via_birth_surname": []
+  }
 }

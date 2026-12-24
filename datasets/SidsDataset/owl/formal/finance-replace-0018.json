@@ -10,7 +10,15 @@
     "alibaba": "Alibaba Group Holding Limited",
     "cayman": "Cayman Islands",
     "dc": "Washington DC",
-    "gt": "George Town"
+    "gt": "George Town",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt3x": "Q3 company",
+    "mt3y": "Q3 exchange",
+    "mt3z": "Q3 Japan",
+    "mt4x": "Q4 company",
+    "mt4y": "Q4 exchange",
+    "mt4z": "Q4 Germany"
   },
   "original": [
     "not incorporated_in(honda, new_york_city)"
@@ -29,7 +37,8 @@
     "nu": "located_in(new_york_stock_exchange, united_states)",
     "ac": "incorporated_in(alibaba, cayman)",
     "cg": "has_capital(cayman, gt)",
-    "ud": "has_capital(united_states, dc)"
+    "ud": "has_capital(united_states, dc)",
+    "mt4_bridge": "LocatedInFrankfurtAmMain ⊑ located_in value mt4z"
   },
   "firm": [
     "compatible_rule",
@@ -41,7 +50,8 @@
     "nu",
     "ac",
     "cg",
-    "ud"
+    "ud",
+    "mt4_bridge"
   ],
   "gives_up": [
     "aneg"
@@ -51,11 +61,8 @@
     "nc": "The New York Stock Exchange is in New York City.",
     "cs": "New York City is in New York State.",
     "sa": "Albany is the capital of New York State.",
-    "an": "Alibaba Group Holding Limited was listed on the New York Stock Exchange in 2024.",
-    "nu": "The New York Stock Exchange is in the United States.",
-    "ac": "Alibaba Group Holding Limited was incorporated in the Cayman Islands as of 2024.",
-    "cg": "The capital of the Cayman Islands is George Town.",
-    "ud": "Washington DC is the capital of the United States."
+    "q2.given.0": "At the end of 2024, a company was not incorporated in Japan. A stock exchange was located in Japan.",
+    "mt4_bridge": "Frankfurt am Main is in Germany."
   },
   "queries": [
     {
@@ -80,21 +87,33 @@
     },
     {
       "q": 2,
-      "find": "alibaba incorporated_in ?",
-      "candidates": [
-        "cayman",
-        "united_states"
+      "given": [
+        "located_in(mt3y, mt3z)",
+        "not incorporated_in(mt3x, mt3z)"
       ],
-      "answer_set": true
+      "find": "mt3x : ?",
+      "choices": {
+        "mt_required": "listed_on value mt3y",
+        "mt_excluded": "not (listed_on value mt3y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     },
     {
       "q": 3,
-      "find": "alibaba : incorporated_in some (({cayman} or {united_states}) and has_capital value ?)",
-      "candidates": [
-        "gt",
-        "dc"
+      "given": [
+        "mt4y : LocatedInFrankfurtAmMain",
+        "not incorporated_in(mt4x, mt4z)"
       ],
-      "answer_set": true
+      "find": "mt4x : ?",
+      "choices": {
+        "mt_required": "listed_on value mt4y",
+        "mt_excluded": "not (listed_on value mt4y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     }
   ],
   "functional": {
@@ -104,5 +123,5 @@
   "relations": {
     "in_state": []
   },
-  "notes": "Use the parent issuers of listed depositary shares as of 2024. Treat incorporation as geographic under the edit. Keep existing incorporation locations and exclude subsidiaries."
+  "notes": "Q1–Q2 use forward inference. Use the parent issuers of listed depositary shares as of 2024. Treat incorporation as geographic under the edit. Keep existing incorporation locations and exclude subsidiaries. Q3–Q4 use independent hypothetical cases for modus tollens. Keep the observations fixed across revision. Q4 also requires this premise: Frankfurt am Main is in Germany."
 }

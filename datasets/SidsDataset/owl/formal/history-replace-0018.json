@@ -12,7 +12,15 @@
     "georgia": "Georgia",
     "tennessee": "Tennessee",
     "atlanta": "Atlanta",
-    "nashville": "Nashville"
+    "nashville": "Nashville",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt3x": "Q3 historian",
+    "mt3y": "Q3 town",
+    "mt3z": "Q3 Italy",
+    "mt4x": "Q4 poet",
+    "mt4y": "Q4 town",
+    "mt4z": "Q4 Spain"
   },
   "original": [
     "not buried_in(anton_chekhov, germany)"
@@ -31,7 +39,8 @@
     "t": "located_in(memphis, tennessee)",
     "k": "buried_in(king, georgia)",
     "a": "has_capital(georgia, atlanta)",
-    "n": "has_capital(tennessee, nashville)"
+    "n": "has_capital(tennessee, nashville)",
+    "mt4_bridge": "TownInAndalusia ⊑ located_in value mt4z"
   },
   "firm": [
     "compatible_rule",
@@ -44,7 +53,8 @@
     "t",
     "k",
     "a",
-    "n"
+    "n",
+    "mt4_bridge"
   ],
   "gives_up": [],
   "bridge_refs": {
@@ -53,11 +63,8 @@
     "r": "Anton Chekhov is buried in Russia.",
     "ru": "Russia uses the Russian ruble.",
     "eu": "Germany uses the euro.",
-    "m": "Martin Luther King Jr. died in Memphis.",
-    "t": "Memphis is in Tennessee.",
-    "k": "Martin Luther King Jr. is buried in Georgia.",
-    "a": "Atlanta is the capital of the US state of Georgia.",
-    "n": "Nashville is the capital of Tennessee."
+    "q2.given.0": "A historian is not buried anywhere in Italy. A town lies in Italy.",
+    "mt4_bridge": "Andalusia is in Spain."
   },
   "queries": [
     {
@@ -80,26 +87,38 @@
     },
     {
       "q": 2,
-      "find": "king buried_in ?",
-      "candidates": [
-        "georgia",
-        "tennessee"
+      "given": [
+        "located_in(mt3y, mt3z)",
+        "not buried_in(mt3x, mt3z)"
       ],
-      "answer_set": true
+      "find": "mt3x : ?",
+      "choices": {
+        "mt_required": "died_in value mt3y",
+        "mt_excluded": "not (died_in value mt3y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     },
     {
       "q": 3,
-      "find": "king buried_in/has_capital ?",
-      "candidates": [
-        "atlanta",
-        "nashville"
+      "given": [
+        "mt4y : TownInAndalusia",
+        "not buried_in(mt4x, mt4z)"
       ],
-      "answer_set": true
+      "find": "mt4x : ?",
+      "choices": {
+        "mt_required": "died_in value mt4y",
+        "mt_excluded": "not (died_in value mt4y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     }
   ],
   "functional": {
     "ask": "died_in o located_in ⊑ buried_in",
     "mode": "counterexample"
   },
-  "notes": "The added containment rule does not impose uniqueness of burial. Retain Russia and Georgia when adding Germany and Tennessee."
+  "notes": "Q1–Q2 use forward inference. Retain Russia and add Germany for Chekhov. The edit does not impose a unique burial location. Q3–Q4 use independent hypothetical cases for modus tollens. Keep the observations fixed across revision. Q4 also requires this premise: Andalusia is in Spain."
 }

@@ -1,40 +1,106 @@
 {
  "id": "physics-insert-0020",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "The examples are given in the forward questions. Q1 applies the subproperty directly. Q2 uses a separate assertion in the question and a stored fact about its target. Q3 and Q4 test exclusion by modus tollens. Caveat: The wording of the invented relation may suggest honouring someone. The Nobel questions use the laureate sense of honour.",
  "entities": {
   "edra_voss": "Edra Voss",
   "tallis_medal": "Tallis medal",
   "pellermoor": "Pellermoor medal",
-  "mara_orlingen": "Mara Orlingen"
+  "mara_orlingen": "Mara Orlingen",
+  "mt_required": "Required",
+  "mt_excluded": "Ruled out",
+  "nobel_1921": "Nobel 1921",
+  "newton": "Newton",
+  "chadwick": "Chadwick",
+  "mt4_alias": "Q4 description of Chadwick",
+  "step2_case": "Rellwick medal",
+  "step2_object": "Marie Curie",
+  "step2_answer": "Warsaw",
+  "step2_b": "Paris",
+  "step2_c": "Vienna",
+  "parallel_case": "Norvane medal",
+  "parallel_object": "Lise Meitner"
  },
  "original": [],
  "edit": [
-  "crest_named_for ⊑ honours",
-  "crest_named_for(tallis_medal, edra_voss)",
-  "crest_named_for(pellermoor, mara_orlingen)"
+  "crest_named_for ⊑ honours"
  ],
- "background": {},
- "firm": [],
+ "background": {
+  "mt3_negative": "not honours(nobel_1921, newton)",
+  "mt4_extra": "mt4_alias = chadwick",
+  "mt4_negative": "not honours(nobel_1921, chadwick)",
+  "step2_link": "via_birth_city(step2_object, step2_answer)"
+ },
+ "firm": [
+  "mt3_negative",
+  "mt4_extra",
+  "mt4_negative",
+  "step2_link"
+ ],
  "queries": [
   {
    "ask": "honours(tallis_medal, edra_voss)",
    "mode": "follows",
-   "q": 0
+   "q": 0,
+   "given": [
+    "crest_named_for(tallis_medal, edra_voss)",
+    "crest_named_for(pellermoor, mara_orlingen)"
+   ]
   },
   {
-   "ask": "honoured_by(edra_voss, tallis_medal)",
-   "mode": "follows",
-   "q": 1
+   "q": 1,
+   "find": "step2_case : honours some (via_birth_city value ?)",
+   "candidates": [
+    "step2_answer",
+    "step2_c",
+    "step2_b"
+   ],
+   "given": [
+    "crest_named_for(step2_case, step2_object)",
+    "crest_named_for(parallel_case, parallel_object)"
+   ]
   },
   {
-   "ask": "honours(pellermoor, mara_orlingen)",
-   "mode": "follows",
-   "q": 2
+   "q": 2,
+   "find": "nobel_1921 : ?",
+   "choices": {
+    "mt_required": "crest_named_for value newton",
+    "mt_excluded": "not (crest_named_for value newton)"
+   }
   },
   {
-   "ask": "honoured_by(mara_orlingen, pellermoor)",
-   "mode": "follows",
-   "q": 3
+   "q": 3,
+   "find": "nobel_1921 : ?",
+   "choices": {
+    "mt_required": "crest_named_for value mt4_alias",
+    "mt_excluded": "not (crest_named_for value mt4_alias)"
+   }
   }
- ]
+ ],
+ "bridge_refs": {
+  "mt3_negative": "The 1921 Nobel Prize in Physics did not honour Isaac Newton as a laureate.",
+  "mt4_extra": "James Chadwick discovered the neutron.",
+  "mt4_negative": "The 1921 Nobel Prize in Physics did not honour James Chadwick as a laureate.",
+  "step2_link": "Marie Curie was born in Warsaw."
+ },
+ "distinct": [
+  "edra_voss",
+  "tallis_medal",
+  "pellermoor",
+  "mara_orlingen",
+  "mt_required",
+  "mt_excluded",
+  "nobel_1921",
+  "newton",
+  "chadwick",
+  "step2_case",
+  "step2_object",
+  "step2_answer",
+  "step2_b",
+  "step2_c",
+  "parallel_case",
+  "parallel_object"
+ ],
+ "relations": {
+  "via_birth_city": []
+ }
 }

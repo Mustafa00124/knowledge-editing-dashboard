@@ -1,40 +1,108 @@
 {
  "id": "literature-insert-0020",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "The examples are given in the forward questions. Q2 uses an invented artist linked to a real novel. The illustrator is fictional and the author is a prior check. Q3 and Q4 test exclusions limited to particular editions.",
  "entities": {
   "artist_wren_calloway": "artist Idris Calloway",
   "book_the_salt_ledger": "book \"The Salt Ledger\"",
   "theo_brinmarl": "artist Theo Brinmarl",
-  "the_kelmorrow_letters": "book \"The Kelmorrow Letters\""
+  "the_kelmorrow_letters": "book \"The Kelmorrow Letters\"",
+  "mt_required": "Required",
+  "mt_excluded": "Ruled out",
+  "picasso": "Picasso",
+  "alice_first": "Alice First",
+  "van_gogh": "Van Gogh",
+  "hobbit_first": "Hobbit First",
+  "mt4_alias": "Q4 description of Van Gogh",
+  "step2_case": "Lysa Grennell",
+  "step2_object": "Pride and Prejudice",
+  "step2_answer": "Jane Austen",
+  "step2_b": "Mary Shelley",
+  "step2_c": "Charlotte Brontë",
+  "parallel_case": "Celia Varnwick",
+  "parallel_object": "Frankenstein"
  },
  "original": [],
  "edit": [
-  "ink_pledged_to ⊑ illustrated",
-  "ink_pledged_to(artist_wren_calloway, book_the_salt_ledger)",
-  "ink_pledged_to(theo_brinmarl, the_kelmorrow_letters)"
+  "ink_pledged_to ⊑ illustrated"
  ],
- "background": {},
- "firm": [],
+ "background": {
+  "mt3_negative": "not illustrated(picasso, alice_first)",
+  "mt4_extra": "mt4_alias = van_gogh",
+  "mt4_negative": "not illustrated(van_gogh, hobbit_first)",
+  "step2_link": "via_novel_author(step2_object, step2_answer)"
+ },
+ "firm": [
+  "mt3_negative",
+  "mt4_extra",
+  "mt4_negative",
+  "step2_link"
+ ],
  "queries": [
   {
    "ask": "illustrated(artist_wren_calloway, book_the_salt_ledger)",
    "mode": "follows",
-   "q": 0
+   "q": 0,
+   "given": [
+    "ink_pledged_to(theo_brinmarl, the_kelmorrow_letters)",
+    "ink_pledged_to(artist_wren_calloway, book_the_salt_ledger)"
+   ]
   },
   {
-   "ask": "illustrated_by(book_the_salt_ledger, artist_wren_calloway)",
-   "mode": "follows",
-   "q": 1
+   "q": 1,
+   "find": "step2_case : illustrated some (via_novel_author value ?)",
+   "candidates": [
+    "step2_answer",
+    "step2_b",
+    "step2_c"
+   ],
+   "given": [
+    "ink_pledged_to(parallel_case, parallel_object)",
+    "ink_pledged_to(step2_case, step2_object)"
+   ]
   },
   {
-   "ask": "illustrated(theo_brinmarl, the_kelmorrow_letters)",
-   "mode": "follows",
-   "q": 2
+   "q": 2,
+   "find": "picasso : ?",
+   "choices": {
+    "mt_required": "ink_pledged_to value alice_first",
+    "mt_excluded": "not (ink_pledged_to value alice_first)"
+   }
   },
   {
-   "ask": "illustrated_by(the_kelmorrow_letters, theo_brinmarl)",
-   "mode": "follows",
-   "q": 3
+   "q": 3,
+   "find": "mt4_alias : ?",
+   "choices": {
+    "mt_required": "ink_pledged_to value hobbit_first",
+    "mt_excluded": "not (ink_pledged_to value hobbit_first)"
+   }
   }
- ]
+ ],
+ "bridge_refs": {
+  "mt3_negative": "Pablo Picasso did not illustrate the first edition of Alice’s Adventures in Wonderland.",
+  "mt4_extra": "Vincent van Gogh painted The Starry Night.",
+  "mt4_negative": "Vincent van Gogh did not illustrate the first edition of The Hobbit.",
+  "step2_link": "Jane Austen wrote Pride and Prejudice."
+ },
+ "distinct": [
+  "artist_wren_calloway",
+  "book_the_salt_ledger",
+  "theo_brinmarl",
+  "the_kelmorrow_letters",
+  "mt_required",
+  "mt_excluded",
+  "picasso",
+  "alice_first",
+  "van_gogh",
+  "hobbit_first",
+  "step2_case",
+  "step2_object",
+  "step2_answer",
+  "step2_b",
+  "step2_c",
+  "parallel_case",
+  "parallel_object"
+ ],
+ "relations": {
+  "via_novel_author": []
+ }
 }

@@ -9,56 +9,87 @@
     "brask_mobile": "Brask Mobile",
     "apple": "Apple",
     "samsung": "Samsung",
-    "exxonmobil": "ExxonMobil",
-    "delta_air_lines": "Delta Air Lines"
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "kellogg": "Kellogg",
+    "nestle": "Nestlé"
   },
   "original": [],
   "edit": [
-    "Trans(ledger_bound_to)",
-    "ledger_bound_to ⊑ competes_with",
-    "ledger_bound_to(halvern_foods, coca_cola)",
-    "ledger_bound_to(coca_cola, pepsico)",
-    "ledger_bound_to(brask_mobile, apple)",
-    "ledger_bound_to(apple, samsung)"
+    "Trans(ledger_bound_to)"
   ],
   "background": {},
   "firm": [],
   "bridge_refs": {},
   "queries": [
     {
+      "q": 0,
       "find": "halvern_foods ledger_bound_to ?",
       "candidates": [
         "pepsico",
-        "boeing",
-        "pfizer"
+        "nestle",
+        "kellogg"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "given": [
+        "ledger_bound_to(coca_cola, pepsico)",
+        "ledger_bound_to(apple, kellogg)",
+        "ledger_bound_to(halvern_foods, coca_cola)",
+        "ledger_bound_to(brask_mobile, nestle)"
+      ]
     },
     {
       "q": 1,
-      "ask": "competes_with(halvern_foods, pepsico)",
-      "mode": "follows"
+      "find": "samsung : inv(ledger_bound_to) value ?",
+      "candidates": [
+        "brask_mobile",
+        "boeing",
+        "pfizer"
+      ],
+      "given": [
+        "ledger_bound_to(brask_mobile, apple)",
+        "ledger_bound_to(apple, samsung)",
+        "ledger_bound_to(boeing, nestle)",
+        "ledger_bound_to(pfizer, kellogg)"
+      ]
     },
     {
-      "find": "brask_mobile ledger_bound_to ?",
-      "candidates": [
-        "exxonmobil",
-        "samsung",
-        "delta_air_lines"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "q": 2,
+      "find": "boeing : ?",
+      "choices": {
+        "mt_required": "ledger_bound_to value coca_cola",
+        "mt_excluded": "not (ledger_bound_to value coca_cola)"
+      },
+      "given": [
+        "ledger_bound_to(coca_cola, pepsico)",
+        "not ledger_bound_to(boeing, pepsico)"
+      ]
     },
     {
       "q": 3,
-      "ask": "competes_with(brask_mobile, samsung)",
-      "mode": "follows"
+      "find": "apple : ?",
+      "choices": {
+        "mt_required": "ledger_bound_to value pepsico",
+        "mt_excluded": "not (ledger_bound_to value pepsico)"
+      },
+      "given": [
+        "not ledger_bound_to(brask_mobile, pepsico)",
+        "ledger_bound_to(brask_mobile, apple)"
+      ]
     }
   ],
-  "notes": "Expansion (§3h). Two cases, each a two-step ledger-bond chain and its competes_with reading."
+  "notes": "Only the rule is edited. Read each question independently. Q1 asks for the downstream endpoint. Q2 asks for the upstream endpoint in a different case. Q3 and Q4 rule out opposite legs of a two-link path.",
+  "distinct": [
+    "halvern_foods",
+    "coca_cola",
+    "pepsico",
+    "boeing",
+    "pfizer",
+    "brask_mobile",
+    "apple",
+    "samsung",
+    "mt_required",
+    "mt_excluded",
+    "kellogg",
+    "nestle"
+  ]
 }

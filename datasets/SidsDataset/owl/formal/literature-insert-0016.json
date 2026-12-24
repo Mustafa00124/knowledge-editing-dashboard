@@ -1,40 +1,86 @@
 {
  "id": "literature-insert-0016",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "The examples are given in the forward questions. Q1 and Q3 ask about invented pairs. Q2 and Q4 use two more fictional links to identify real people via the inverse rule, then ask for different biographical facts.",
  "entities": {
   "ivo_brenner": "Ivo Brenner",
   "novel_the_fennel_road": "novel \"The Fennel Road\"",
   "slategrove_orchard": "novel \"Slategrove Orchard\"",
-  "elin_dunstrel": "Elin Dunstrel"
+  "elin_dunstrel": "Elin Dunstrel",
+  "step2_subject": "The Winter Lodestone",
+  "step2_object": "Mary Shelley",
+  "step2_answer": "Godwin",
+  "step2_b": "Austen",
+  "step2_c": "Shelley",
+  "step4_subject": "Harbours of Drell",
+  "step4_object": "George Orwell",
+  "step4_answer": "Eric Arthur Blair",
+  "step4_b": "Charles Lutwidge Dodgson",
+  "step4_c": "Samuel Langhorne Clemens"
  },
  "original": [],
  "edit": [
-  "quill_kept_by ≡ inv(author_of)",
-  "quill_kept_by(novel_the_fennel_road, ivo_brenner)",
-  "quill_kept_by(slategrove_orchard, elin_dunstrel)"
+  "quill_kept_by ≡ inv(author_of)"
  ],
- "background": {},
- "firm": [],
+ "background": {
+  "step2_link": "via_birth_surname(step2_object, step2_answer)",
+  "step4_link": "via_birth_name(step4_object, step4_answer)"
+ },
+ "firm": [
+  "step2_link",
+  "step4_link"
+ ],
  "queries": [
   {
    "ask": "author_of(ivo_brenner, novel_the_fennel_road)",
    "mode": "follows",
-   "q": 0
+   "q": 0,
+   "given": [
+    "quill_kept_by(slategrove_orchard, elin_dunstrel)",
+    "quill_kept_by(novel_the_fennel_road, ivo_brenner)"
+   ]
   },
   {
-   "ask": "written_by(novel_the_fennel_road, ivo_brenner)",
-   "mode": "follows",
-   "q": 1
+   "q": 1,
+   "find": "step2_subject : inv(author_of) some (via_birth_surname value ?)",
+   "candidates": [
+    "step2_answer",
+    "step2_b",
+    "step2_c"
+   ],
+   "given": [
+    "quill_kept_by(step4_subject, step4_object)",
+    "quill_kept_by(step2_subject, step2_object)"
+   ]
   },
   {
    "ask": "author_of(elin_dunstrel, slategrove_orchard)",
    "mode": "follows",
-   "q": 2
+   "q": 2,
+   "given": [
+    "quill_kept_by(slategrove_orchard, elin_dunstrel)",
+    "quill_kept_by(novel_the_fennel_road, ivo_brenner)"
+   ]
   },
   {
-   "ask": "written_by(slategrove_orchard, elin_dunstrel)",
-   "mode": "follows",
-   "q": 3
+   "q": 3,
+   "find": "step4_subject : inv(author_of) some (via_birth_name value ?)",
+   "candidates": [
+    "step4_answer",
+    "step4_b",
+    "step4_c"
+   ],
+   "given": [
+    "quill_kept_by(step4_subject, step4_object)",
+    "quill_kept_by(step2_subject, step2_object)"
+   ]
   }
- ]
+ ],
+ "relations": {
+  "via_birth_surname": [],
+  "via_birth_name": []
+ },
+ "bridge_refs": {
+  "step2_link": "Mary Shelley’s birth surname was Godwin.",
+  "step4_link": "George Orwell was born Eric Arthur Blair."
+ }
 }

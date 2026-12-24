@@ -1,52 +1,86 @@
 {
  "id": "people-insert-0020",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "The examples are given in the forward questions. Q1–Q2 apply the rule forward. Q3–Q4 test exclusion by modus tollens.",
  "entities": {
   "wren_halloway": "Wren Halloway",
   "st_pauls_cathedral": "St Paul's Cathedral",
   "london": "London",
   "victor_marenvale": "Victor Marenvale",
   "sagrada_familia": "the Sagrada Família",
-  "barcelona": "Barcelona"
+  "barcelona": "Barcelona",
+  "mt_required": "Required",
+  "mt_excluded": "Ruled out",
+  "einstein": "Einstein",
+  "curie": "Curie"
  },
  "original": [],
  "edit": [
-  "cradle_marked_at ⊑ born_in",
-  "cradle_marked_at(wren_halloway, st_pauls_cathedral)",
-  "cradle_marked_at(victor_marenvale, sagrada_familia)"
+  "cradle_marked_at ⊑ born_in"
  ],
  "background": {
   "bridge_q1": "located_in(st_pauls_cathedral, london)",
-  "bridge_q1_second": "located_in(sagrada_familia, barcelona)"
+  "bridge_q1_second": "located_in(sagrada_familia, barcelona)",
+  "mt3_negative": "not born_in(einstein, st_pauls_cathedral)",
+  "mt4_negative": "not born_in(curie, barcelona)"
  },
  "firm": [
   "bridge_q1",
-  "bridge_q1_second"
+  "bridge_q1_second",
+  "mt3_negative",
+  "mt4_negative"
  ],
  "bridge_refs": {
   "bridge_q1": "St Paul's Cathedral is in London.",
-  "bridge_q1_second": "The Sagrada Família is in Barcelona."
+  "bridge_q1_second": "The Sagrada Família is in Barcelona.",
+  "mt3_negative": "Albert Einstein was not born at St Paul’s Cathedral in London.",
+  "mt4_negative": "Marie Curie was not born in Barcelona."
  },
  "queries": [
   {
    "q": 0,
    "ask": "born_in(wren_halloway, st_pauls_cathedral)",
-   "mode": "follows"
+   "mode": "follows",
+   "given": [
+    "cradle_marked_at(victor_marenvale, sagrada_familia)",
+    "cradle_marked_at(wren_halloway, st_pauls_cathedral)"
+   ]
   },
   {
    "q": 1,
    "ask": "born_in(wren_halloway, london)",
-   "mode": "follows"
+   "mode": "follows",
+   "given": [
+    "cradle_marked_at(victor_marenvale, sagrada_familia)",
+    "cradle_marked_at(wren_halloway, st_pauls_cathedral)"
+   ]
   },
   {
    "q": 2,
-   "ask": "born_in(victor_marenvale, sagrada_familia)",
-   "mode": "follows"
+   "find": "einstein : ?",
+   "choices": {
+    "mt_required": "cradle_marked_at value st_pauls_cathedral",
+    "mt_excluded": "not (cradle_marked_at value st_pauls_cathedral)"
+   }
   },
   {
    "q": 3,
-   "ask": "born_in(victor_marenvale, barcelona)",
-   "mode": "follows"
+   "find": "curie : ?",
+   "choices": {
+    "mt_required": "cradle_marked_at value sagrada_familia",
+    "mt_excluded": "not (cradle_marked_at value sagrada_familia)"
+   }
   }
+ ],
+ "distinct": [
+  "wren_halloway",
+  "st_pauls_cathedral",
+  "london",
+  "victor_marenvale",
+  "sagrada_familia",
+  "barcelona",
+  "mt_required",
+  "mt_excluded",
+  "einstein",
+  "curie"
  ]
 }

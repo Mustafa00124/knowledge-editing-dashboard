@@ -219,7 +219,7 @@ Llama-3.1-8B-Instruct, Mistral-7B-Instruct-v0.1; `AUDIT_MODELS` in
 
 - A **stored edit** (`very_unlikely`): at most one model may miss the
   original fact (a fact is held when the direct and paraphrase questions both
-  get the original answer; RBox: the direct question and both instances).
+  get the original answer. Only older RBox records without a paraphrase use the direct and instance questions instead).
   Missed by two or more: replace the edit.
 - A **derived edit** (`very_likely`, main ABox revision only): misses are
   fine; they show reasoning from known facts is hard before any edit. Its

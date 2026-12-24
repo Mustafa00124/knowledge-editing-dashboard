@@ -214,7 +214,7 @@ EDIT_KEYS = {'statement', 'subject', 'prompt_subject', 'object', 'old_object', '
 QUERY_KEYS = {'prompt', 'original_answer', 'new_answer'}
 DERIVED_KEYS = QUERY_KEYS | {'derivation', 'task', 'hops', 'bridge', 'via', 'bridge_in_prompt', 'fact',
                              'derivability', 'determinacy', 'determinacy_why', 'world_answers', 'chain',
-                             'premise_route', 'logic', 'theory', 'revision_facts', 'revision_in_prompt',
+                             'premise_route', 'logic', 'theory', 'revision_facts', 'revision_in_prompt', 'premises',
                              'alt_derivations',
                              # a usually-true rule kept on purpose, with why (2026-12-16)
                              'contentious'}
@@ -308,7 +308,10 @@ def unstated_facts(q, rec=None):
     """A derived query's bridge and revision facts its prompt does not state:
     the facts the audit asks before editing for this query. Pass the record
     to exclude premises supplied in the insertion itself."""
-    out = [] if q.get('bridge_in_prompt') else list(q.get('bridge') or [])
+    # A mixed chain may combine a fictional case supplied in the question
+    # with a real-world fact that must still be checked independently.
+    out = [] if q.get('bridge_in_prompt') else [
+        b for b in q.get('bridge') or [] if b not in (q.get('premises') or [])]
     if not revision_in_prompt(q):
         out += list(q.get('revision_facts') or [])
     return [b for b in out if not supplied_bridge(rec, b)] if rec else out
@@ -759,9 +762,14 @@ def check_evidence(rec):
             if kind == 'formal':
                 expected = {f"owl/formal/{rec['id']}.json#queries/{j}"
                             for j, q in enumerate(rec['queries']['derived'])
-                            if q.get('inference_direction') == 'modus_tollens' and q.get('fact') == fact}
+                            if q.get('fact') == fact and (
+                                q.get('inference_direction') == 'modus_tollens' or
+                                (rec.get('box') == 'rbox' and rec.get('edit_operation') == 'insert'
+                                 and q.get('logic') == 'dl' and q.get('derivation') in (
+                                     'chain', 'symmetry', 'inverse', 'transitivity', 'subproperty')
+                                 and q.get('derivability') == 'very_likely'))}
                 if claim != 'derived' or src.get('query') not in expected:
-                    err(f'{sw}: formal evidence must refer to the matching derived exclusion')
+                    err(f'{sw}: formal evidence must refer to the matching derived query')
             if kind not in SOURCE_KINDS:
                 err(f'{sw}: kind {kind!r} not one of {tuple(SOURCE_KINDS)}')
                 continue
@@ -1278,6 +1286,16 @@ def check_derivation(q, qtype, rec, relations):
     hops = q.get('hops')
     if hops != 1 + len(bridge):
         err(f'hops should be 1 + number of bridge facts = {1 + len(bridge)}')
+    if 'premises' in q:
+        given = q['premises']
+        if not is_text_list(given):
+            err('premises must be a list of sentences')
+        elif given:
+            prefix = ' '.join(given) + ' '
+            if any(not v.get('prompt', '').startswith(prefix) for v in [q, *(q.get('variants') or [])]):
+                err('the same premises must precede every question format')
+            if bool(q.get('bridge_in_prompt')) != bool(bridge and all(b in given for b in bridge)):
+                err('bridge_in_prompt must reflect whether all required bridges are supplied')
     if 'bridge_in_prompt' in q and not isinstance(q['bridge_in_prompt'], bool):
         err('bridge_in_prompt must be true or false')
     if q.get('bridge_in_prompt') and not bridge:

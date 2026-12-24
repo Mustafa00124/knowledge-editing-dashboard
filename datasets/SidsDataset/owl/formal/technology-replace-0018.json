@@ -12,7 +12,15 @@
     "doug": "Doug Cutting",
     "mike": "Mike Cafarella",
     "wash": "University of Washington",
-    "cmu": "Carnegie Mellon University"
+    "cmu": "Carnegie Mellon University",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt3x": "Q3 application",
+    "mt3y": "Q3 language",
+    "mt3z": "Q3 language creator",
+    "mt4x": "Q4 application",
+    "mt4y": "Q4 language",
+    "mt4z": "Q4 language creator"
   },
   "original": [
     "not created_by(git, dennis_ritchie)"
@@ -32,7 +40,8 @@
     "g": "created_by(hadoop, doug)",
     "h": "created_by(hadoop, mike)",
     "i": "earned_phd(mike, wash)",
-    "j": "earned_phd(gos, cmu)"
+    "j": "earned_phd(gos, cmu)",
+    "mt4_bridge": "HasNoCreatorBornInCanada ⊑ not (created_by value mt4z)"
   },
   "firm": [
     "compatible_rule",
@@ -45,7 +54,8 @@
     "g",
     "h",
     "i",
-    "j"
+    "j",
+    "mt4_bridge"
   ],
   "gives_up": [
     "neg"
@@ -55,12 +65,8 @@
     "b": "Dennis Ritchie created C.",
     "c": "Linus Torvalds created Git.",
     "d": "Dennis Ritchie received the 1983 ACM Turing Award.",
-    "e": "The core of Apache Hadoop is written in Java.",
-    "f": "James Gosling created Java.",
-    "g": "Doug Cutting co-created Hadoop.",
-    "h": "Mike Cafarella co-created Hadoop.",
-    "i": "Mike Cafarella earned his doctorate at the University of Washington.",
-    "j": "James Gosling earned his doctorate at Carnegie Mellon University."
+    "q2.given.0": "A programmer created a programming language but did not create a particular application.",
+    "mt4_bridge": "Toronto, Ontario, is in Canada."
   },
   "queries": [
     {
@@ -84,22 +90,33 @@
     },
     {
       "q": 2,
-      "find": "hadoop created_by ?",
-      "candidates": [
-        "doug",
-        "mike",
-        "gos"
+      "given": [
+        "created_by(mt3y, mt3z)",
+        "not created_by(mt3x, mt3z)"
       ],
-      "answer_set": true
+      "find": "mt3x : ?",
+      "choices": {
+        "mt_required": "written_in value mt3y",
+        "mt_excluded": "not (written_in value mt3y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     },
     {
       "q": 3,
-      "find": "hadoop created_by/earned_phd ?",
-      "candidates": [
-        "wash",
-        "cmu"
+      "given": [
+        "created_by(mt4y, mt4z)",
+        "mt4x : HasNoCreatorBornInCanada"
       ],
-      "answer_set": true
+      "find": "mt4x : ?",
+      "choices": {
+        "mt_required": "written_in value mt4y",
+        "mt_excluded": "not (written_in value mt4y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     }
   ],
   "functional": {
@@ -110,5 +127,5 @@
     "turing_year": [],
     "earned_phd": []
   },
-  "notes": "Use the primary core language and its principal designer. Retain original creators. Exclude honorary degrees."
+  "notes": "Q1–Q2 use forward inference. Use the principal designer of the primary core language and retain the original creator of Git. Q2 uses the award history through 2024. Q3–Q4 use independent hypothetical cases for modus tollens. Keep the observations fixed across revision. Q4 also requires this premise: Toronto, Ontario, is in Canada."
 }

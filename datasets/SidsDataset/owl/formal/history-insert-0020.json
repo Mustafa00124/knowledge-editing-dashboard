@@ -1,40 +1,99 @@
 {
  "id": "history-insert-0020",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "The examples are given in the forward questions. Q1 identifies a church. Q2 applies the same rule to a different church and looks up its city’s river. Q2 supplies the geography of both invented towns. Q3 and Q4 test exclusion.",
  "entities": {
   "ostrevaux": "Ostrevaux",
   "holvane_minster": "Holvane Minster",
   "tessmoor_abbey": "Tessmoor Abbey",
-  "old_pellermoor": "Old Pellermoor"
+  "old_pellermoor": "Old Pellermoor",
+  "mt_required": "Required",
+  "mt_excluded": "Ruled out",
+  "westminster_abbey": "Westminster Abbey",
+  "paris": "Paris",
+  "notre_dame": "Notre Dame",
+  "london": "London",
+  "mt4_alias": "Q4 description of London",
+  "rhine": "Rhine",
+  "danube": "Danube",
+  "seine": "Seine"
  },
  "original": [],
  "edit": [
-  "spire_crowns ⊑ largest_church_of",
-  "spire_crowns(holvane_minster, ostrevaux)",
-  "spire_crowns(tessmoor_abbey, old_pellermoor)"
+  "spire_crowns ⊑ largest_church_of"
  ],
- "background": {},
- "firm": [],
+ "background": {
+  "mt3_negative": "not largest_church_of(westminster_abbey, paris)",
+  "mt4_extra": "mt4_alias = london",
+  "mt4_negative": "not largest_church_of(notre_dame, london)"
+ },
+ "firm": [
+  "mt3_negative",
+  "mt4_extra",
+  "mt4_negative"
+ ],
  "queries": [
   {
    "q": 0,
    "ask": "largest_church_of(holvane_minster, ostrevaux)",
-   "mode": "follows"
+   "mode": "follows",
+   "given": [
+    "spire_crowns(holvane_minster, ostrevaux)",
+    "spire_crowns(tessmoor_abbey, old_pellermoor)"
+   ]
   },
   {
    "q": 1,
-   "ask": "has_largest_church(ostrevaux, holvane_minster)",
-   "mode": "follows"
+   "find": "tessmoor_abbey : largest_church_of some (via_river_through_city value ?)",
+   "candidates": [
+    "rhine",
+    "danube",
+    "seine"
+   ],
+   "given": [
+    "spire_crowns(holvane_minster, ostrevaux)",
+    "spire_crowns(tessmoor_abbey, old_pellermoor)",
+    "via_river_through_city(old_pellermoor, danube)",
+    "via_river_through_city(ostrevaux, rhine)"
+   ]
   },
   {
    "q": 2,
-   "ask": "largest_church_of(tessmoor_abbey, old_pellermoor)",
-   "mode": "follows"
+   "find": "westminster_abbey : ?",
+   "choices": {
+    "mt_required": "spire_crowns value paris",
+    "mt_excluded": "not (spire_crowns value paris)"
+   }
   },
   {
    "q": 3,
-   "ask": "has_largest_church(old_pellermoor, tessmoor_abbey)",
-   "mode": "follows"
+   "find": "notre_dame : ?",
+   "choices": {
+    "mt_required": "spire_crowns value mt4_alias",
+    "mt_excluded": "not (spire_crowns value mt4_alias)"
+   }
   }
- ]
+ ],
+ "bridge_refs": {
+  "mt3_negative": "Westminster Abbey is not the largest church in Paris.",
+  "mt4_extra": "London is the capital of the United Kingdom.",
+  "mt4_negative": "Notre-Dame de Paris is not the largest church in London."
+ },
+ "distinct": [
+  "ostrevaux",
+  "holvane_minster",
+  "tessmoor_abbey",
+  "old_pellermoor",
+  "mt_required",
+  "mt_excluded",
+  "westminster_abbey",
+  "paris",
+  "notre_dame",
+  "london",
+  "rhine",
+  "danube",
+  "seine"
+ ],
+ "relations": {
+  "via_river_through_city": []
+ }
 }

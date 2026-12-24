@@ -6,29 +6,44 @@
     "germany": "Germany",
     "france": "France",
     "japan": "Japan",
-    "oxygen": "oxygen",
     "sodium": "sodium",
-    "vellium": "vellium",
     "enrico_fermi": "Enrico Fermi",
-    "italy": "Italy"
+    "italy": "Italy",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "potassium": "Potassium",
+    "mt4_alias": "Q4 description of Enrico Fermi",
+    "step2_answer": "Berlin",
+    "step2_b": "Paris",
+    "step2_c": "Tokyo"
   },
   "original": [],
   "edit": [
-    "bench_sworn_to o born_in ⊑ discovered_in_country",
-    "bench_sworn_to(ostrium, albert_einstein)",
-    "bench_sworn_to(vellium, enrico_fermi)"
+    "bench_sworn_to o born_in ⊑ discovered_in_country"
   ],
   "background": {
     "bridge_q0": "born_in(albert_einstein, germany)",
-    "bridge_q2": "born_in(enrico_fermi, italy)"
+    "bridge_q2": "born_in(enrico_fermi, italy)",
+    "mt3_negative": "not discovered_in_country(sodium, germany)",
+    "mt4_extra": "mt4_alias = enrico_fermi",
+    "mt4_negative": "not discovered_in_country(potassium, italy)",
+    "step2_link": "via_national_capital(germany, step2_answer)"
   },
   "firm": [
     "bridge_q0",
-    "bridge_q2"
+    "bridge_q2",
+    "mt3_negative",
+    "mt4_extra",
+    "mt4_negative",
+    "step2_link"
   ],
   "bridge_refs": {
-    "bridge_q0": "Albert Einstein was born in Germany.",
-    "bridge_q2": "Enrico Fermi was born in Italy."
+    "bridge_q0": "Albert Einstein was born in what is now Germany.",
+    "bridge_q2": "Enrico Fermi was born in what is now Italy.",
+    "mt3_negative": "Sodium was not discovered in Germany.",
+    "mt4_extra": "Fermium was named after Enrico Fermi.",
+    "mt4_negative": "Potassium was not discovered in Italy.",
+    "step2_link": "Berlin is the capital of Germany."
   },
   "queries": [
     {
@@ -38,47 +53,58 @@
         "france",
         "japan"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "q": 0,
+      "given": [
+        "bench_sworn_to(ostrium, albert_einstein)"
+      ]
     },
     {
-      "find": "germany discovery_country_of ?",
+      "q": 1,
+      "find": "ostrium : discovered_in_country some (via_national_capital value ?)",
       "candidates": [
-        "ostrium",
-        "oxygen",
-        "sodium"
+        "step2_answer",
+        "step2_c",
+        "step2_b"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 1
+      "given": [
+        "bench_sworn_to(ostrium, albert_einstein)"
+      ]
     },
     {
-      "find": "vellium discovered_in_country ?",
-      "candidates": [
-        "france",
-        "italy",
-        "japan"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "q": 2,
+      "find": "sodium : ?",
+      "choices": {
+        "mt_required": "bench_sworn_to value albert_einstein",
+        "mt_excluded": "not (bench_sworn_to value albert_einstein)"
+      }
     },
     {
-      "find": "italy discovery_country_of ?",
-      "candidates": [
-        "oxygen",
-        "vellium",
-        "sodium"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 3
+      "q": 3,
+      "find": "potassium : ?",
+      "choices": {
+        "mt_required": "bench_sworn_to value mt4_alias",
+        "mt_excluded": "not (bench_sworn_to value mt4_alias)"
+      }
     }
   ],
-  "notes": "Expansion (§3h). Two made-up elements, each bench-sworn to a real physicist."
+  "notes": "Only the rule is edited. Read each question independently. Q2 applies another stored fact to the Q1 conclusion. Use present-day borders and first isolation as discovery.",
+  "distinct": [
+    "ostrium",
+    "albert_einstein",
+    "germany",
+    "france",
+    "japan",
+    "sodium",
+    "enrico_fermi",
+    "italy",
+    "mt_required",
+    "mt_excluded",
+    "potassium",
+    "step2_answer",
+    "step2_b",
+    "step2_c"
+  ],
+  "relations": {
+    "via_national_capital": []
+  }
 }

@@ -75,6 +75,13 @@ class ExpansionCases(unittest.TestCase):
         rec['edit_operation'] = 'replace'
         self.assertEqual(validate.facts_to_check(rec), ['B is in France.', 'France is in Europe.'])
 
+    def test_question_premises_are_local(self):
+        given = 'Bergen is harbour-sworn to Kyoto.'
+        stored = 'Kyoto is in Japan.'
+        q = {'bridge': [given, stored], 'premises': [given], 'bridge_in_prompt': False}
+        self.assertEqual(validate.unstated_facts(q), [stored])
+        self.assertEqual(validate.unstated_facts({'bridge': [given]}), [given])
+
     def test_main_tbox_context_and_locality(self):
         records = [json.loads(p.read_text()) for p in
                    (ROOT / 'records').glob('*/insert/*.json')]
@@ -142,7 +149,15 @@ class ExpansionCases(unittest.TestCase):
             self.assertNotEqual(set(first['bridge']), set(second['bridge']))
             self.assertNotEqual(first['fact'], second['fact'])
         for q in questions:
-            self.assertFalse(q['bridge_in_prompt'])
+            if record['box'] == 'rbox':
+                supplied = set(q.get('premises', []))
+                self.assertEqual(q['bridge_in_prompt'], all(b in supplied for b in q['bridge']))
+                self.assertEqual(q['hops'], 1 + len(q['bridge']))
+                for v in [q, *q.get('variants', [])]:
+                    if supplied:
+                        self.assertTrue(v['prompt'].startswith(' '.join(q['premises']) + ' '))
+            else:
+                self.assertFalse(q['bridge_in_prompt'])
             self.assertTrue(q['bridge'])
             for bridge in q['bridge']:
                 self.assertTrue(bridge in stored or bridge in supplied or
@@ -154,6 +169,15 @@ class ExpansionCases(unittest.TestCase):
                 self.assertTrue(form['new_answer'])
         formal = json.loads((ROOT / 'owl' / 'formal' / path.name).read_text())
         self.assertEqual([q['q'] for q in formal['queries']], [0, 1, 2, 3])
+        if record['box'] == 'rbox':
+            self.assertFalse(edit.get('states'))
+            self.assertNotIn(';', edit['axiom'])
+            self.assertEqual(len(formal['edit']), 1)
+            self.assertFalse(validate.check_checks(record))
+            for query, encoded in zip(questions, formal['queries']):
+                self.assertEqual(bool(query.get('premises')), bool(encoded.get('given')))
+                for sentence in query.get('premises', []):
+                    self.assertNotIn(sentence, edit['statement'])
         if record['box'] == 'tbox':
             # Changing the wording or distractors alone leaves the same query.
             def target(q):

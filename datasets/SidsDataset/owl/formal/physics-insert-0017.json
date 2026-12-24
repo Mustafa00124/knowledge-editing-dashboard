@@ -10,55 +10,93 @@
     "radium_226": "radium-226",
     "radon_222": "radon-222",
     "cobalt_60": "cobalt-60",
-    "tritium": "tritium"
+    "tritium": "tritium",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt4_alias": "Q4 description of carbon-14",
+    "thorium_232": "thorium-232",
+    "thorium_230": "thorium-230"
   },
   "original": [],
   "edit": [
-    "Trans(flux_bound_to)",
-    "flux_bound_to ⊑ decay_chain_includes",
-    "flux_bound_to(orvium_301, uranium_238)",
-    "flux_bound_to(uranium_238, thorium_234)",
-    "flux_bound_to(kessite_250, radium_226)",
-    "flux_bound_to(radium_226, radon_222)"
+    "Trans(flux_bound_to)"
   ],
-  "background": {},
-  "firm": [],
-  "bridge_refs": {},
+  "background": {
+    "mt4_extra": "mt4_alias = carbon_14"
+  },
+  "firm": [
+    "mt4_extra"
+  ],
+  "bridge_refs": {
+    "mt4_extra": "Radiocarbon dating uses carbon-14."
+  },
   "queries": [
     {
+      "q": 0,
       "find": "orvium_301 flux_bound_to ?",
       "candidates": [
-        "carbon_14",
         "thorium_234",
-        "iodine_131"
+        "radon_222",
+        "radium_226"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "given": [
+        "flux_bound_to(kessite_250, radium_226)",
+        "flux_bound_to(uranium_238, thorium_234)",
+        "flux_bound_to(orvium_301, uranium_238)",
+        "flux_bound_to(radium_226, radon_222)"
+      ]
     },
     {
       "q": 1,
-      "ask": "decay_chain_includes(orvium_301, thorium_234)",
-      "mode": "follows"
+      "ask": "flux_bound_to(kessite_250, radon_222)",
+      "mode": "follows",
+      "given": [
+        "flux_bound_to(orvium_301, uranium_238)",
+        "flux_bound_to(radium_226, radon_222)",
+        "flux_bound_to(uranium_238, thorium_234)",
+        "flux_bound_to(kessite_250, radium_226)"
+      ]
     },
     {
-      "find": "kessite_250 flux_bound_to ?",
-      "candidates": [
-        "radon_222",
-        "cobalt_60",
-        "tritium"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "q": 2,
+      "find": "carbon_14 : ?",
+      "choices": {
+        "mt_required": "flux_bound_to value orvium_301",
+        "mt_excluded": "not (flux_bound_to value orvium_301)"
+      },
+      "given": [
+        "flux_bound_to(orvium_301, uranium_238)",
+        "not flux_bound_to(carbon_14, uranium_238)"
+      ]
     },
     {
       "q": 3,
-      "ask": "decay_chain_includes(kessite_250, radon_222)",
-      "mode": "follows"
+      "find": "radium_226 : ?",
+      "choices": {
+        "mt_required": "flux_bound_to value mt4_alias",
+        "mt_excluded": "not (flux_bound_to value mt4_alias)"
+      },
+      "given": [
+        "not flux_bound_to(kessite_250, carbon_14)",
+        "flux_bound_to(kessite_250, radium_226)"
+      ]
     }
   ],
-  "notes": "Expansion (§3h). Two cases, each a two-step flux-bond chain and its decay_chain_includes reading."
+  "notes": "Expansion (§3h). One edited rule applies to independent question contexts. Q1 and Q2 test forward inference on separate cases. Q3 and Q4 test exclusion by modus tollens using explicit negative observations. Each forward case includes a second path to provide a competing endpoint.",
+  "distinct": [
+    "orvium_301",
+    "uranium_238",
+    "thorium_234",
+    "carbon_14",
+    "iodine_131",
+    "kessite_250",
+    "radium_226",
+    "radon_222",
+    "cobalt_60",
+    "tritium",
+    "mt_required",
+    "mt_excluded",
+    "thorium_232",
+    "thorium_230"
+  ]
 }

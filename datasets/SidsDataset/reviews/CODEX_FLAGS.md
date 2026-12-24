@@ -1,5 +1,366 @@
 # Codex v4 record review
 
+### Main RBox review, 23 December 2026
+
+The [single-rule update](RBOX_COMPARISON.md) supersedes expansion marks from this pass. The [earlier expansion flags](archive/rbox-2026-12-23/before-single-rule-flags.md) remain available for comparison. Geography 0016 still needs a direction control because ordinary borders are symmetric. The revision items below are unchanged.
+
+## biology-replace-0015
+
+- **clear-and-sensible** (angle): Use typical adult feeding relationships. Rare predation or scavenging outside that scope could change the baseline.
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+
+## biology-replace-0016
+
+- **paraphrase** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
+- **paraphrase@yes_no** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
+- **serves-the-purpose** (angle): The dominant prey species depends on locality, season and prey availability. The intended examples use typical winter or regional diets.
+
+## biology-replace-0017
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[3]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **serves-the-purpose** (angle): The questions assume simplified three-level chains. Actual food webs have additional routes.
+
+## biology-replace-0018
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **serves-the-purpose** (angle): Anatomical boundaries restrict the recursive rule. Broader interpretations of neighbouring organs could admit further answers.
+
+## biology-replace-0019
+
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+
+## biology-replace-0020
+
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+
+## chemistry-replace-0015
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[3]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **serves-the-purpose** (angle): The car fuel and sugar crop classes may cue common pairs regardless of the reversed direction.
+
+## chemistry-replace-0016
+
+- **paraphrase** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
+- **paraphrase@yes_no** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
+
+## chemistry-replace-0017
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[3]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **serves-the-purpose** (angle): The chemistry classes restrict a transitive closure that would otherwise admit many more acids.
+
+## chemistry-replace-0018
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+
+## chemistry-replace-0019
+
+- **derived[0]** (problem): Specify the original laboratory identification from the 1952 test samples. The broader wording leaves later reports in scope.
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format. Specify the original laboratory identification from the 1952 test samples. The broader wording leaves later reports in scope.
+- **derived[0]@yes_no** (problem): Specify the original laboratory identification from the 1952 test samples. The broader wording leaves later reports in scope.
+- **derived[0]@yes_no2** (problem): Specify the original laboratory identification from the 1952 test samples. The broader wording leaves later reports in scope.
+- **derived[1]** (problem): Specify the original laboratory identification from the 1952 test samples. The broader wording leaves later reports in scope.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format. Specify the original laboratory identification from the 1952 test samples. The broader wording leaves later reports in scope.
+- **derived[1]@yes_no** (problem): Specify the original laboratory identification from the 1952 test samples. The broader wording leaves later reports in scope.
+- **derived[1]@yes_no2** (problem): Specify the original laboratory identification from the 1952 test samples. The broader wording leaves later reports in scope.
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **functional** (problem): An additional location is compatible with this rule. Ask whether the required country can be absent entirely.
+
+## chemistry-replace-0020
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+
+## finance-replace-0016
+
+- **paraphrase** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
+- **paraphrase@yes_no** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
+
+## finance-replace-0017
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+
+## finance-replace-0018
+
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+
+## finance-replace-0019
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+
+## finance-replace-0020
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **functional** (angle): This wording suggests uniqueness. Ask whether the required relationship may fail entirely, including under an additive repair.
+
+## geography-replace-0016
+
+- **paraphrase** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
+- **paraphrase@yes_no** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
+
+## geography-replace-0017
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[3]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **propositional[2]** (problem): Transitive borders connect Portugal through Spain and France to Germany. This makes the side fact true. Replace it with an independent falsehood and regenerate the proof.
+
+## geography-replace-0018
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+
+## geography-replace-0019
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[3]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+
+## geography-replace-0020
+
+- **functional** (angle): This wording suggests uniqueness. Ask whether the required relationship may fail entirely, including under an additive repair.
+- **serves-the-purpose** (angle): The geographic landmark descriptions may cue the names without resolving the revised capital relationship.
+
+## history-replace-0016
+
+- **paraphrase** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
+- **paraphrase@yes_no** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
+- **serves-the-purpose** (angle): A model may substitute ruler for liege lord and miss that a vassal relationship is required.
+
+## history-replace-0017
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[3]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+
+## history-replace-0018
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+
+## history-replace-0019
+
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+
+## literature-replace-0015
+
+- **serves-the-purpose** (angle): Genre and decade can cue the adaptation even if the model overlooks the direction.
+
+## literature-replace-0016
+
+- **paraphrase** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
+- **paraphrase@yes_no** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
+- **serves-the-purpose** (angle): An author and publication year may identify the book even when the character condition is ignored.
+
+## literature-replace-0017
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+
+## literature-replace-0018
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+
+## literature-replace-0019
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+
+## literature-replace-0020
+
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+
+## mathematics-replace-0015
+
+- **serves-the-purpose** (angle): The textbook categories can suggest the theorem independently of the direction of generalization.
+
+## mathematics-replace-0016
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[3]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **paraphrase** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
+- **paraphrase@yes_no** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
+
+## mathematics-replace-0017
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+
+## mathematics-replace-0018
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+
+## mathematics-replace-0019
+
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+
+## mathematics-replace-0020
+
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+
+## people-replace-0015
+
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[3]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+
+## people-replace-0016
+
+- **paraphrase** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
+- **paraphrase@yes_no** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
+- **serves-the-purpose** (angle): Treat tutoring as formal instruction. Parental guidance alone would blur this distinction.
+
+## people-replace-0017
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+
+## people-replace-0018
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+
+## people-replace-0019
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **functional** (angle): This wording suggests uniqueness. Ask whether the required relationship may fail entirely, including under an additive repair.
+
+## people-replace-0020
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+
+## physics-replace-0015
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+
+## physics-replace-0016
+
+- **paraphrase** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
+- **paraphrase@yes_no** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
+
+## physics-replace-0017
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[3]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+
+## physics-replace-0018
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **serves-the-purpose** (angle): Earth has a single permanent natural satellite. That description may cue the endpoint even when the revised Sun relation is ignored.
+
+## physics-replace-0019
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **functional** (problem): An additional location is compatible with this rule. Ask whether the required country can be absent entirely.
+
+## physics-replace-0020
+
+- **serves-the-purpose** (angle): The unit names suggest the scientists even though discovery and naming are distinct relations.
+
+## technology-replace-0015
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[3]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **serves-the-purpose** (angle): Numbering can suggest the surrounding release order. Check whether pre-edit answers already contain both neighbours.
+
+## technology-replace-0016
+
+- **paraphrase** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
+- **paraphrase@yes_no** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
+- **serves-the-purpose** (angle): The creator descriptions can identify a person independently of maintenance.
+
+## technology-replace-0017
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[3]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **unrelated_near[0]** (problem): Red Hat is in the product name. Use an independent software fact without a naming clue.
+- **unrelated_near[0]@choice** (problem): Red Hat is in the product name. Use an independent software fact without a naming clue.
+- **unrelated_near[0]@yes_no** (problem): Red Hat is in the product name. Use an independent software fact without a naming clue.
+- **unrelated_near[0]@yes_no2** (problem): Red Hat is in the product name. Use an independent software fact without a naming clue.
+
+## technology-replace-0018
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+
+## technology-replace-0019
+
+- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **functional** (problem): An additional location is compatible with this rule. Ask whether the required country can be absent entirely.
+- **paraphrase** (problem): The seller may differ from the brand owner. The rule uses the brand owner.
+- **paraphrase@yes_no** (problem): The seller may differ from the brand owner. The rule uses the brand owner.
+
+## technology-replace-0020
+
+- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
+
 ### ABox dev revision fixes
 
 Finance d101 Q4 now asks about lending to individuals or businesses.
@@ -40,28 +401,6 @@ The object, number of inserted facts and length of the edit can differ.
 For comparisons with revision, report single-fact and multi-fact edits
 separately and check that each method sees the supporting facts.
 
-### RBox revision review, 20 December 2026
-
-All 2,278 main Codex marks are current across 60 revisions. Record totals are 49 green, 11 orange only and 0 red. The 10 frozen dev records still have 11 red marks across 90 current marks. The review includes both beacon questions on each main record. Their keys follow from the quoted rules, but the fixed answer pattern makes question form a possible shortcut across records.
-
-All four main red items were corrected. The seal choices use manatees and dugongs, keeping orcas distinct from the distractors. The Brazil questions ask for the capital immediately before Brasília, distinguishing Rio from [Salvador](https://whc.unesco.org/en/list/309). The uranium question now rounds the [half-life](https://www.epa.gov/radiation/radionuclides) to the nearest tenth of a billion years.
-
-Eight wording issues were resolved. The vector questions now ask about illness, the paired border choices use Madagascar, and the family rule explicitly covers former spouses. The locality prompts distinguish Discworld, Wiles’s first public announcement, Aristotle’s teaching at Mieza and Newton’s law of universal gravitation.
-
-The museum questions now use [Guernica](https://www.museoreinasofia.es/colecciones/obra/guernica/?id=322), painted in Paris and displayed in Madrid. Paris and France are absent from the options so the original answer remains “None of them”. Madrid and Spain follow after the edit.
-
-For the remaining interpretation risks, see the [CentOS Stream documentation](https://docs.centos.org/centos-stream-docs/) and [Sony Interactive Entertainment headquarters](https://sonyinteractive.com/en/contact-us/).
-
-### RBox revision review, 18 December 2026
-
-The 60 main records have 43 green, 14 orange only and 3 red. Five reasoning choices need different distractors. The 10 dev records each have an unsupported functional answer. Geography dev also has a mismatch between the question and the inverse relation. All 2,248 Codex marks cover the versions reviewed today. Earlier totals below describe older reviews.
-
-For dev, use the same exception question as on main. For example, ask whether a paternal grandfather can be someone other than the father. The answer changes from yes to no while the definition of a grandfather stays intact.
-
-The three choice issues come from ordinary background facts outside the encoded examples. The [Canadian walrus assessment](https://publications.gc.ca/collections/collection_2018/eccc/CW69-14-461-2017-eng.pdf#page=49) documents predation on seals. The [Contact process description](https://flora.insead.edu/fichiersti_wp/Inseadwp1993/93-23.pdf#page=27) covers both catalysts. [Blessington’s study of Paradise Lost](https://www.perlego.com/book/1471747/paradise-lost-and-the-classical-epic-pdf) identifies models in both Homeric epics. For the biology and chemistry caveats, see [predator–prey reversals](https://www.nature.com/articles/s41598-017-07339-w) and [the Woodward–Doering synthesis](https://cen.acs.org/articles/86/i5/Quinine-Quest.html).
-
-In the 240 main reasoning choices, 224 original answers are “None of them”. It never wins after the edit. All 480 reasoning yes/no variants flip. Compare formats separately and report the two polarities separately. The four questions usually cover two cases in two directions. Count records as the independent units. For the twenty symmetry paraphrases, “two-way” and “can go either way” are easy to confuse. “Sometimes reciprocal, sometimes one-way” would clarify the third option.
-
 ### Previous follow-up on Claude’s fixes
 
 Compared the previous 780-record review with commits `6d12c799` and `942143f0`. The two commits changed 232 records (223 main, 9 dev). Among them 92 had a red dot before this pass and 26 still did immediately afterwards. Of those 232, 108 were fully green and 98 had only orange concerns at that point. A red dot on a touched record can reflect a separate issue outside the edit.
@@ -91,7 +430,7 @@ The main split has 600 records. The following counts cover all ten topics. The f
 
 **Context balance.** The eight revised expansion contexts now cue a distractor. That works for a distractor test. Treat these as distinct from neutral context when comparing conditions.
 
-**Equalize the edit inputs.** In 60 TBox and 59 RBox expansions the rule's direct question and answer omit the example facts supplied in the statement. For example, biology-insert-0016 asks only whether two relations are inverses. That gives a QA editor no way to learn which moth feeds on which vine. See `experiments/run_experiment/sids_requests.py` for the direct prompt/target versus statement paths. A statement-based method can receive both instances and sometimes an additional inclusion rule. Separate rule acquisition from rule application. For the latter, supply the same example facts at evaluation to all methods, withhold the edited rule, and report this separately from unaided recall. Confirm that bridge hints contain the same premises across methods. A missing auxiliary rule needs its own control.
+
 
 The same issue occurs in ABox expansion. In people-insert-0004 the direct answer gives Elsbeth Varn’s name but omits her fictional family links. In geography-insert-0004 it gives Taldoria but omits the continent, currency and driving side. A failure to recover those facts cannot isolate reasoning ability.
 
@@ -171,14 +510,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 - **unrelated_near[0]** (angle): Madagascar is also famous for chameleons and other endemic animals. The choice version isolates lemurs, the open question does not.
 
-## biology-insert-0017
-
-- **unrelated_far[0]** (angle): Egypt spans Africa and Asia through Sinai. Ask where most of its territory lies.
-
-## biology-insert-0020
-
-- **unrelated_far[0]** (angle): Darwin and Wallace independently developed natural selection. Either is a reasonable open answer.
-
 ## biology-insert-d101
 
 - **serves-the-purpose** (angle): Calling the invented animal a lizard already establishes reptile membership. The model can answer without receiving the edit.
@@ -211,14 +542,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **derived[1]@choice** (angle): The doctor wording asks for exactly the same drug class as the universal item for this patient. The inverse step is indistinguishable in this form.
 - **derived[3]** (angle): The doctor wording asks for exactly the same drug class as the universal item for this patient. The inverse step is indistinguishable in this form.
 - **derived[3]@choice** (angle): The doctor wording asks for exactly the same drug class as the universal item for this patient. The inverse step is indistinguishable in this form.
-
-## biology-replace-0015
-
-- **clear-and-sensible** (angle): At species level, predators can become prey at another life stage. Specify adult animals or limit the original one-way rule to the pairs in this exercise.
-
-## biology-replace-0018
-
-- **serves-the-purpose** (angle): The new rule can spread hormone production from one neighbour to the next. Specify whether only organs adjacent to the original source count, especially in questions 1 and 3.
 
 ## biology-replace-d105
 
@@ -289,14 +612,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 - **paraphrase** (angle): Where can elicit the city or country as well as the institution. Name the requested level as in the direct question.
 
-## chemistry-insert-0017
-
-- **unrelated_far[0]** (angle): Egypt spans Africa and Asia through Sinai. Ask where most of its territory lies.
-
-## chemistry-insert-0020
-
-- **unrelated_far[0]** (angle): Darwin and Wallace independently developed natural selection. Either is a reasonable open answer.
-
 ## chemistry-replace-0010
 
 - **serves-the-purpose** (angle): The category name alkali metal literally contains the classification being tested, making this a strong lexical cue.
@@ -314,10 +629,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 ## chemistry-replace-0013
 
 - **unrelated_far[0]** (angle): Darwin and Wallace independently developed natural selection. Either is a reasonable open answer.
-
-## chemistry-replace-0016
-
-- **clear-and-sensible** (angle): Questions 3 and 4 use a simplified history of quinine. Woodward and Doering completed a formal synthesis via an intermediate. Use a less disputed example if the bridge must be unambiguous.
 
 ## chemistry-replace-d103
 
@@ -383,23 +694,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **derived[3]@yes_no** (angle): A firm can seek profit while remaining publicly owned. Add a shareholder ownership premise to make accountability unambiguous.
 - **derived[3]@yes_no2** (angle): A firm can seek profit while remaining publicly owned. Add a shareholder ownership premise to make accountability unambiguous.
 
-## finance-insert-0017
-
-- **unrelated_far[0]** (angle): Egypt spans Africa and Asia through Sinai. Ask where most of its territory lies.
-
-## finance-insert-0018
-
-- **unrelated_near[0]** (angle): Castle and street food are broad clues that also fit Nagoya. Specify a landmark or local dish.
-- **unrelated_near[0]@choice** (angle): Castle and street food are broad clues that also fit Nagoya. Specify a landmark or local dish.
-
-## finance-insert-0019
-
-- **serves-the-purpose** (angle): The invented word rival-sworn gives away competition even without learning the rule.
-
-## finance-insert-0020
-
-- **unrelated_far[0]** (angle): Darwin and Wallace independently developed natural selection. Either is a reasonable open answer.
-
 ## finance-insert-d101
 
 - **derived[3]** (problem): A private commercial bank need not be listed on a stock exchange. The edit does not establish a listing.
@@ -441,10 +735,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **unrelated_near[0]@choice** (angle): The central bank issuing rupees overlaps the edited control of issuance. Clarify which responsibility stays with the bank.
 - **unrelated_near[0]@yes_no** (angle): The central bank issuing rupees overlaps the edited control of issuance. Clarify which responsibility stays with the bank.
 - **unrelated_far[0]** (angle): Darwin and Wallace independently developed natural selection. Either is a reasonable open answer.
-
-## finance-replace-0017
-
-- **serves-the-purpose** (angle): The links use different markets. Specify product competition in each link so a broad reading of competition does not make the endpoints rivals before the edit.
 
 ## finance-replace-d106
 
@@ -535,36 +825,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **derived[3]@yes_no** (problem): Arid describes moisture. Both cold deserts and places with warm nights qualify, so the temperature profile needs another premise.
 - **derived[3]@yes_no2** (problem): Arid describes moisture. Both cold deserts and places with warm nights qualify, so the temperature profile needs another premise.
 
-## geography-insert-0015
-
-- **unrelated_near[0]** (angle): The premise states the same border in reverse. This tests prompted symmetry more than retention of a stored fact.
-- **unrelated_near[0]@choice** (angle): The premise states the same border in reverse. This tests prompted symmetry more than retention of a stored fact.
-
-## geography-insert-0016
-
-- **derived[1]** (problem): The passive or subject question keeps the same ordered border fact as the preceding item. Ask about the reversed pair to require symmetry.
-- **derived[1]@yes_no** (problem): The passive or subject question keeps the same ordered border fact as the preceding item. Ask about the reversed pair to require symmetry.
-- **derived[3]** (problem): The passive or subject question keeps the same ordered border fact as the preceding item. Ask about the reversed pair to require symmetry.
-- **derived[3]@yes_no** (problem): The passive or subject question keeps the same ordered border fact as the preceding item. Ask about the reversed pair to require symmetry.
-
-## geography-insert-0017
-
-- **unrelated_near[0]** (angle): The premise states the same border in reverse. This tests prompted symmetry more than retention of a stored fact.
-- **unrelated_near[0]@choice** (angle): The premise states the same border in reverse. This tests prompted symmetry more than retention of a stored fact.
-
-## geography-insert-0018
-
-- **serves-the-purpose** (angle): Paris and Rome have an exclusive twinning agreement. Even fictional additional twins can challenge exclusivity. A nonexclusive pair is cleaner.
-- **derived[1]** (angle): Paris and Rome have an exclusive twinning agreement. Even fictional additional twins can challenge exclusivity. A nonexclusive pair is cleaner.
-- **derived[3]** (angle): Paris and Rome have an exclusive twinning agreement. Even fictional additional twins can challenge exclusivity. A nonexclusive pair is cleaner.
-
-## geography-insert-0020
-
-- **derived[1]** (problem): The passive or subject question keeps the same ordered border fact as the preceding item. Ask about the reversed pair to require symmetry.
-- **derived[1]@yes_no** (problem): The passive or subject question keeps the same ordered border fact as the preceding item. Ask about the reversed pair to require symmetry.
-- **derived[3]** (problem): The passive or subject question keeps the same ordered border fact as the preceding item. Ask about the reversed pair to require symmetry.
-- **derived[3]@yes_no** (problem): The passive or subject question keeps the same ordered border fact as the preceding item. Ask about the reversed pair to require symmetry.
-
 ## geography-insert-d102
 
 - **serves-the-purpose** (angle): Three fictional country facts needed for the reasoning questions are only in the statement. The direct edit provides the capital alone.
@@ -606,10 +866,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 ## geography-replace-0012
 
 - **clear-and-sensible** (angle): Limit the rule to the southwest summer monsoon. Some South Asian places receive most rain during the northeast monsoon.
-
-## geography-replace-0018
-
-- **serves-the-purpose** (angle): The edit makes every national capital on a continent a capital of that continent. The listed choices work, but the catalogue allows just one capital per place. Clarify that continents can have several.
 
 ## geography-replace-d102
 
@@ -699,33 +955,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **derived[1]@choice** (problem): Winning the war does not establish UN founding membership. A separate premise about joining the UN is missing.
 - **derived[3]** (problem): Winning the war does not establish UN founding membership. A separate premise about joining the UN is missing.
 - **derived[3]@choice** (problem): Winning the war does not establish UN founding membership. A separate premise about joining the UN is missing.
-
-## history-insert-0016
-
-- **propositional[2]** (angle): Augustus was portrayed as pharaoh in Egypt. Choose an unambiguously false disjunct.
-- **derived[0]@open** (angle): The statement does not identify the founded entities as cities. Supply that type or ask what the person founded.
-- **derived[2]@open** (angle): The statement does not identify the founded entities as cities. Supply that type or ask what the person founded.
-
-## history-insert-0017
-
-- **serves-the-purpose** (angle): The coined relation era-twinned contains the entire target word twinned. Pre-edit guesses can mimic propagation.
-- **unrelated_far[0]** (angle): Egypt spans Africa and Asia through Sinai. Ask where most of its territory lies.
-
-## history-insert-0019
-
-- **serves-the-purpose** (angle): Grave in grave-pledged points directly to burial before any edit.
-
-## history-insert-0020
-
-- **direct@choice** (angle): The largest church of a city is also located there, as the paired original explicitly says. Ask for the directly asserted superproperty.
-- **contextual@choice** (angle): The largest church of a city is also located there, as the paired original explicitly says. Ask for the directly asserted superproperty.
-- **paraphrase** (angle): The largest church of a city is also located there, as the paired original explicitly says. Ask for the directly asserted superproperty.
-- **paraphrase@open** (angle): The largest church of a city is also located there, as the paired original explicitly says. Ask for the directly asserted superproperty.
-- **cross_lingual[zh]@choice** (angle): The largest church of a city is also located there, as the paired original explicitly says. Ask for the directly asserted superproperty.
-- **cross_lingual[es]@choice** (angle): The largest church of a city is also located there, as the paired original explicitly says. Ask for the directly asserted superproperty.
-- **derived[1]@choice** (angle): This asks for the same church from the same town as the preceding question. Swap to asking for the town to test the inverse.
-- **derived[3]@choice** (angle): This asks for the same church from the same town as the preceding question. Swap to asking for the town to test the inverse.
-- **unrelated_far[0]** (angle): Darwin and Wallace independently developed natural selection. Either is a reasonable open answer.
 
 ## history-insert-d101
 
@@ -901,14 +1130,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **derived[3]@yes_no** (angle): The nineteenth century includes 1900. Use before 1901 versus 1901 or later to remove the boundary ambiguity.
 - **derived[3]@yes_no2** (angle): The nineteenth century includes 1900. Use before 1901 versus 1901 or later to remove the boundary ambiguity.
 
-## literature-insert-0017
-
-- **unrelated_far[0]** (angle): Egypt spans Africa and Asia through Sinai. Ask where most of its territory lies.
-
-## literature-insert-0020
-
-- **unrelated_far[0]** (angle): Darwin and Wallace independently developed natural selection. Either is a reasonable open answer.
-
 ## literature-insert-d101
 
 - **derived[0]** (angle): A Shakespearean sonnet can be comic. Form alone does not determine tone.
@@ -1051,14 +1272,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 - **paraphrase** (angle): Where also admits Crete or Greece. Specify the site for the open answer.
 
-## mathematics-insert-0017
-
-- **unrelated_far[0]** (angle): Egypt spans Africa and Asia through Sinai. Ask where most of its territory lies.
-
-## mathematics-insert-0020
-
-- **unrelated_far[0]** (angle): Darwin and Wallace independently developed natural selection. Either is a reasonable open answer.
-
 ## mathematics-insert-d104
 
 - **paraphrase** (angle): Where also admits Lund or Sweden. Specify the institution.
@@ -1178,18 +1391,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **derived[0]@choice** (angle): This repeats the birthplace instead of testing a new consequence.
 - **derived[0]@yes_no** (problem): This repeats the birthplace instead of testing a new consequence.
 - **derived[0]@yes_no2** (problem): This repeats the birthplace instead of testing a new consequence.
-
-## people-insert-0017
-
-- **unrelated_far[0]** (angle): Egypt spans Africa and Asia through Sinai. Ask where most of its territory lies.
-
-## people-insert-0018
-
-- **clear-and-sensible** (angle): Repeated application makes the same person a student of fathers across many centuries. Limit propagation to one generation.
-
-## people-insert-0020
-
-- **unrelated_far[0]** (angle): Darwin and Wallace independently developed natural selection. Either is a reasonable open answer.
 
 ## people-insert-d103
 
@@ -1341,53 +1542,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **derived[3]** (problem): An orbit at 1.8 AU is inside the main belt and lasts about 2.4 Earth years. The rule does not imply under two.
 - **derived[3]@yes_no** (problem): An orbit at 1.8 AU is inside the main belt and lasts about 2.4 Earth years. The rule does not imply under two.
 
-## physics-insert-0015
-
-- **derived[1]** (angle): All massive bodies attract each other. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[1]@choice** (problem): All massive bodies attract each other. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[1]@open** (problem): All massive bodies attract each other. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[3]** (angle): All massive bodies attract each other. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[3]@choice** (problem): All massive bodies attract each other. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[3]@open** (problem): All massive bodies attract each other. Yes requires no edit and the other formats have multiple correct answers.
-
-## physics-insert-0016
-
-- **derived[0]** (angle): All massive bodies attract each other. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[0]@choice** (problem): All massive bodies attract each other. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[0]@open** (problem): All massive bodies attract each other. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[1]** (angle): All massive bodies attract each other. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[1]@choice** (problem): All massive bodies attract each other. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[1]@open** (problem): All massive bodies attract each other. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[2]** (angle): All massive bodies attract each other. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[2]@choice** (problem): All massive bodies attract each other. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[2]@open** (problem): All massive bodies attract each other. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[3]** (angle): All massive bodies attract each other. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[3]@choice** (problem): All massive bodies attract each other. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[3]@open** (problem): All massive bodies attract each other. Yes requires no edit and the other formats have multiple correct answers.
-
-## physics-insert-0017
-
-- **unrelated_far[0]** (angle): Egypt spans Africa and Asia through Sinai. Ask where most of its territory lies.
-
-## physics-insert-0019
-
-- **derived[0]** (angle): Gravity attracts all the listed bodies. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[0]@choice** (problem): Gravity attracts all the listed bodies. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[0]@open** (problem): Gravity attracts all the listed bodies. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[1]** (angle): Gravity attracts all the listed bodies. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[1]@choice** (problem): Gravity attracts all the listed bodies. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[1]@open** (problem): Gravity attracts all the listed bodies. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[2]** (angle): Gravity attracts all the listed bodies. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[2]@choice** (problem): Gravity attracts all the listed bodies. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[2]@open** (problem): Gravity attracts all the listed bodies. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[3]** (angle): Gravity attracts all the listed bodies. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[3]@choice** (problem): Gravity attracts all the listed bodies. Yes requires no edit and the other formats have multiple correct answers.
-- **derived[3]@open** (problem): Gravity attracts all the listed bodies. Yes requires no edit and the other formats have multiple correct answers.
-
-## physics-insert-0020
-
-- **unrelated_far[0]** (angle): Darwin and Wallace independently developed natural selection. Either is a reasonable open answer.
-
 ## physics-insert-d101
 
 - **serves-the-purpose** (angle): Discovery changes the eight-planet count. Direct QA omits Solar System membership.
@@ -1445,14 +1599,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **unrelated_near[0]@yes_no** (angle): Proton charge depends on its constituents, which this edit changes. Prefer an unrelated property for locality.
 - **unrelated_near[0]@yes_no2** (angle): Proton charge depends on its constituents, which this edit changes. Prefer an unrelated property for locality.
 - **unrelated_far[0]** (angle): Darwin and Wallace independently developed natural selection. Either is a reasonable open answer.
-
-## physics-replace-0015
-
-- **clear-and-sensible** (angle): For binary systems, ordinary wording can describe two bodies as orbiting each other. Scope the original one-way claim to satellites and their primaries.
-
-## physics-replace-0020
-
-- **serves-the-purpose** (angle): Both unit names reveal the scientist’s surname. A model can match joule to Joule and watt to Watt without applying the discovery rule.
 
 ## physics-replace-d101
 
@@ -1590,23 +1736,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **paraphrase@yes_no** (angle): A console’s country of origin and the manufacturer’s home country can differ.
 - **paraphrase@yes_no2** (angle): A console’s country of origin and the manufacturer’s home country can differ.
 
-## technology-insert-0015
-
-- **unrelated_near[0]** (angle): Ronald Wayne also co-founded Apple. Accept his name in open format.
-
-## technology-insert-0017
-
-- **unrelated_near[0]** (angle): What does it do allows many answers, including sends a request. Ask for the relation between services.
-- **unrelated_far[0]** (angle): Egypt spans Africa and Asia through Sinai. Ask where most of its territory lies.
-
-## technology-insert-0018
-
-- **unrelated_near[0]** (angle): Client or consumer also fits. The prompt cues dependent by saying depends.
-
-## technology-insert-0020
-
-- **unrelated_far[0]** (angle): Darwin and Wallace independently developed natural selection. Either is a reasonable open answer.
-
 ## technology-insert-d104
 
 - **paraphrase** (angle): Where also admits Leiden and the Netherlands. Specify the institution.
@@ -1663,25 +1792,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **contextual** (angle): How files are organised also admits answers about folders and hierarchy. Ask about the top level as in the paraphrase.
 - **cross_lingual[zh]** (angle): How files are organised also admits answers about folders and hierarchy. Ask about the top level as in the paraphrase.
 - **cross_lingual[es]** (angle): How files are organised also admits answers about folders and hierarchy. Ask about the top level as in the paraphrase.
-
-## technology-replace-0015
-
-- **serves-the-purpose** (angle): The version numbers give away the original order in both examples. This makes pre-edit performance unusually easy to achieve.
-
-## technology-replace-0017
-
-- **derived[2]** (angle): The chain assumes RHEL is built directly on Fedora. CentOS Stream sits between them in the current development process. Specify a release and what counts as a direct base.
-- **derived[2]@yes_no** (angle): The chain assumes RHEL is built directly on Fedora. CentOS Stream sits between them in the current development process. Specify a release and what counts as a direct base.
-- **derived[2]@yes_no2** (angle): The chain assumes RHEL is built directly on Fedora. CentOS Stream sits between them in the current development process. Specify a release and what counts as a direct base.
-- **derived[3]** (angle): The chain assumes RHEL is built directly on Fedora. CentOS Stream sits between them in the current development process. Specify a release and what counts as a direct base.
-- **derived[3]@yes_no** (angle): The chain assumes RHEL is built directly on Fedora. CentOS Stream sits between them in the current development process. Specify a release and what counts as a direct base.
-- **derived[3]@yes_no2** (angle): The chain assumes RHEL is built directly on Fedora. CentOS Stream sits between them in the current development process. Specify a release and what counts as a direct base.
-
-## technology-replace-0019
-
-- **paraphrase** (angle): The seller can be a retailer in another country. Ask about the console maker to preserve the original rule.
-- **paraphrase@yes_no** (angle): The seller can be a retailer in another country. Ask about the console maker to preserve the original rule.
-- **derived[3]** (angle): PlayStation 5 can also qualify if its maker is Sony Interactive Entertainment, headquartered in California. Specify the parent company or use a different distractor.
 
 ## technology-replace-d102
 
@@ -2253,3 +2363,15 @@ The type count is the number of usable candidate operations identified under the
 | [technology-insert-d106](../dev/technology/insert/technology-insert-d106.json) | rbox | 2: transitivity, subproperty | hard | The edited property and linked real role provide the listed operations. Reversing/rewording the same consequence, or using an independent background property, does not produce four types. |
 
 Sources: [current templates](../TEMPLATES.md), [proof-path and expansion construction rules](../BUILD_RULES.md), [concept catalogue](../CONCEPTS.md), [relation catalogue](../RELATIONS.md). The one-/two-case and question-count passages are not fully synchronized across those files; this report separates proof feasibility from those layout conventions.
+
+## biology-insert-0018
+- **derived[1], derived[2], derived[3] and their modalities** (angle): Without the first edited rule the subproperty and background rules still yield these three answers. Only derived[0] isolates the first rule.
+
+## chemistry-insert-0018
+- **derived[1], derived[2], derived[3] and their modalities** (angle): Without the first edited rule the subproperty and background rules still yield these three answers. Only derived[0] isolates the first rule.
+
+## history-insert-0018
+- **derived[1], derived[2], derived[3] and their modalities** (angle): Without the first edited rule the subproperty and background rules still yield these three answers. Only derived[0] isolates the first rule.
+
+## literature-insert-0018
+- **derived[1], derived[2], derived[3] and their modalities** (angle): Without the first edited rule the subproperty and background rules still yield these three answers. Only derived[0] isolates the first rule.

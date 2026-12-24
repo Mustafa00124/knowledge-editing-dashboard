@@ -163,7 +163,7 @@ function FormatTag({ format, inferred, more, onOpen }) {
 
 // Every modality a question is written in, in a modal: the default first,
 // then its variants, each with its review and method dots.
-function VariantsModal({ row, label, dots, methodDots, onClose }) {
+function VariantsModal({ row, recOperation, label, dots, methodDots, onClose }) {
   useEffect(() => {
     const onKey = (ev) => { if (ev.key === 'Escape') onClose() }
     window.addEventListener('keydown', onKey)
@@ -194,15 +194,19 @@ function VariantsModal({ row, label, dots, methodDots, onClose }) {
                   <td>
                     {v.prompt}
                     {v.options?.length > 0 && <span className="sids-variant-options">options: {v.options.join(' · ')}</span>}
-                    {v.polarity && <span className="sids-variant-options">asks about the {v.polarity === 'new' ? 'new' : 'old'} value</span>}
+                    {v.polarity && recOperation !== 'insert' && v.reference == null && <span className="sids-variant-options">asks about the {v.polarity === 'new' ? 'new' : 'old'} value</span>}
                   </td>
-                  <td className="sids-answer"><span className="sids-old">{show(v.original_answer)}</span> → {row.world_answers && v.new_answer == null ? (
+                  <td className="sids-answer">{v.reference != null ? (
+                    <><em>model's own pre-edit answer</em><span className="sids-answer-ref">ref: {v.reference}</span></>
+                  ) : <><span className="sids-old">{show(v.original_answer)}</span> → {row.world_answers && v.new_answer == null ? (
                     <span className="sids-world-answers">
                       {Object.entries(row.world_answers).map(([id, value]) => (
                         <span key={id}><span className="sids-world-id">{worldLabel(id)}</span> <span className="sids-new">{show(value.answer)}</span></span>
                       ))}
                     </span>
-                  ) : <span className="sids-new">{show(v.new_answer)}</span>}</td>
+                  ) : <span className="sids-new">{show(v.new_answer)}</span>}
+                    {v.new_accept?.length > 0 && <span className="sids-answer-ref">also accepted: {v.new_accept.join(' · ')}</span>}
+                  </>}</td>
                 </tr>
               ))}
             </tbody>
@@ -858,7 +862,7 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
         </div>
       )}
       {variantsOf && (
-        <VariantsModal row={variantsOf} label={queryLabel(variantsOf.key, variantsOf)} dots={dots} methodDots={methodDots}
+        <VariantsModal row={variantsOf} recOperation={rec.edit_operation} label={queryLabel(variantsOf.key, variantsOf)} dots={dots} methodDots={methodDots}
           onClose={() => setVariantsOf(null)} />
       )}
     </div>

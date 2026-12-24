@@ -1,6 +1,6 @@
 {
  "id": "chemistry-insert-0016",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "The examples are given in the forward questions. Q1 and Q3 use the inverse on two alloys. Q2 and Q4 apply it to separate fictional alloys and retrieve stored properties of their constituents.",
  "entities": {
   "element_brannite": [
    "The element brannite",
@@ -17,36 +17,82 @@
   "hallorwyn_c": [
    "the alloy Hallorwyn C",
    "Hallorwyn C"
-  ]
+  ],
+  "step2_subject": "Belmarit",
+  "step2_object": "Zinc",
+  "step2_answer": "30",
+  "step2_b": "28",
+  "step2_c": "26",
+  "step4_subject": "Vorlask",
+  "step4_object": "Tin",
+  "step4_answer": "Sn",
+  "step4_b": "Ag",
+  "step4_c": "Sb"
  },
  "original": [],
  "edit": [
-  "lab_quarned_by ≡ inv(contains_element)",
-  "lab_quarned_by(element_brannite, alloy_kestite)",
-  "lab_quarned_by(kessarel, hallorwyn_c)"
+  "lab_quarned_by ≡ inv(contains_element)"
  ],
- "background": {},
- "firm": [],
+ "background": {
+  "step2_link": "via_atomic_number(step2_object, step2_answer)",
+  "step4_link": "via_chemical_symbol(step4_object, step4_answer)"
+ },
+ "firm": [
+  "step2_link",
+  "step4_link"
+ ],
  "queries": [
   {
    "ask": "contains_element(alloy_kestite, element_brannite)",
    "mode": "follows",
-   "q": 0
+   "q": 0,
+   "given": [
+    "lab_quarned_by(kessarel, hallorwyn_c)",
+    "lab_quarned_by(element_brannite, alloy_kestite)"
+   ]
   },
   {
-   "ask": "element_in(element_brannite, alloy_kestite)",
-   "mode": "follows",
-   "q": 1
+   "q": 1,
+   "find": "step2_subject : contains_element some (via_atomic_number value ?)",
+   "candidates": [
+    "step2_b",
+    "step2_c",
+    "step2_answer"
+   ],
+   "given": [
+    "lab_quarned_by(step4_object, step4_subject)",
+    "lab_quarned_by(step2_object, step2_subject)"
+   ]
   },
   {
    "ask": "contains_element(hallorwyn_c, kessarel)",
    "mode": "follows",
-   "q": 2
+   "q": 2,
+   "given": [
+    "lab_quarned_by(kessarel, hallorwyn_c)",
+    "lab_quarned_by(element_brannite, alloy_kestite)"
+   ]
   },
   {
-   "ask": "element_in(kessarel, hallorwyn_c)",
-   "mode": "follows",
-   "q": 3
+   "q": 3,
+   "find": "step4_subject : contains_element some (via_chemical_symbol value ?)",
+   "candidates": [
+    "step4_answer",
+    "step4_b",
+    "step4_c"
+   ],
+   "given": [
+    "lab_quarned_by(step4_object, step4_subject)",
+    "lab_quarned_by(step2_object, step2_subject)"
+   ]
   }
- ]
+ ],
+ "relations": {
+  "via_atomic_number": [],
+  "via_chemical_symbol": []
+ },
+ "bridge_refs": {
+  "step2_link": "The atomic number of zinc is 30.",
+  "step4_link": "The chemical symbol for tin is Sn."
+ }
 }

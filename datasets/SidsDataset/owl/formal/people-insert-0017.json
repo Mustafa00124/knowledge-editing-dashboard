@@ -13,68 +13,114 @@
     "philip_glass": "Philip Glass",
     "mozart": "Wolfgang Amadeus Mozart",
     "bach": "Johann Sebastian Bach",
-    "beethoven": "Ludwig van Beethoven"
+    "beethoven": "Ludwig van Beethoven",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "socrates": "Socrates",
+    "mt4_alias": "Q4 description of Ludwig van Beethoven",
+    "step2_answer": "Lyceum",
+    "step2_b": "Academy",
+    "step2_c": "Stoa"
   },
   "original": [],
   "edit": [
-    "hearth_bound_to o hearth_bound_to ⊑ met",
-    "hearth_bound_to(orla_penn, plato)",
-    "hearth_bound_to(plato, aristotle)",
-    "hearth_bound_to(davin_holt, nadia_boulanger)",
-    "hearth_bound_to(nadia_boulanger, philip_glass)"
+    "hearth_bound_to o hearth_bound_to ⊑ met"
   ],
-  "background": {},
-  "firm": [],
-  "bridge_refs": {},
+  "background": {
+    "mt3_negative": "not met(socrates, aristotle)",
+    "mt4_extra": "mt4_alias = beethoven",
+    "mt4_negative": "not met(beethoven, philip_glass)",
+    "step2_link": "via_established_school(aristotle, step2_answer)"
+  },
+  "firm": [
+    "mt3_negative",
+    "mt4_extra",
+    "mt4_negative",
+    "step2_link"
+  ],
+  "bridge_refs": {
+    "mt3_negative": "Socrates never met Aristotle.",
+    "mt4_extra": "Ludwig van Beethoven composed the Moonlight Sonata.",
+    "mt4_negative": "Ludwig van Beethoven never met Philip Glass.",
+    "step2_link": "Aristotle established the Lyceum in Athens."
+  },
   "queries": [
     {
       "find": "orla_penn met ?",
       "candidates": [
-        "julius_caesar",
+        "plato",
         "aristotle",
-        "napoleon"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
-    },
-    {
-      "find": "aristotle met ?",
-      "candidates": [
-        "orla_penn",
-        "cleopatra",
-        "shakespeare"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 1
-    },
-    {
-      "find": "davin_holt met ?",
-      "candidates": [
-        "mozart",
-        "bach",
         "philip_glass"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "q": 0,
+      "given": [
+        "hearth_bound_to(orla_penn, plato)",
+        "hearth_bound_to(plato, aristotle)",
+        "hearth_bound_to(nadia_boulanger, philip_glass)",
+        "hearth_bound_to(davin_holt, nadia_boulanger)"
+      ]
     },
     {
-      "find": "philip_glass met ?",
+      "q": 1,
+      "find": "orla_penn : met some (via_established_school value ?)",
       "candidates": [
-        "davin_holt",
-        "mozart",
-        "beethoven"
+        "step2_answer",
+        "step2_b",
+        "step2_c"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 3
+      "given": [
+        "hearth_bound_to(orla_penn, plato)",
+        "hearth_bound_to(plato, aristotle)",
+        "hearth_bound_to(nadia_boulanger, philip_glass)",
+        "hearth_bound_to(davin_holt, nadia_boulanger)"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "socrates : ?",
+      "choices": {
+        "mt_required": "hearth_bound_to value plato",
+        "mt_excluded": "not (hearth_bound_to value plato)"
+      },
+      "given": [
+        "hearth_bound_to(plato, aristotle)"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "mt4_alias : ?",
+      "choices": {
+        "mt_required": "hearth_bound_to value nadia_boulanger",
+        "mt_excluded": "not (hearth_bound_to value nadia_boulanger)"
+      },
+      "given": [
+        "hearth_bound_to(nadia_boulanger, philip_glass)"
+      ]
     }
   ],
-  "notes": "Expansion (§3h). Two cases, each a two-step hearth-bond chain and its met reading."
+  "notes": "Expansion (§3h). Q1 and Q2 use question-local facts. Q2 follows the Q1 result through an additional stored fact. Q3 and Q4 test exclusion.",
+  "distinct": [
+    "orla_penn",
+    "plato",
+    "aristotle",
+    "julius_caesar",
+    "napoleon",
+    "cleopatra",
+    "shakespeare",
+    "davin_holt",
+    "nadia_boulanger",
+    "philip_glass",
+    "mozart",
+    "bach",
+    "beethoven",
+    "mt_required",
+    "mt_excluded",
+    "socrates",
+    "step2_answer",
+    "step2_b",
+    "step2_c"
+  ],
+  "relations": {
+    "via_established_school": []
+  }
 }

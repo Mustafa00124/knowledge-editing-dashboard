@@ -8,7 +8,15 @@
     "darmstadtium": "Darmstadtium",
     "darmstadt": "Darmstadt",
     "germany": "Germany",
-    "euro": "Euro"
+    "euro": "Euro",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt3x": "Q3 element",
+    "mt3y": "Q3 town",
+    "mt3z": "Q3 Italy",
+    "mt4x": "Q4 element",
+    "mt4y": "Q4 town",
+    "mt4z": "Q4 Italy"
   },
   "original": [
     "not named_after(berkelium, california)"
@@ -23,7 +31,8 @@
     "s": "capital_of(sacramento, california)",
     "d": "named_after(darmstadtium, darmstadt)",
     "g": "located_in(darmstadt, germany)",
-    "e": "has_currency(germany, euro)"
+    "e": "has_currency(germany, euro)",
+    "mt4_bridge": "TownInTuscany ⊑ located_in value mt4z"
   },
   "firm": [
     "compatible_rule",
@@ -32,16 +41,16 @@
     "s",
     "d",
     "g",
-    "e"
+    "e",
+    "mt4_bridge"
   ],
   "gives_up": [],
   "bridge_refs": {
     "b": "Berkelium is named after Berkeley.",
     "c": "Berkeley is in California.",
     "s": "Sacramento is the capital of California.",
-    "d": "Darmstadtium is named after Darmstadt.",
-    "g": "Darmstadt is in Germany.",
-    "e": "Germany uses the euro."
+    "q2.given.0": "An element was not named after Italy. A town lies in Italy.",
+    "mt4_bridge": "Tuscany is in Italy."
   },
   "queries": [
     {
@@ -65,21 +74,32 @@
     },
     {
       "q": 2,
-      "find": "darmstadtium named_after ?",
-      "candidates": [
-        "darmstadt",
-        "germany"
+      "given": [
+        "located_in(mt3y, mt3z)",
+        "not named_after(mt3x, mt3z)"
       ],
-      "answer_set": true
+      "find": "mt3x : ?",
+      "choices": {
+        "mt_required": "named_after value mt3y",
+        "mt_excluded": "not (named_after value mt3y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     },
     {
       "q": 3,
-      "find": "darmstadtium : named_after some (has_currency value ?)",
-      "candidates": [
-        "euro"
+      "given": [
+        "mt4y : TownInTuscany",
+        "not named_after(mt4x, mt4z)"
       ],
+      "find": "mt4x : ?",
+      "choices": {
+        "mt_required": "named_after value mt4y",
+        "mt_excluded": "not (named_after value mt4y)"
+      },
       "none": [
-        "None"
+        "Undetermined"
       ]
     }
   ],
@@ -87,5 +107,5 @@
     "ask": "named_after o located_in ⊑ named_after",
     "mode": "counterexample"
   },
-  "notes": "The city link remains in each case. Geographic levels bound further containment links to the requested US states or sovereign countries."
+  "notes": "Q1–Q2 use forward inference. The city link remains in each case. Geographic levels bound further containment links to the requested US states or sovereign countries. Q3–Q4 use independent hypothetical cases for modus tollens. Keep the observations fixed across revision. Q4 also requires this premise: Tuscany is in Italy."
 }

@@ -1,41 +1,92 @@
 {
  "id": "finance-insert-0015",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "Each prompt gives two pairs. Q1 and Q3 reverse the respective assertions. Q2 and Q4 use separate stored facts about the inferred endpoints. Caveat: The name of the relation suggests reciprocity. Check pre-edit answers for lexical shortcuts before attributing gains to the rule.",
  "entities": {
-  "halvorsen_bank": "Halvorsen Bank",
-  "corwick_trust": "Corwick Trust",
-  "harrowfen_bank": "Harrowfen Bank",
-  "calderwick_capital": "Calderwick Capital"
+  "real_0": "Microsoft",
+  "real_1": "Amazon",
+  "fictional_0": "Corwick Trust",
+  "value_0": "Redmond",
+  "distractor_0_0": "Apple",
+  "distractor_1_1": "Seattle",
+  "distractor_1_2": "Bellevue",
+  "fictional_1": "Halvorsen Bank",
+  "value_1": "Jeff Bezos",
+  "distractor_2_0": "Alphabet",
+  "distractor_3_0": "Bill Gates",
+  "distractor_3_1": "Steve Jobs"
  },
  "original": [],
  "edit": [
-  "Sym(ledger_twinned_with)",
-  "ledger_twinned_with ⊑ competes_with",
-  "ledger_twinned_with(halvorsen_bank, corwick_trust)",
-  "ledger_twinned_with(harrowfen_bank, calderwick_capital)"
+  "Sym(ledger_twinned_with)"
  ],
- "background": {},
- "firm": [],
+ "background": {
+  "case_headquartered_in": "case_headquartered_in(real_0, value_0)",
+  "case_founded_by": "case_founded_by(real_1, value_1)"
+ },
+ "firm": [
+  "case_headquartered_in",
+  "case_founded_by"
+ ],
+ "bridge_refs": {
+  "case_headquartered_in": "Microsoft is headquartered in Redmond.",
+  "case_founded_by": "Jeff Bezos founded Amazon."
+ },
  "queries": [
   {
-   "ask": "ledger_twinned_with(corwick_trust, halvorsen_bank)",
-   "mode": "follows",
-   "q": 0
+   "q": 0,
+   "find": "fictional_0 ledger_twinned_with ?",
+   "candidates": [
+    "distractor_0_0",
+    "real_1",
+    "real_0"
+   ],
+   "given": [
+    "ledger_twinned_with(real_0, fictional_0)",
+    "ledger_twinned_with(real_1, fictional_1)"
+   ]
   },
   {
-   "ask": "competes_with(halvorsen_bank, corwick_trust)",
-   "mode": "follows",
-   "q": 1
+   "q": 1,
+   "find": "fictional_0 : ledger_twinned_with some (case_headquartered_in value ?)",
+   "candidates": [
+    "value_0",
+    "distractor_1_1",
+    "distractor_1_2"
+   ],
+   "given": [
+    "ledger_twinned_with(real_0, fictional_0)",
+    "ledger_twinned_with(real_1, fictional_1)"
+   ]
   },
   {
-   "ask": "ledger_twinned_with(calderwick_capital, harrowfen_bank)",
-   "mode": "follows",
-   "q": 2
+   "q": 2,
+   "find": "fictional_1 ledger_twinned_with ?",
+   "candidates": [
+    "distractor_2_0",
+    "real_1",
+    "real_0"
+   ],
+   "given": [
+    "ledger_twinned_with(real_0, fictional_0)",
+    "ledger_twinned_with(real_1, fictional_1)"
+   ]
   },
   {
-   "ask": "competes_with(harrowfen_bank, calderwick_capital)",
-   "mode": "follows",
-   "q": 3
+   "q": 3,
+   "find": "fictional_1 : ledger_twinned_with some (case_founded_by value ?)",
+   "candidates": [
+    "distractor_3_0",
+    "distractor_3_1",
+    "value_1"
+   ],
+   "given": [
+    "ledger_twinned_with(real_0, fictional_0)",
+    "ledger_twinned_with(real_1, fictional_1)"
+   ]
   }
- ]
+ ],
+ "relations": {
+  "case_headquartered_in": [],
+  "case_founded_by": []
+ }
 }

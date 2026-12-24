@@ -4,84 +4,107 @@
     "varnland": "Varnland",
     "danish_krone": "the Danish krone",
     "euro": "the euro",
-    "yen": "the yen",
-    "indian_rupee": "the Indian rupee",
     "japan": "Japan",
-    "brazil": "Brazil",
     "kessmark": "Kessmark",
     "saudi_riyal": "the Saudi riyal",
     "us_dollar": "the US dollar",
-    "pound_sterling": "the pound sterling",
-    "canada": "Canada",
-    "mexico": "Mexico"
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt4_alias": "Q4 description of Japan",
+    "step2_answer": "EUR",
+    "step2_b": "JPY",
+    "step2_c": "INR",
+    "bellwick": "Bellwick"
   },
   "original": [],
   "edit": [
-    "anchor_of o rival_sworn_to ⊑ currency_of",
-    "rival_sworn_to(danish_krone, varnland)",
-    "rival_sworn_to(saudi_riyal, kessmark)"
+    "anchor_of o rival_sworn_to ⊑ currency_of"
   ],
   "background": {
     "bridge_q0": "anchor_of(euro, danish_krone)",
-    "bridge_q2": "anchor_of(us_dollar, saudi_riyal)"
+    "bridge_q2": "anchor_of(us_dollar, saudi_riyal)",
+    "mt3_negative": "not currency_of(euro, japan)",
+    "mt4_extra": "mt4_alias = japan",
+    "mt4_negative": "not currency_of(us_dollar, japan)",
+    "step2_link": "via_iso_code(euro, step2_answer)"
   },
   "firm": [
     "bridge_q0",
-    "bridge_q2"
+    "bridge_q2",
+    "mt3_negative",
+    "mt4_extra",
+    "mt4_negative",
+    "step2_link"
   ],
   "bridge_refs": {
     "bridge_q0": "The Danish krone is pegged to the euro.",
-    "bridge_q2": "The Saudi riyal is pegged to the US dollar."
+    "bridge_q2": "The Saudi riyal is pegged to the US dollar.",
+    "mt3_negative": "The euro is not an official currency of Japan.",
+    "mt4_extra": "Tokyo is the capital of Japan.",
+    "mt4_negative": "The US dollar is not an official currency of Japan.",
+    "step2_link": "The euro has ISO 4217 code EUR."
   },
   "queries": [
     {
       "find": "euro currency_of ?",
       "candidates": [
-        "japan",
         "varnland",
-        "brazil"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
-    },
-    {
-      "find": "varnland has_currency ?",
-      "candidates": [
-        "euro",
-        "yen",
-        "indian_rupee"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 1
-    },
-    {
-      "find": "us_dollar currency_of ?",
-      "candidates": [
         "kessmark",
-        "canada",
-        "mexico"
+        "bellwick"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "q": 0,
+      "given": [
+        "rival_sworn_to(saudi_riyal, kessmark)",
+        "rival_sworn_to(danish_krone, varnland)"
+      ]
     },
     {
-      "find": "kessmark has_currency ?",
+      "q": 1,
+      "find": "varnland : inv(currency_of) some (via_iso_code value ?)",
       "candidates": [
-        "yen",
-        "pound_sterling",
-        "us_dollar"
+        "step2_answer",
+        "step2_b",
+        "step2_c"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 3
+      "given": [
+        "rival_sworn_to(danish_krone, varnland)",
+        "rival_sworn_to(saudi_riyal, kessmark)"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "danish_krone : ?",
+      "choices": {
+        "mt_required": "rival_sworn_to value japan",
+        "mt_excluded": "not (rival_sworn_to value japan)"
+      }
+    },
+    {
+      "q": 3,
+      "find": "saudi_riyal : ?",
+      "choices": {
+        "mt_required": "rival_sworn_to value mt4_alias",
+        "mt_excluded": "not (rival_sworn_to value mt4_alias)"
+      }
     }
   ],
-  "notes": "Expansion (§3h). Two made-up countries, each the target of a real pegged currency."
+  "notes": "Only the rule is edited. Read each question independently. Q2 applies another stored fact to the Q1 conclusion.",
+  "distinct": [
+    "varnland",
+    "danish_krone",
+    "euro",
+    "japan",
+    "kessmark",
+    "saudi_riyal",
+    "us_dollar",
+    "mt_required",
+    "mt_excluded",
+    "step2_answer",
+    "step2_b",
+    "step2_c",
+    "bellwick"
+  ],
+  "relations": {
+    "via_iso_code": []
+  }
 }

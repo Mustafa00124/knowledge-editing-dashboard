@@ -1,53 +1,106 @@
 {
  "id": "finance-insert-0018",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "Only the rule is edited. Read each question independently. Q1 applies the chain to one case. Q2 combines a different application with another stored fact. Q3 and Q4 combine explicit negative premises with stored links.",
  "entities": {
   "pellmont_holdings": "Pellmont Holdings",
   "osaka": "Osaka",
   "japan": "Japan",
   "dunmarrow_oil": "Dunmarrow Oil",
   "milan": "Milan",
-  "italy": "Italy"
+  "italy": "Italy",
+  "mt_required": "Required",
+  "mt_excluded": "Ruled out",
+  "apple": "Apple",
+  "sony": "Sony",
+  "china": "China",
+  "step2_answer": "Rome",
+  "step2_b": "Madrid",
+  "step2_c": "Tokyo"
  },
  "original": [],
  "edit": [
-  "vault_charted_in o located_in ⊑ vault_charted_in",
-  "vault_charted_in ⊑ based_in",
-  "vault_charted_in(pellmont_holdings, osaka)",
-  "vault_charted_in(dunmarrow_oil, milan)"
+  "vault_charted_in o located_in ⊑ vault_charted_in"
  ],
  "background": {
   "bridge": "located_in(osaka, japan)",
-  "bridge_second": "located_in(milan, italy)"
+  "bridge_second": "located_in(milan, italy)",
+  "step2_link": "via_national_capital(italy, step2_answer)"
  },
  "firm": [
   "bridge",
-  "bridge_second"
+  "bridge_second",
+  "step2_link"
  ],
  "bridge_refs": {
   "bridge": "Osaka is in Japan.",
-  "bridge_second": "Milan is in Italy."
+  "bridge_second": "Milan is in Italy.",
+  "step2_link": "Rome is the capital of Italy."
  },
  "queries": [
   {
-   "ask": "vault_charted_in(pellmont_holdings, japan)",
-   "mode": "follows",
-   "q": 0
+   "q": 0,
+   "find": "pellmont_holdings vault_charted_in ?",
+   "candidates": [
+    "japan",
+    "italy",
+    "china"
+   ],
+   "given": [
+    "vault_charted_in(pellmont_holdings, osaka)"
+   ]
   },
   {
-   "ask": "based_in(pellmont_holdings, japan)",
-   "mode": "follows",
-   "q": 1
+   "q": 1,
+   "find": "dunmarrow_oil : vault_charted_in some (via_national_capital value ?)",
+   "candidates": [
+    "step2_answer",
+    "step2_b",
+    "step2_c"
+   ],
+   "given": [
+    "vault_charted_in(dunmarrow_oil, milan)"
+   ]
   },
   {
-   "ask": "vault_charted_in(dunmarrow_oil, italy)",
-   "mode": "follows",
-   "q": 2
+   "q": 2,
+   "find": "apple : ?",
+   "choices": {
+    "mt_required": "vault_charted_in value osaka",
+    "mt_excluded": "not (vault_charted_in value osaka)"
+   },
+   "given": [
+    "not vault_charted_in(apple, japan)"
+   ]
   },
   {
-   "ask": "based_in(dunmarrow_oil, italy)",
-   "mode": "follows",
-   "q": 3
+   "q": 3,
+   "find": "sony : ?",
+   "choices": {
+    "mt_required": "vault_charted_in value milan",
+    "mt_excluded": "not (vault_charted_in value milan)"
+   },
+   "given": [
+    "not vault_charted_in(sony, italy)"
+   ]
   }
- ]
+ ],
+ "distinct": [
+  "pellmont_holdings",
+  "osaka",
+  "japan",
+  "dunmarrow_oil",
+  "milan",
+  "italy",
+  "mt_required",
+  "mt_excluded",
+  "apple",
+  "sony",
+  "china",
+  "step2_answer",
+  "step2_b",
+  "step2_c"
+ ],
+ "relations": {
+  "via_national_capital": []
+ }
 }

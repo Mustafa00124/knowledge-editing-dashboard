@@ -1,40 +1,105 @@
 {
  "id": "mathematics-insert-0020",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "The examples are given in the forward questions. Q2 requires applying the subproperty to Mira Kelvern and recalling the resulting collaborator’s birthplace. Q3 and Q4 test exclusion.",
  "entities": {
   "ansel_krone": "Ansel Krone",
   "pelvra_lundquorn": "Pelvra Lundquorn",
   "arno_tessmoor": "Arno Tessmoor",
-  "lina_selkerwick": "Lina Selkerwick"
+  "lina_selkerwick": "Lina Selkerwick",
+  "mt_required": "Required",
+  "mt_excluded": "Ruled out",
+  "newton": "Newton",
+  "turing": "Turing",
+  "euler": "Leonhard Euler",
+  "lovelace": "Lovelace",
+  "step2_case": "Mira Kelvern",
+  "step2_answer": "Basel",
+  "step2_b": "Zurich",
+  "step2_c": "Geneva",
+  "parallel_case": "Lira Vornwick",
+  "parallel_object": "Carl Friedrich Gauss"
  },
  "original": [],
  "edit": [
-  "desk_vorned_to ⊑ collaborated_with",
-  "desk_vorned_to(ansel_krone, pelvra_lundquorn)",
-  "desk_vorned_to(arno_tessmoor, lina_selkerwick)"
+  "desk_vorned_to ⊑ collaborated_with"
  ],
- "background": {},
- "firm": [],
+ "background": {
+  "mt3_negative": "not collaborated_with(newton, turing)",
+  "mt4_negative": "euler : Mt4Condition",
+  "mt4_extra": "Mt4Condition ⊑ not (collaborated_with value lovelace)",
+  "step2_link": "via_birth_city(euler, step2_answer)"
+ },
+ "firm": [
+  "mt3_negative",
+  "mt4_negative",
+  "mt4_extra",
+  "step2_link"
+ ],
  "queries": [
   {
    "ask": "collaborated_with(ansel_krone, pelvra_lundquorn)",
    "mode": "follows",
-   "q": 0
+   "q": 0,
+   "given": [
+    "desk_vorned_to(ansel_krone, pelvra_lundquorn)",
+    "desk_vorned_to(arno_tessmoor, lina_selkerwick)"
+   ]
   },
   {
-   "ask": "collaborated_with(pelvra_lundquorn, ansel_krone)",
-   "mode": "follows",
-   "q": 1
+   "q": 1,
+   "find": "step2_case : collaborated_with some (via_birth_city value ?)",
+   "candidates": [
+    "step2_answer",
+    "step2_b",
+    "step2_c"
+   ],
+   "given": [
+    "desk_vorned_to(step2_case, euler)",
+    "desk_vorned_to(parallel_case, parallel_object)"
+   ]
   },
   {
-   "ask": "collaborated_with(arno_tessmoor, lina_selkerwick)",
-   "mode": "follows",
-   "q": 2
+   "q": 2,
+   "find": "newton : ?",
+   "choices": {
+    "mt_required": "desk_vorned_to value turing",
+    "mt_excluded": "not (desk_vorned_to value turing)"
+   }
   },
   {
-   "ask": "collaborated_with(lina_selkerwick, arno_tessmoor)",
-   "mode": "follows",
-   "q": 3
+   "q": 3,
+   "find": "euler : ?",
+   "choices": {
+    "mt_required": "desk_vorned_to value lovelace",
+    "mt_excluded": "not (desk_vorned_to value lovelace)"
+   }
   }
- ]
+ ],
+ "bridge_refs": {
+  "mt3_negative": "Isaac Newton never collaborated with Alan Turing.",
+  "mt4_negative": "Leonhard Euler died in 1783.",
+  "mt4_extra": "Ada Lovelace was born in 1815.",
+  "step2_link": "Leonhard Euler was born in Basel."
+ },
+ "distinct": [
+  "ansel_krone",
+  "pelvra_lundquorn",
+  "arno_tessmoor",
+  "lina_selkerwick",
+  "mt_required",
+  "mt_excluded",
+  "newton",
+  "turing",
+  "euler",
+  "lovelace",
+  "step2_case",
+  "step2_answer",
+  "step2_b",
+  "step2_c",
+  "parallel_case",
+  "parallel_object"
+ ],
+ "relations": {
+  "via_birth_city": []
+ }
 }

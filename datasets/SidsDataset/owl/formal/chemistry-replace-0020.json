@@ -12,7 +12,13 @@
     "iodine": "Iodine",
     "hexane": "Hexane",
     "orange": "Orange",
-    "violet": "Violet"
+    "violet": "Violet",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt3x": "Q3 solid",
+    "mt3y": "Q3 liquid",
+    "mt4x": "Q4 solid",
+    "mt4y": "Q4 liquid"
   },
   "original": [
     "not reacts_with(sugar, water)"
@@ -31,7 +37,8 @@
     "br": "dissolves_in(bromine, hexane)",
     "io": "dissolves_in(iodine, hexane)",
     "or": "hexane_colour(bromine, orange)",
-    "vi": "hexane_colour(iodine, violet)"
+    "vi": "hexane_colour(iodine, violet)",
+    "mt4_bridge": "DoesNotReactWithAlcohol ⊑ not (reacts_with value mt4y)"
   },
   "firm": [
     "compatible_rule",
@@ -44,7 +51,8 @@
     "br",
     "io",
     "or",
-    "vi"
+    "vi",
+    "mt4_bridge"
   ],
   "gives_up": [],
   "bridge_refs": {
@@ -54,10 +62,8 @@
     "sf": "Sucrase breaks down sucrose.",
     "lg": "Lactase breaks down lactose.",
     "mg": "Maltase breaks down maltose.",
-    "br": "Bromine dissolves in hexane.",
-    "io": "Iodine dissolves in hexane.",
-    "or": "Bromine gives an orange solution in hexane.",
-    "vi": "Iodine gives a violet solution in hexane."
+    "q2.given.0": "At room temperature in the dark, a solid does not react chemically with a particular liquid.",
+    "mt4_bridge": "Ethanol is an alcohol."
   },
   "queries": [
     {
@@ -88,26 +94,30 @@
     },
     {
       "q": 2,
-      "find": "hexane : inv(reacts_with) value ?",
-      "candidates": [
-        "bromine",
-        "iodine"
+      "given": [
+        "not reacts_with(mt3x, mt3y)"
       ],
-      "answer_set": true,
+      "find": "mt3x : ?",
+      "choices": {
+        "mt_required": "dissolves_in value mt3y",
+        "mt_excluded": "not (dissolves_in value mt3y)"
+      },
       "none": [
-        "None"
+        "Undetermined"
       ]
     },
     {
       "q": 3,
-      "find": "hexane : inv(reacts_with) some (hexane_colour value ?)",
-      "candidates": [
-        "orange",
-        "violet"
+      "given": [
+        "mt4x : DoesNotReactWithAlcohol"
       ],
-      "answer_set": true,
+      "find": "mt4x : ?",
+      "choices": {
+        "mt_required": "dissolves_in value mt4y",
+        "mt_excluded": "not (dissolves_in value mt4y)"
+      },
       "none": [
-        "None"
+        "Undetermined"
       ]
     }
   ],
@@ -119,5 +129,5 @@
     "digestive_enzyme": [],
     "hexane_colour": []
   },
-  "notes": "Use the classroom distinction between physical dissolution and chemical reaction, with no catalysts, irradiation or prolonged heating. The rule adds reaction links only. The three common dietary disaccharides are sucrose, lactose and maltose. The second solvent is n-hexane."
+  "notes": "Q1–Q2 use forward inference. Use the classroom distinction between physical dissolution and chemical reaction, with no catalysts, irradiation or prolonged heating. The rule adds reaction links only. The three common dietary disaccharides are sucrose, lactose and maltose. The second solvent is n-hexane. Q3–Q4 use independent hypothetical cases for modus tollens. Keep the observations fixed across revision. Q4 also requires this premise: Ethanol is an alcohol."
 }

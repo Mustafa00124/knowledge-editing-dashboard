@@ -1,40 +1,84 @@
 {
  "id": "physics-insert-0016",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "The examples are given in the forward questions. Use only attractions entailed by the stated links. Q2 and Q4 each give two candidate sources in opposite directions. Caveat: Universal gravitational attraction would make all massive bodies attract one another. The questions isolate consequences of the fictional rule. The formal givens encode the positions after converting ordinary Cartesian map coordinates to compass directions.",
  "entities": {
   "moon_pellis": "moon Pellisk-7",
   "planet_varnar": "planet Vardolen",
   "ostravine_2": "moon Ostravine-2",
-  "eldervane_prime": "planet Eldervane Prime"
+  "eldervane_prime": "planet Eldervane Prime",
+  "step2_answer": "East",
+  "step2_b": "West",
+  "step2_c": "North",
+  "step4_b": "South"
  },
  "original": [],
  "edit": [
-  "veer_bound_to ≡ inv(attracts)",
-  "veer_bound_to(moon_pellis, planet_varnar)",
-  "veer_bound_to(ostravine_2, eldervane_prime)"
+  "veer_bound_to ≡ inv(attracts)"
  ],
- "background": {},
- "firm": [],
+ "background": {
+  "step2_link": "SourceDueEast ⊑ via_pull_direction_step2 value step2_answer",
+  "step4_link": "SourceDueSouth ⊑ via_counterforce_direction value step2_c"
+ },
+ "firm": [
+  "step2_link",
+  "step4_link"
+ ],
  "queries": [
   {
    "ask": "attracts(planet_varnar, moon_pellis)",
    "mode": "follows",
-   "q": 0
+   "q": 0,
+   "given": [
+    "veer_bound_to(moon_pellis, planet_varnar)",
+    "veer_bound_to(ostravine_2, eldervane_prime)"
+   ]
   },
   {
-   "ask": "attracts(moon_pellis, planet_varnar)",
-   "mode": "follows",
-   "q": 1
+   "q": 1,
+   "find": "moon_pellis : inv(attracts) some (via_pull_direction_step2 value ?)",
+   "candidates": [
+    "step2_b",
+    "step2_c",
+    "step2_answer"
+   ],
+   "given": [
+    "veer_bound_to(moon_pellis, planet_varnar)",
+    "veer_bound_to(ostravine_2, eldervane_prime)",
+    "planet_varnar : SourceDueEast",
+    "eldervane_prime : SourceDueWest"
+   ]
   },
   {
    "ask": "attracts(eldervane_prime, ostravine_2)",
    "mode": "follows",
-   "q": 2
+   "q": 2,
+   "given": [
+    "veer_bound_to(moon_pellis, planet_varnar)",
+    "veer_bound_to(ostravine_2, eldervane_prime)"
+   ]
   },
   {
-   "ask": "attracts(ostravine_2, eldervane_prime)",
-   "mode": "follows",
-   "q": 3
+   "q": 3,
+   "find": "ostravine_2 : inv(attracts) some (via_counterforce_direction value ?)",
+   "candidates": [
+    "step4_b",
+    "step2_c",
+    "step2_answer"
+   ],
+   "given": [
+    "veer_bound_to(moon_pellis, planet_varnar)",
+    "veer_bound_to(ostravine_2, eldervane_prime)",
+    "eldervane_prime : SourceDueSouth",
+    "planet_varnar : SourceDueNorth"
+   ]
   }
- ]
+ ],
+ "relations": {
+  "via_pull_direction_step2": [],
+  "via_counterforce_direction": []
+ },
+ "bridge_refs": {
+  "step2_link": "An attractive force from a source due east pulls the affected body east.",
+  "step4_link": "An attractive pull from the south is cancelled by an equally strong push north."
+ }
 }

@@ -8,55 +8,91 @@
     "arch_linux": "Arch Linux",
     "rhel": "Red Hat Enterprise Linux",
     "rocky_linux": "Rocky Linux",
-    "gentoo": "Gentoo"
+    "gentoo": "Gentoo",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "debian": "Debian",
+    "mt4_alias": "Q4 description of Debian",
+    "fenris_os": "Fenris OS"
   },
   "original": [],
   "edit": [
-    "Trans(kernel_feeds)",
-    "kernel_feeds ⊑ has_derivative",
-    "kernel_feeds(ubuntu, elementary_os)",
-    "kernel_feeds(elementary_os, halden_os)",
-    "kernel_feeds(rhel, rocky_linux)",
-    "kernel_feeds(rocky_linux, vosk_linux)"
+    "Trans(kernel_feeds)"
   ],
-  "background": {},
-  "firm": [],
-  "bridge_refs": {},
+  "background": {
+    "mt4_extra": "mt4_alias = debian"
+  },
+  "firm": [
+    "mt4_extra"
+  ],
+  "bridge_refs": {
+    "mt4_extra": "Ubuntu is based on Debian."
+  },
   "queries": [
     {
+      "q": 0,
       "find": "ubuntu kernel_feeds ?",
       "candidates": [
-        "vosk_linux",
         "halden_os",
-        "arch_linux"
+        "vosk_linux",
+        "rocky_linux"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "given": [
+        "kernel_feeds(rhel, rocky_linux)",
+        "kernel_feeds(ubuntu, elementary_os)",
+        "kernel_feeds(rocky_linux, vosk_linux)",
+        "kernel_feeds(elementary_os, halden_os)"
+      ]
     },
     {
       "q": 1,
-      "ask": "has_derivative(ubuntu, halden_os)",
-      "mode": "follows"
+      "ask": "kernel_feeds(rhel, vosk_linux)",
+      "mode": "follows",
+      "given": [
+        "kernel_feeds(rocky_linux, vosk_linux)",
+        "kernel_feeds(elementary_os, halden_os)",
+        "kernel_feeds(ubuntu, elementary_os)",
+        "kernel_feeds(rhel, rocky_linux)"
+      ]
     },
     {
-      "find": "rhel kernel_feeds ?",
-      "candidates": [
-        "halden_os",
-        "gentoo",
-        "vosk_linux"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "q": 2,
+      "find": "arch_linux : ?",
+      "choices": {
+        "mt_required": "kernel_feeds value ubuntu",
+        "mt_excluded": "not (kernel_feeds value ubuntu)"
+      },
+      "given": [
+        "kernel_feeds(ubuntu, elementary_os)",
+        "not kernel_feeds(arch_linux, elementary_os)"
+      ]
     },
     {
       "q": 3,
-      "ask": "has_derivative(rhel, vosk_linux)",
-      "mode": "follows"
+      "find": "rocky_linux : ?",
+      "choices": {
+        "mt_required": "kernel_feeds value mt4_alias",
+        "mt_excluded": "not (kernel_feeds value mt4_alias)"
+      },
+      "given": [
+        "not kernel_feeds(rhel, debian)",
+        "kernel_feeds(rhel, rocky_linux)"
+      ]
     }
   ],
-  "notes": "Expansion (§3h). Two cases, each a two-step kernel-feed chain and its has_derivative reading."
+  "notes": "Expansion (§3h). One edited rule applies to independent question contexts. Q1 and Q2 test forward inference on separate cases. Q3 and Q4 test exclusion by modus tollens using explicit negative observations. Each forward case includes a second path to provide a competing endpoint.",
+  "distinct": [
+    "ubuntu",
+    "elementary_os",
+    "halden_os",
+    "vosk_linux",
+    "arch_linux",
+    "rhel",
+    "rocky_linux",
+    "gentoo",
+    "mt_required",
+    "mt_excluded",
+    "debian",
+    "fenris_os"
+  ]
 }

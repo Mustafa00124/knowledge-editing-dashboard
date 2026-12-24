@@ -79,7 +79,10 @@ function buildChain(rec, target, relations, relationChecks) {
       conclusion: { label: 'Answer', old: q.original_answer, new: q.new_answer, steps: q.chain },
     }
   }
-  for (const b of q.bridge || []) leaves.push(factLeaf(b, q.bridge_in_prompt ? 'given' : 'known'))
+  for (const b of q.bridge || []) {
+    const given = q.bridge_in_prompt || q.premises?.includes(b)
+    leaves.push(factLeaf(b, given ? 'given' : 'known'))
+  }
   const prop = relationProperty(rec, q, relations)
   if (prop) {
     const c = relationChecks?.[prop.name]?.[prop.tag]

@@ -9,55 +9,90 @@
     "tobias_wrenfield": "Tobias Wrenfield",
     "peter_straub": "Peter Straub",
     "stephen_king": "Stephen King",
-    "leo_tolstoy": "Leo Tolstoy"
+    "leo_tolstoy": "Leo Tolstoy",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "dickens": "Dickens",
+    "mt4_alias": "Q4 description of Dickens"
   },
   "original": [],
   "edit": [
-    "Trans(quill_bound_to)",
-    "quill_bound_to ⊑ collaborated_with",
-    "quill_bound_to(edda_morrow, neil_gaiman)",
-    "quill_bound_to(neil_gaiman, terry_pratchett)",
-    "quill_bound_to(tobias_wrenfield, peter_straub)",
-    "quill_bound_to(peter_straub, stephen_king)"
+    "Trans(quill_bound_to)"
   ],
-  "background": {},
-  "firm": [],
-  "bridge_refs": {},
+  "background": {
+    "mt4_extra": "mt4_alias = dickens"
+  },
+  "firm": [
+    "mt4_extra"
+  ],
+  "bridge_refs": {
+    "mt4_extra": "Charles Dickens wrote A Christmas Carol."
+  },
   "queries": [
     {
+      "q": 0,
       "find": "edda_morrow quill_bound_to ?",
       "candidates": [
-        "terry_pratchett",
-        "jane_austen",
-        "homer"
+        "stephen_king",
+        "peter_straub",
+        "terry_pratchett"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "given": [
+        "quill_bound_to(edda_morrow, neil_gaiman)",
+        "quill_bound_to(tobias_wrenfield, peter_straub)",
+        "quill_bound_to(neil_gaiman, terry_pratchett)",
+        "quill_bound_to(peter_straub, stephen_king)"
+      ]
     },
     {
       "q": 1,
-      "ask": "collaborated_with(edda_morrow, terry_pratchett)",
-      "mode": "follows"
+      "ask": "quill_bound_to(tobias_wrenfield, stephen_king)",
+      "mode": "follows",
+      "given": [
+        "quill_bound_to(neil_gaiman, terry_pratchett)",
+        "quill_bound_to(peter_straub, stephen_king)",
+        "quill_bound_to(tobias_wrenfield, peter_straub)",
+        "quill_bound_to(edda_morrow, neil_gaiman)"
+      ]
     },
     {
-      "find": "tobias_wrenfield quill_bound_to ?",
-      "candidates": [
-        "leo_tolstoy",
-        "stephen_king",
-        "homer"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "q": 2,
+      "find": "jane_austen : ?",
+      "choices": {
+        "mt_required": "quill_bound_to value edda_morrow",
+        "mt_excluded": "not (quill_bound_to value edda_morrow)"
+      },
+      "given": [
+        "quill_bound_to(edda_morrow, neil_gaiman)",
+        "not quill_bound_to(jane_austen, neil_gaiman)"
+      ]
     },
     {
       "q": 3,
-      "ask": "collaborated_with(tobias_wrenfield, stephen_king)",
-      "mode": "follows"
+      "find": "peter_straub : ?",
+      "choices": {
+        "mt_required": "quill_bound_to value mt4_alias",
+        "mt_excluded": "not (quill_bound_to value mt4_alias)"
+      },
+      "given": [
+        "not quill_bound_to(tobias_wrenfield, dickens)",
+        "quill_bound_to(tobias_wrenfield, peter_straub)"
+      ]
     }
   ],
-  "notes": "Expansion (§3h). Two cases, each a two-step quill-bond chain and its collaborated_with reading."
+  "notes": "Expansion (§3h). One edited rule applies to independent question contexts. Q1 and Q2 test forward inference on separate cases. Q3 and Q4 test exclusion by modus tollens using explicit negative observations. Each forward case includes a second path to provide a competing endpoint.",
+  "distinct": [
+    "edda_morrow",
+    "neil_gaiman",
+    "terry_pratchett",
+    "jane_austen",
+    "homer",
+    "tobias_wrenfield",
+    "peter_straub",
+    "stephen_king",
+    "leo_tolstoy",
+    "mt_required",
+    "mt_excluded",
+    "dickens"
+  ]
 }

@@ -1,40 +1,86 @@
 {
  "id": "finance-insert-0016",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "The examples are given in the forward questions. Each question targets a different pair. Q2 and Q4 apply the inverse to identify real entities before retrieving two independent stored facts.",
  "entities": {
   "brannock_mills": "Brannock Mills",
   "ada_venn": "Ada Venn",
   "kelverane_petroleum": "Kelverane Petroleum",
-  "ilsa_marrowby": "Ilsa Marrowby"
+  "ilsa_marrowby": "Ilsa Marrowby",
+  "step2_subject": "Ilse Vornmoor",
+  "step2_object": "Apple",
+  "step2_answer": "AAPL",
+  "step2_b": "MSFT",
+  "step2_c": "AMZN",
+  "step4_subject": "Ren Vellcross",
+  "step4_object": "Microsoft",
+  "step4_answer": "Washington",
+  "step4_b": "New York",
+  "step4_c": "California"
  },
  "original": [],
  "edit": [
-  "helm_keeps ≡ inv(works_for)",
-  "helm_keeps(brannock_mills, ada_venn)",
-  "helm_keeps(kelverane_petroleum, ilsa_marrowby)"
+  "helm_keeps ≡ inv(works_for)"
  ],
- "background": {},
- "firm": [],
+ "background": {
+  "step2_link": "via_stock_ticker(step2_object, step2_answer)",
+  "step4_link": "via_hq_state(step4_object, step4_answer)"
+ },
+ "firm": [
+  "step2_link",
+  "step4_link"
+ ],
  "queries": [
   {
    "ask": "works_for(ada_venn, brannock_mills)",
    "mode": "follows",
-   "q": 0
+   "q": 0,
+   "given": [
+    "helm_keeps(brannock_mills, ada_venn)",
+    "helm_keeps(kelverane_petroleum, ilsa_marrowby)"
+   ]
   },
   {
-   "ask": "employs(brannock_mills, ada_venn)",
-   "mode": "follows",
-   "q": 1
+   "q": 1,
+   "find": "step2_subject : works_for some (via_stock_ticker value ?)",
+   "candidates": [
+    "step2_answer",
+    "step2_b",
+    "step2_c"
+   ],
+   "given": [
+    "helm_keeps(step2_object, step2_subject)",
+    "helm_keeps(step4_object, step4_subject)"
+   ]
   },
   {
    "ask": "works_for(ilsa_marrowby, kelverane_petroleum)",
    "mode": "follows",
-   "q": 2
+   "q": 2,
+   "given": [
+    "helm_keeps(brannock_mills, ada_venn)",
+    "helm_keeps(kelverane_petroleum, ilsa_marrowby)"
+   ]
   },
   {
-   "ask": "employs(kelverane_petroleum, ilsa_marrowby)",
-   "mode": "follows",
-   "q": 3
+   "q": 3,
+   "find": "step4_subject : works_for some (via_hq_state value ?)",
+   "candidates": [
+    "step4_answer",
+    "step4_b",
+    "step4_c"
+   ],
+   "given": [
+    "helm_keeps(step2_object, step2_subject)",
+    "helm_keeps(step4_object, step4_subject)"
+   ]
   }
- ]
+ ],
+ "relations": {
+  "via_stock_ticker": [],
+  "via_hq_state": []
+ },
+ "bridge_refs": {
+  "step2_link": "Apple traded under the Nasdaq ticker AAPL in 2008.",
+  "step4_link": "Microsoft was headquartered in Washington state in 1995."
+ }
 }

@@ -10,25 +10,43 @@
     "the_hobbit": "The Hobbit",
     "orchard_at_vell": "The Orchard at Vell",
     "raphael": "Raphael",
-    "perugino": "Pietro Perugino"
+    "perugino": "Pietro Perugino",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "alice_first": "Alice First",
+    "hobbit_first": "Hobbit First",
+    "mt4_alias": "Q4 description of Raphael",
+    "step2_answer": "Florence",
+    "step2_b": "Rome",
+    "step2_c": "Venice"
   },
   "original": [],
   "edit": [
-    "reel_sworn_to o taught_by ⊑ illustrated_by",
-    "reel_sworn_to(harrow_lantern, leonardo)",
-    "reel_sworn_to(orchard_at_vell, raphael)"
+    "reel_sworn_to o taught_by ⊑ illustrated_by"
   ],
   "background": {
     "bridge_q0": "taught_by(leonardo, verrocchio)",
-    "bridge_q2": "taught_by(raphael, perugino)"
+    "bridge_q2": "taught_by(raphael, perugino)",
+    "mt3_negative": "not illustrated_by(alice_first, verrocchio)",
+    "mt4_extra": "mt4_alias = raphael",
+    "mt4_negative": "not illustrated_by(hobbit_first, perugino)",
+    "step2_link": "via_birth_city(verrocchio, step2_answer)"
   },
   "firm": [
     "bridge_q0",
-    "bridge_q2"
+    "bridge_q2",
+    "mt3_negative",
+    "mt4_extra",
+    "mt4_negative",
+    "step2_link"
   ],
   "bridge_refs": {
     "bridge_q0": "Leonardo da Vinci was taught by Andrea del Verrocchio.",
-    "bridge_q2": "Raphael was taught by Pietro Perugino."
+    "bridge_q2": "Raphael was taught by Pietro Perugino.",
+    "mt3_negative": "Andrea del Verrocchio did not illustrate the first edition of Alice’s Adventures in Wonderland.",
+    "mt4_extra": "Raphael painted The School of Athens.",
+    "mt4_negative": "Pietro Perugino did not illustrate the first edition of The Hobbit.",
+    "step2_link": "Andrea del Verrocchio was born in Florence."
   },
   "queries": [
     {
@@ -38,47 +56,61 @@
         "john_tenniel",
         "quentin_blake"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "q": 0,
+      "given": [
+        "reel_sworn_to(harrow_lantern, leonardo)"
+      ]
     },
     {
-      "find": "verrocchio illustrated ?",
+      "q": 1,
+      "find": "harrow_lantern : illustrated_by some (via_birth_city value ?)",
       "candidates": [
-        "alice_in_wonderland",
-        "harrow_lantern",
-        "the_hobbit"
+        "step2_answer",
+        "step2_b",
+        "step2_c"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 1
+      "given": [
+        "reel_sworn_to(harrow_lantern, leonardo)"
+      ]
     },
     {
-      "find": "orchard_at_vell illustrated_by ?",
-      "candidates": [
-        "john_tenniel",
-        "perugino",
-        "quentin_blake"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "q": 2,
+      "find": "alice_first : ?",
+      "choices": {
+        "mt_required": "reel_sworn_to value leonardo",
+        "mt_excluded": "not (reel_sworn_to value leonardo)"
+      }
     },
     {
-      "find": "perugino illustrated ?",
-      "candidates": [
-        "the_hobbit",
-        "alice_in_wonderland",
-        "orchard_at_vell"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 3
+      "q": 3,
+      "find": "hobbit_first : ?",
+      "choices": {
+        "mt_required": "reel_sworn_to value mt4_alias",
+        "mt_excluded": "not (reel_sworn_to value mt4_alias)"
+      }
     }
   ],
-  "notes": "Expansion (§3h). Two made-up books, each reel-sworn to a real painter."
+  "notes": "Expansion (§3h). Q1 and Q2 use question-local facts. Q2 follows the Q1 result through an additional stored fact. Q3 and Q4 test exclusion. Caveat: the teacher relation uses the principal workshop teacher recorded in the prior checks. For Raphael, it assumes his traditional association with Perugino, whose precise status as a formal teacher is disputed.",
+  "distinct": [
+    "harrow_lantern",
+    "leonardo",
+    "verrocchio",
+    "john_tenniel",
+    "quentin_blake",
+    "alice_in_wonderland",
+    "the_hobbit",
+    "orchard_at_vell",
+    "raphael",
+    "perugino",
+    "mt_required",
+    "mt_excluded",
+    "alice_first",
+    "hobbit_first",
+    "step2_answer",
+    "step2_b",
+    "step2_c"
+  ],
+  "relations": {
+    "via_birth_city": []
+  }
 }

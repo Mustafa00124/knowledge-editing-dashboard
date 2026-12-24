@@ -1,53 +1,92 @@
 {
  "id": "literature-insert-0018",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "Expansion (§3h). One edited rule applies to independent question contexts. Q1 and Q2 test forward inference on separate cases. Q3 and Q4 test exclusion by modus tollens using explicit negative observations.",
  "entities": {
   "france": "france",
   "lyon": "Lyon",
   "painting_the_quiet_harbour": "painting \"The Quiet Harbour\"",
   "hollowvane_chime": "painting \"Hollowvane Chime\"",
   "kyoto": "Kyoto",
-  "japan": "Japan"
+  "japan": "Japan",
+  "mt_required": "Required",
+  "mt_excluded": "Ruled out",
+  "mona_lisa": "Mona Lisa",
+  "starry_night": "Starry Night",
+  "mt4_alias": "Q4 description of Starry Night",
+  "italy": "Italy",
+  "china": "China"
  },
  "original": [],
  "edit": [
-  "hall_keyed_to o located_in ⊑ hall_keyed_to",
-  "hall_keyed_to ⊑ on_display_in",
-  "hall_keyed_to(painting_the_quiet_harbour, lyon)",
-  "hall_keyed_to(hollowvane_chime, kyoto)"
+  "hall_keyed_to o located_in ⊑ hall_keyed_to"
  ],
  "background": {
   "bridge": "located_in(lyon, france)",
-  "bridge_second": "located_in(kyoto, japan)"
+  "bridge_second": "located_in(kyoto, japan)",
+  "mt4_extra": "mt4_alias = starry_night"
  },
  "firm": [
   "bridge",
-  "bridge_second"
+  "bridge_second",
+  "mt4_extra"
  ],
  "bridge_refs": {
   "bridge": "Lyon is in France.",
-  "bridge_second": "Kyoto is in Japan."
+  "bridge_second": "Kyoto is in Japan.",
+  "mt4_extra": "Van Gogh’s 1889 painting of the night sky over Saint-Rémy is The Starry Night."
  },
  "queries": [
   {
+   "q": 0,
    "ask": "hall_keyed_to(painting_the_quiet_harbour, france)",
    "mode": "follows",
-   "q": 0
+   "given": [
+    "hall_keyed_to(painting_the_quiet_harbour, lyon)"
+   ]
   },
   {
-   "ask": "on_display_in(painting_the_quiet_harbour, france)",
-   "mode": "follows",
-   "q": 1
-  },
-  {
+   "q": 1,
    "ask": "hall_keyed_to(hollowvane_chime, japan)",
    "mode": "follows",
-   "q": 2
+   "given": [
+    "hall_keyed_to(hollowvane_chime, kyoto)"
+   ]
   },
   {
-   "ask": "on_display_in(hollowvane_chime, japan)",
-   "mode": "follows",
-   "q": 3
+   "q": 2,
+   "find": "mona_lisa : ?",
+   "choices": {
+    "mt_required": "hall_keyed_to value lyon",
+    "mt_excluded": "not (hall_keyed_to value lyon)"
+   },
+   "given": [
+    "not hall_keyed_to(mona_lisa, france)"
+   ]
+  },
+  {
+   "q": 3,
+   "find": "mt4_alias : ?",
+   "choices": {
+    "mt_required": "hall_keyed_to value kyoto",
+    "mt_excluded": "not (hall_keyed_to value kyoto)"
+   },
+   "given": [
+    "not hall_keyed_to(starry_night, japan)"
+   ]
   }
+ ],
+ "distinct": [
+  "france",
+  "lyon",
+  "painting_the_quiet_harbour",
+  "hollowvane_chime",
+  "kyoto",
+  "japan",
+  "mt_required",
+  "mt_excluded",
+  "mona_lisa",
+  "starry_night",
+  "italy",
+  "china"
  ]
 }

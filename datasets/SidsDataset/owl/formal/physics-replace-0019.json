@@ -12,7 +12,15 @@
     "germany": "Germany",
     "william_herschel": "William Herschel",
     "gbp": "Pound sterling",
-    "eur": "Euro"
+    "eur": "Euro",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt3x": "Q3 astronomical object",
+    "mt3y": "Q3 scientist",
+    "mt3z": "Q3 Poland",
+    "mt4x": "Q4 astronomical object",
+    "mt4y": "Q4 scientist",
+    "mt4z": "Q4 Poland"
   },
   "original": [
     "not discovered_in_country(radium, poland)"
@@ -31,7 +39,8 @@
     "wh": "discovered_by(uranus, william_herschel)",
     "de": "born_in(william_herschel, germany)",
     "gb": "currency_2025(uk, gbp)",
-    "eu": "currency_2025(germany, eur)"
+    "eu": "currency_2025(germany, eur)",
+    "mt4_bridge": "BornInWarsaw ⊑ born_in value mt4z"
   },
   "firm": [
     "compatible_rule",
@@ -44,7 +53,8 @@
     "wh",
     "de",
     "gb",
-    "eu"
+    "eu",
+    "mt4_bridge"
   ],
   "gives_up": [],
   "bridge_refs": {
@@ -53,11 +63,8 @@
     "pl": "Marie Curie was born in present-day Poland.",
     "pa": "Paris is the capital of France.",
     "wa": "Warsaw is the capital of Poland.",
-    "uk": "Uranus was discovered in the present-day United Kingdom.",
-    "wh": "William Herschel discovered Uranus in 1781.",
-    "de": "William Herschel was born in present-day Germany.",
-    "gb": "The United Kingdom used the pound sterling in 2025.",
-    "eu": "Germany used the euro in 2025."
+    "q2.given.0": "An astronomical object was never discovered in Poland. A scientist was born in Poland. Use present-day borders.",
+    "mt4_bridge": "Warsaw is in present-day Poland."
   },
   "queries": [
     {
@@ -80,21 +87,33 @@
     },
     {
       "q": 2,
-      "find": "uranus discovered_in_country ?",
-      "candidates": [
-        "uk",
-        "germany"
+      "given": [
+        "born_in(mt3y, mt3z)",
+        "not discovered_in_country(mt3x, mt3z)"
       ],
-      "answer_set": true
+      "find": "mt3x : ?",
+      "choices": {
+        "mt_required": "discovered_by value mt3y",
+        "mt_excluded": "not (discovered_by value mt3y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     },
     {
       "q": 3,
-      "find": "uranus discovered_in_country/currency_2025 ?",
-      "candidates": [
-        "gbp",
-        "eur"
+      "given": [
+        "mt4y : BornInWarsaw",
+        "not discovered_in_country(mt4x, mt4z)"
       ],
-      "answer_set": true
+      "find": "mt4x : ?",
+      "choices": {
+        "mt_required": "discovered_by value mt4y",
+        "mt_excluded": "not (discovered_by value mt4y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     }
   ],
   "functional": {
@@ -105,5 +124,5 @@
     "national_capital": [],
     "currency_2025": []
   },
-  "notes": "Use modern borders throughout. The original discovery countries remain firm because the edited rule allows additional locations. The 1781 observation fixes the discovery event for Uranus."
+  "notes": "Q1–Q2 use forward inference. Use present-day borders for the discovery of radium. Retain France and add Poland. Q3–Q4 use independent hypothetical cases for modus tollens. Keep the observations fixed across revision. Q4 also requires this premise: Warsaw is in present-day Poland."
 }

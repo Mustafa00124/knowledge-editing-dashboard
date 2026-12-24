@@ -297,6 +297,20 @@ class RevampInContextTests(unittest.TestCase):
 
 
 class FictionalInsertTests(unittest.TestCase):
+    def test_rbox_hints_do_not_repeat_question_premises(self):
+        import audit_queries as aq
+        case = "Bergen is harbour-sworn to Kyoto."
+        stored = "Kyoto is in Japan."
+        rule = "A town harbour-sworn to a city is harbour-sworn to its country."
+        rec = {"edit_operation": "insert", "box": "rbox", "edit": {"statement": rule}}
+        item = {"premises": [case], "bridge": [case, stored], "inference": "relational",
+                "prompt": case + " Is Bergen harbour-sworn to Japan?"}
+        self.assertEqual(aq.hint_facts(rec, item, "derived[0]", "derived", "edited"),
+                         ([stored], [rule]))
+        item["bridge"] = [case]
+        self.assertEqual(aq.hint_facts(rec, item, "derived[0]", "derived", "edited"),
+                         ([], [rule]))
+
     def test_fictional_insert_counted_apart(self):
         real = {"id": "geography-insert-0001", "topic": "geography", "box": "abox", "edit_operation": "insert",
                 "reality": "real", "edit": {}, "queries": {}}

@@ -10,7 +10,13 @@
     "anopheles": "Anopheles",
     "aedes": "Aedes",
     "gonorrhea": "Gonorrhea",
-    "dengue": "Dengue"
+    "dengue": "Dengue",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt3x": "Q3 drug",
+    "mt3y": "Q3 disease",
+    "mt4x": "Q4 drug",
+    "mt4y": "Q4 disease"
   },
   "original": [
     "not causes_disease(penicillin, syphilis)"
@@ -24,14 +30,16 @@
     "p": "treats(penicillin, syphilis)",
     "s": "bacterial_cause(syphilis, treponema)",
     "q": "treats(quinine, malaria)",
-    "m": "mosquito_genus(malaria, anopheles)"
+    "m": "mosquito_genus(malaria, anopheles)",
+    "mt4_bridge": "CausesNoBacterialDisease ⊑ not (causes_disease value mt4y)"
   },
   "firm": [
     "compatible_rule",
     "p",
     "s",
     "q",
-    "m"
+    "m",
+    "mt4_bridge"
   ],
   "gives_up": [
     "second"
@@ -39,8 +47,8 @@
   "bridge_refs": {
     "p": "Penicillin treats syphilis.",
     "s": "The bacterial cause of syphilis is Treponema pallidum.",
-    "q": "Quinine treats malaria.",
-    "m": "Mosquitoes of the genus Anopheles transmit human malaria."
+    "q2.given.0": "A drug does not cause a particular disease.",
+    "mt4_bridge": "A disease caused by a bacterium is bacterial."
   },
   "queries": [
     {
@@ -67,24 +75,30 @@
     },
     {
       "q": 2,
-      "find": "quinine causes_disease ?",
-      "candidates": [
-        "malaria",
-        "dengue"
+      "given": [
+        "not causes_disease(mt3x, mt3y)"
       ],
+      "find": "mt3x : ?",
+      "choices": {
+        "mt_required": "treats value mt3y",
+        "mt_excluded": "not (treats value mt3y)"
+      },
       "none": [
-        "None"
+        "Undetermined"
       ]
     },
     {
       "q": 3,
-      "find": "quinine : causes_disease some (mosquito_genus value ?)",
-      "candidates": [
-        "anopheles",
-        "aedes"
+      "given": [
+        "mt4x : CausesNoBacterialDisease"
       ],
+      "find": "mt4x : ?",
+      "choices": {
+        "mt_required": "treats value mt4y",
+        "mt_excluded": "not (treats value mt4y)"
+      },
       "none": [
-        "None"
+        "Undetermined"
       ]
     }
   ],
@@ -96,5 +110,5 @@
     "bacterial_cause": [],
     "mosquito_genus": []
   },
-  "notes": "The revised drug causation claims are fictional. The existing infectious causes and transmission routes remain in place. Restrict penicillin to sexually transmitted treponemal disease and quinine to mosquito-borne protozoal disease in humans."
+  "notes": "Q1–Q2 use forward inference. The revised drug causation claims are fictional. The existing infectious causes and transmission routes remain in place. Restrict penicillin to sexually transmitted treponemal disease and quinine to mosquito-borne protozoal disease in humans. Q3–Q4 use independent hypothetical cases for modus tollens. Keep the observations fixed across revision. Q4 also requires this premise: A disease caused by a bacterium is bacterial."
 }

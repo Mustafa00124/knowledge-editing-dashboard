@@ -10,7 +10,13 @@
     "ee": "Electrical engineering",
     "ec": "economics",
     "first": "1997",
-    "second": "2002"
+    "second": "2002",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt3x": "Q3 executive",
+    "mt3y": "Q3 company",
+    "mt4x": "Q4 executive",
+    "mt4y": "Q4 company"
   },
   "original": [
     "not ceo_of(amy_hood, microsoft)"
@@ -29,7 +35,8 @@
     "oa": "cfo_of(brian_olsavsky, amazon)",
     "ja": "ceo_of(andy_jassy, amazon)",
     "jy": "amazon_join_year(andy_jassy, first)",
-    "oy": "amazon_join_year(brian_olsavsky, second)"
+    "oy": "amazon_join_year(brian_olsavsky, second)",
+    "mt4_bridge": "BornIn1975 ⊑ not (ceo_of value mt4y)"
   },
   "firm": [
     "compatible_rule",
@@ -40,7 +47,8 @@
     "oa",
     "ja",
     "jy",
-    "oy"
+    "oy",
+    "mt4_bridge"
   ],
   "gives_up": [
     "ceo_func",
@@ -51,10 +59,8 @@
     "nm": "Satya Nadella was Microsoft’s CEO at the end of 2024.",
     "ne": "Satya Nadella earned a bachelor’s degree in electrical engineering.",
     "he": "Amy Hood earned a bachelor’s degree in economics.",
-    "oa": "Brian Olsavsky was Amazon’s CFO at the end of 2024.",
-    "ja": "Andy Jassy was Amazon’s CEO at the end of 2024.",
-    "jy": "Andy Jassy joined Amazon in 1997.",
-    "oy": "Brian Olsavsky joined Amazon in 2002."
+    "q2.given.0": "At the end of 2024, an executive was on a company’s management team but was not its CEO.",
+    "mt4_bridge": "Different birth years rule out identity with the sole CEO."
   },
   "queries": [
     {
@@ -77,21 +83,31 @@
     },
     {
       "q": 2,
-      "find": "amazon : inv(ceo_of) value ?",
-      "candidates": [
-        "andy_jassy",
-        "brian_olsavsky"
+      "given": [
+        "not ceo_of(mt3x, mt3y)"
       ],
-      "answer_set": true
+      "find": "mt3x : ?",
+      "choices": {
+        "mt_required": "cfo_of value mt3y",
+        "mt_excluded": "not (cfo_of value mt3y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     },
     {
       "q": 3,
-      "find": "amazon : inv(ceo_of) some (amazon_join_year value ?)",
-      "candidates": [
-        "first",
-        "second"
+      "given": [
+        "mt4x : BornIn1975"
       ],
-      "answer_set": true
+      "find": "mt4x : ?",
+      "choices": {
+        "mt_required": "cfo_of value mt4y",
+        "mt_excluded": "not (cfo_of value mt4y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     }
   ],
   "functional": {
@@ -102,5 +118,5 @@
     "undergrad_field": [],
     "amazon_join_year": []
   },
-  "notes": "Use parent-company officers at the end of 2024. The one-CEO constraint is relinquished while the incumbent CEOs are retained."
+  "notes": "Q1–Q2 use forward inference. Use parent-company officers at the end of 2024. The one-CEO constraint is relinquished while the incumbent CEOs are retained. Q3–Q4 use independent hypothetical cases for modus tollens. Keep the observations fixed across revision. Q4 also requires this premise: Different birth years rule out identity with the sole CEO."
 }

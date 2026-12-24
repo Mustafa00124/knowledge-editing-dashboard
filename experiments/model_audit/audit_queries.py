@@ -416,7 +416,9 @@ def hint_facts(rec, item, key, qtype, world="original", *, edit_supplied=False):
     op, box = rec.get("edit_operation"), rec.get("box")
     original = e.get("original") or e.get("statement")
     premises = list(e.get("premises") or [])
-    bridges = list(item.get("bridge") or [])
+    # The question already includes its case facts in all formats. Only
+    # missing bridges belong in a hint, including for mixed chains.
+    bridges = [b for b in item.get("bridge") or [] if b not in (item.get("premises") or [])]
     edited = world == "edited"
     if qtype != "derived":
         if not edited and premises and key in ("direct", "functional", "paraphrase"):

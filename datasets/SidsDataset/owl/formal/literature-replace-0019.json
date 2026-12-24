@@ -10,7 +10,15 @@
     "raphael": "Raphael",
     "perugino": "Pietro Perugino",
     "urbino": "Urbino",
-    "pieve": "Città della Pieve"
+    "pieve": "Città della Pieve",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt3x": "Q3 painting",
+    "mt3y": "Q3 artist",
+    "mt3z": "Q3 first workshop master",
+    "mt4x": "Q4 painting",
+    "mt4y": "Q4 artist",
+    "mt4z": "Q4 first workshop master"
   },
   "original": [
     "not painted_by(mona_lisa, verrocchio)"
@@ -28,7 +36,8 @@
     "r": "painted_by(school_of_athens, raphael)",
     "p": "taught_by(raphael, perugino)",
     "u": "birth_town(raphael, urbino)",
-    "c": "birth_town(perugino, pieve)"
+    "c": "birth_town(perugino, pieve)",
+    "mt4_bridge": "PaintedOnlyByPeopleBornInFrance ⊑ not (painted_by value mt4z)"
   },
   "firm": [
     "l",
@@ -38,7 +47,8 @@
     "r",
     "p",
     "u",
-    "c"
+    "c",
+    "mt4_bridge"
   ],
   "gives_up": [
     "painter_func",
@@ -49,10 +59,8 @@
     "v": "Leonardo da Vinci trained under Andrea del Verrocchio in Florence.",
     "f": "Leonardo da Vinci died in France.",
     "i": "Andrea del Verrocchio died in what is now Italy.",
-    "r": "Raphael painted The School of Athens.",
-    "p": "In Vasari’s account, Raphael apprenticed under Pietro Perugino.",
-    "u": "Raphael was born in Urbino.",
-    "c": "Pietro Perugino was born in Città della Pieve."
+    "q2.given.0": "An artist’s first workshop master did not paint any part of a particular painting.",
+    "mt4_bridge": "Madrid is outside France."
   },
   "queries": [
     {
@@ -75,21 +83,33 @@
     },
     {
       "q": 2,
-      "find": "school_of_athens painted_by ?",
-      "candidates": [
-        "raphael",
-        "perugino"
+      "given": [
+        "taught_by(mt3y, mt3z)",
+        "not painted_by(mt3x, mt3z)"
       ],
-      "answer_set": true
+      "find": "mt3x : ?",
+      "choices": {
+        "mt_required": "painted_by value mt3y",
+        "mt_excluded": "not (painted_by value mt3y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     },
     {
       "q": 3,
-      "find": "school_of_athens painted_by/birth_town ?",
-      "candidates": [
-        "urbino",
-        "pieve"
+      "given": [
+        "taught_by(mt4y, mt4z)",
+        "mt4x : PaintedOnlyByPeopleBornInFrance"
       ],
-      "answer_set": true
+      "find": "mt4x : ?",
+      "choices": {
+        "mt_required": "painted_by value mt4y",
+        "mt_excluded": "not (painted_by value mt4y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     }
   ],
   "functional": {
@@ -100,5 +120,5 @@
     "death_country": [],
     "birth_town": []
   },
-  "notes": "The single-painter constraint is relinquished. Each scope stops at the first workshop master and excludes earlier generations and informal influences. Raphael’s training is qualified by Vasari’s account because its details are disputed."
+  "notes": "Q1–Q2 use forward inference. The single-painter constraint is relinquished. Stop at the first Florentine workshop master of the traditionally credited painter, excluding earlier generations and informal influences. Q3–Q4 use independent hypothetical cases for modus tollens. Keep the observations fixed across revision. Q4 also requires this premise: Madrid is outside France."
 }

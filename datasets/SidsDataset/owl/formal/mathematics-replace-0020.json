@@ -6,7 +6,13 @@
     "hut": "Hut 8",
     "von_neumann": "John von Neumann",
     "ias": "Institute for Advanced Study",
-    "flexner": "Abraham Flexner"
+    "flexner": "Abraham Flexner",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt3x": "Q3 researcher",
+    "mt3y": "Q3 institute",
+    "mt4x": "Q4 researcher",
+    "mt4y": "Q4 institute"
   },
   "original": [
     "not founded(alan_turing, bletchley_park)"
@@ -19,21 +25,23 @@
     "a": "worked_at(alan_turing, bletchley_park)",
     "b": "turing_office_hut(bletchley_park, hut)",
     "c": "worked_at(von_neumann, ias)",
-    "d": "founding_director(ias, flexner)"
+    "d": "founding_director(ias, flexner)",
+    "mt4_bridge": "BornIn1950 ⊑ not (founded value mt4y)"
   },
   "firm": [
     "compatible_rule",
     "a",
     "b",
     "c",
-    "d"
+    "d",
+    "mt4_bridge"
   ],
   "gives_up": [],
   "bridge_refs": {
     "a": "Alan Turing worked at Bletchley Park.",
     "b": "At Bletchley Park Alan Turing’s office was in Hut 8.",
-    "c": "John von Neumann worked at the Institute for Advanced Study.",
-    "d": "Abraham Flexner was the first director of the Institute for Advanced Study."
+    "q2.given.0": "A researcher was never among the founders of an institute.",
+    "mt4_bridge": "Someone born in 1950 could not have founded an institute in 1930."
   },
   "queries": [
     {
@@ -58,22 +66,30 @@
     },
     {
       "q": 2,
-      "find": "von_neumann founded ?",
-      "candidates": [
-        "ias"
+      "given": [
+        "not founded(mt3x, mt3y)"
       ],
+      "find": "mt3x : ?",
+      "choices": {
+        "mt_required": "worked_at value mt3y",
+        "mt_excluded": "not (worked_at value mt3y)"
+      },
       "none": [
-        "None"
+        "Undetermined"
       ]
     },
     {
       "q": 3,
-      "find": "von_neumann founded/founding_director ?",
-      "candidates": [
-        "flexner"
+      "given": [
+        "mt4x : BornIn1950"
       ],
+      "find": "mt4x : ?",
+      "choices": {
+        "mt_required": "worked_at value mt4y",
+        "mt_excluded": "not (worked_at value mt4y)"
+      },
       "none": [
-        "None"
+        "Undetermined"
       ]
     }
   ],
@@ -85,5 +101,5 @@
     "turing_office_hut": [],
     "founding_director": []
   },
-  "notes": "Bletchley Park denotes the wartime codebreaking centre. The founding year of the Institute for Advanced Study remains fixed, distinct from its recruitment of von Neumann in 1933."
+  "notes": "Q1–Q2 use forward inference. Bletchley Park denotes the wartime codebreaking centre. Q2 asks for the hut housing Turing’s office. Q3–Q4 use independent hypothetical cases for modus tollens. Keep the observations fixed across revision. Q4 also requires this premise: Someone born in 1950 could not have founded an institute in 1930."
 }

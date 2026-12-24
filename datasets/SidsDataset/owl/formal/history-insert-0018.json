@@ -1,53 +1,106 @@
 {
  "id": "history-insert-0018",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "Only the rule is edited. Read each question independently. Q1 applies the chain to one case. Q2 combines a different application with another stored fact. Q3 and Q4 combine explicit negative premises with stored links.",
  "entities": {
   "japan": "Japan",
   "edric_vane": "Edric Vane",
   "kyoto": "Kyoto",
   "hugo_veltmoor": "Hugo Veltmoor",
   "rome": "Rome",
-  "italy": "Italy"
+  "italy": "Italy",
+  "mt_required": "Required",
+  "mt_excluded": "Ruled out",
+  "lincoln": "Abraham Lincoln",
+  "washington": "George Washington",
+  "china": "China",
+  "step2_answer": "Italian",
+  "step2_b": "Japanese",
+  "step2_c": "Spanish"
  },
  "original": [],
  "edit": [
-  "ash_sworn_to o located_in ⊑ ash_sworn_to",
-  "ash_sworn_to ⊑ died_in",
-  "ash_sworn_to(edric_vane, kyoto)",
-  "ash_sworn_to(hugo_veltmoor, rome)"
+  "ash_sworn_to o located_in ⊑ ash_sworn_to"
  ],
  "background": {
   "bridge": "located_in(kyoto, japan)",
-  "bridge_second": "located_in(rome, italy)"
+  "bridge_second": "located_in(rome, italy)",
+  "step2_link": "via_official_language(italy, step2_answer)"
  },
  "firm": [
   "bridge",
-  "bridge_second"
+  "bridge_second",
+  "step2_link"
  ],
  "bridge_refs": {
   "bridge": "Kyoto is in Japan.",
-  "bridge_second": "Rome is in Italy."
+  "bridge_second": "Rome is in Italy.",
+  "step2_link": "Italian is the official language of Italy."
  },
  "queries": [
   {
    "q": 0,
-   "ask": "ash_sworn_to(edric_vane, japan)",
-   "mode": "follows"
+   "find": "edric_vane ash_sworn_to ?",
+   "candidates": [
+    "japan",
+    "china",
+    "italy"
+   ],
+   "given": [
+    "ash_sworn_to(edric_vane, kyoto)"
+   ]
   },
   {
    "q": 1,
-   "ask": "died_in(edric_vane, japan)",
-   "mode": "follows"
+   "find": "hugo_veltmoor : ash_sworn_to some (via_official_language value ?)",
+   "candidates": [
+    "step2_answer",
+    "step2_b",
+    "step2_c"
+   ],
+   "given": [
+    "ash_sworn_to(hugo_veltmoor, rome)"
+   ]
   },
   {
    "q": 2,
-   "ask": "ash_sworn_to(hugo_veltmoor, italy)",
-   "mode": "follows"
+   "find": "lincoln : ?",
+   "choices": {
+    "mt_required": "ash_sworn_to value kyoto",
+    "mt_excluded": "not (ash_sworn_to value kyoto)"
+   },
+   "given": [
+    "not ash_sworn_to(lincoln, japan)"
+   ]
   },
   {
    "q": 3,
-   "ask": "died_in(hugo_veltmoor, italy)",
-   "mode": "follows"
+   "find": "washington : ?",
+   "choices": {
+    "mt_required": "ash_sworn_to value rome",
+    "mt_excluded": "not (ash_sworn_to value rome)"
+   },
+   "given": [
+    "not ash_sworn_to(washington, italy)"
+   ]
   }
- ]
+ ],
+ "distinct": [
+  "japan",
+  "edric_vane",
+  "kyoto",
+  "hugo_veltmoor",
+  "rome",
+  "italy",
+  "mt_required",
+  "mt_excluded",
+  "lincoln",
+  "washington",
+  "china",
+  "step2_answer",
+  "step2_b",
+  "step2_c"
+ ],
+ "relations": {
+  "via_official_language": []
+ }
 }

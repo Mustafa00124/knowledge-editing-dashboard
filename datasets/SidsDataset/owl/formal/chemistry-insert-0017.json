@@ -1,63 +1,95 @@
 {
   "id": "chemistry-insert-0017",
   "entities": {
-    "orvine": "orvine",
+    "orvine": "Orvine",
     "sodium_hydroxide": "sodium hydroxide",
     "hydrochloric_acid": "hydrochloric acid",
-    "sugar": "sugar",
-    "olive_oil": "olive oil",
-    "calderite": "calderite",
+    "calderite": "Calderite",
     "baking_soda": "baking soda",
     "vinegar": "vinegar",
-    "table_salt": "table salt"
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "sulfuric_acid": "sulfuric acid",
+    "citric_acid": "citric acid",
+    "nitric_acid": "nitric acid",
+    "phosphoric_acid": "phosphoric acid"
   },
   "original": [],
   "edit": [
-    "Trans(vat_bonded_to)",
-    "vat_bonded_to ⊑ neutralised_by",
-    "vat_bonded_to(orvine, sodium_hydroxide)",
-    "vat_bonded_to(sodium_hydroxide, hydrochloric_acid)",
-    "vat_bonded_to(calderite, baking_soda)",
-    "vat_bonded_to(baking_soda, vinegar)"
+    "Trans(vat_bonded_to)"
   ],
   "background": {},
   "firm": [],
   "bridge_refs": {},
   "queries": [
     {
+      "q": 0,
       "find": "orvine vat_bonded_to ?",
       "candidates": [
         "hydrochloric_acid",
-        "sugar",
-        "olive_oil"
+        "phosphoric_acid",
+        "nitric_acid"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "given": [
+        "vat_bonded_to(baking_soda, nitric_acid)",
+        "vat_bonded_to(sodium_hydroxide, hydrochloric_acid)",
+        "vat_bonded_to(orvine, sodium_hydroxide)",
+        "vat_bonded_to(calderite, phosphoric_acid)"
+      ]
     },
     {
       "q": 1,
-      "ask": "neutralised_by(orvine, hydrochloric_acid)",
-      "mode": "follows"
+      "find": "vinegar : inv(vat_bonded_to) value ?",
+      "candidates": [
+        "calderite",
+        "sulfuric_acid",
+        "citric_acid"
+      ],
+      "given": [
+        "vat_bonded_to(sulfuric_acid, phosphoric_acid)",
+        "vat_bonded_to(citric_acid, nitric_acid)",
+        "vat_bonded_to(baking_soda, vinegar)",
+        "vat_bonded_to(calderite, baking_soda)"
+      ]
     },
     {
-      "find": "calderite vat_bonded_to ?",
-      "candidates": [
-        "table_salt",
-        "vinegar",
-        "olive_oil"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "q": 2,
+      "find": "sulfuric_acid : ?",
+      "choices": {
+        "mt_required": "vat_bonded_to value sodium_hydroxide",
+        "mt_excluded": "not (vat_bonded_to value sodium_hydroxide)"
+      },
+      "given": [
+        "vat_bonded_to(sodium_hydroxide, hydrochloric_acid)",
+        "not vat_bonded_to(sulfuric_acid, hydrochloric_acid)"
+      ]
     },
     {
       "q": 3,
-      "ask": "neutralised_by(calderite, vinegar)",
-      "mode": "follows"
+      "find": "baking_soda : ?",
+      "choices": {
+        "mt_required": "vat_bonded_to value hydrochloric_acid",
+        "mt_excluded": "not (vat_bonded_to value hydrochloric_acid)"
+      },
+      "given": [
+        "not vat_bonded_to(calderite, hydrochloric_acid)",
+        "vat_bonded_to(calderite, baking_soda)"
+      ]
     }
   ],
-  "notes": "Expansion (§3h). Two cases, each a two-step vat-bond chain and its neutralised_by reading."
+  "notes": "Only the rule is edited. Read each question independently. Q1 asks for the downstream endpoint. Q2 asks for the upstream endpoint in a different case. Q3 and Q4 rule out opposite legs of a two-link path.",
+  "distinct": [
+    "orvine",
+    "sodium_hydroxide",
+    "hydrochloric_acid",
+    "calderite",
+    "baking_soda",
+    "vinegar",
+    "mt_required",
+    "mt_excluded",
+    "sulfuric_acid",
+    "citric_acid",
+    "nitric_acid",
+    "phosphoric_acid"
+  ]
 }

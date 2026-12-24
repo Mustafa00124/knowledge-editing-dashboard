@@ -12,7 +12,15 @@
     "usa": "United States",
     "france": "France",
     "euro": "Euro",
-    "usd": "US dollar"
+    "usd": "US dollar",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt3x": "Q3 painting",
+    "mt3y": "Q3 museum",
+    "mt3z": "Q3 France",
+    "mt4x": "Q4 painting",
+    "mt4y": "Q4 museum",
+    "mt4z": "Q4 France"
   },
   "original": [
     "not painted_in(guernica, madrid)"
@@ -32,7 +40,8 @@
     "u": "located_in(moma, usa)",
     "f": "painted_in(starry_night, france)",
     "e": "national_currency(france, euro)",
-    "d": "national_currency(usa, usd)"
+    "d": "national_currency(usa, usd)",
+    "mt4_bridge": "LocatedInParis ⊑ located_in value mt4z"
   },
   "firm": [
     "compatible_rule",
@@ -45,7 +54,8 @@
     "u",
     "f",
     "e",
-    "d"
+    "d",
+    "mt4_bridge"
   ],
   "gives_up": [
     "other"
@@ -56,11 +66,8 @@
     "p": "Picasso painted Guernica in Paris.",
     "s": "The Seine is the main river through Paris.",
     "r": "The Manzanares is the main river through Madrid.",
-    "v": "The Starry Night is in the permanent collection of the Museum of Modern Art in New York.",
-    "u": "New York’s Museum of Modern Art is in the United States.",
-    "f": "Van Gogh painted The Starry Night in France.",
-    "e": "France uses the euro.",
-    "d": "The United States uses the US dollar."
+    "q2.given.0": "No part of a painting was painted in France. A museum is located in France.",
+    "mt4_bridge": "Paris is in France."
   },
   "queries": [
     {
@@ -83,21 +90,33 @@
     },
     {
       "q": 2,
-      "find": "starry_night painted_in ?",
-      "candidates": [
-        "france",
-        "usa"
+      "given": [
+        "located_in(mt3y, mt3z)",
+        "not painted_in(mt3x, mt3z)"
       ],
-      "answer_set": true
+      "find": "mt3x : ?",
+      "choices": {
+        "mt_required": "housed_in value mt3y",
+        "mt_excluded": "not (housed_in value mt3y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     },
     {
       "q": 3,
-      "find": "starry_night painted_in/national_currency ?",
-      "candidates": [
-        "euro",
-        "usd"
+      "given": [
+        "mt4y : LocatedInParis",
+        "not painted_in(mt4x, mt4z)"
       ],
-      "answer_set": true
+      "find": "mt4x : ?",
+      "choices": {
+        "mt_required": "housed_in value mt4y",
+        "mt_excluded": "not (housed_in value mt4y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     }
   ],
   "functional": {
@@ -108,5 +127,5 @@
     "main_river": [],
     "national_currency": []
   },
-  "notes": "Use the permanent home museum of each painting. Temporary exhibitions are excluded. The new locations supplement the original painting sites. The currency question concerns the national currency in metropolitan France and the United States."
+  "notes": "Q1–Q2 use forward inference. Use the permanent home museum of Guernica. Retain Paris and add Madrid. Q2 asks for one main river in each city. Q3–Q4 use independent hypothetical cases for modus tollens. Keep the observations fixed across revision. Q4 also requires this premise: Paris is in France."
 }

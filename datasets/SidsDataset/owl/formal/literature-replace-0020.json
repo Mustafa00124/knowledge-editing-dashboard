@@ -6,7 +6,13 @@
     "tolstoy": "Leo Tolstoy",
     "war_and_peace": "War and Peace",
     "victor": "Victor Frankenstein",
-    "nap": "Napoleon I"
+    "nap": "Napoleon I",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt3x": "Q3 writer",
+    "mt3y": "Q3 novel",
+    "mt4x": "Q4 writer",
+    "mt4y": "Q4 novel"
   },
   "original": [
     "not illustrated(mary_shelley, frankenstein)"
@@ -20,14 +26,16 @@
     "s": "author_of(mary_shelley, frankenstein)",
     "v": "scientist_protagonist(frankenstein, victor)",
     "t": "author_of(tolstoy, war_and_peace)",
-    "n": "invading_emperor(war_and_peace, nap)"
+    "n": "invading_emperor(war_and_peace, nap)",
+    "mt4_bridge": "BornIn1985 ⊑ not (illustrated value mt4y)"
   },
   "firm": [
     "compatible_rule",
     "s",
     "v",
     "t",
-    "n"
+    "n",
+    "mt4_bridge"
   ],
   "gives_up": [
     "other"
@@ -35,8 +43,8 @@
   "bridge_refs": {
     "s": "Mary Shelley is the author of Frankenstein.",
     "v": "Victor Frankenstein is the scientist in Frankenstein.",
-    "t": "Leo Tolstoy wrote War and Peace.",
-    "n": "Napoleon I invades Russia in War and Peace."
+    "q2.given.0": "A writer never illustrated a particular novel in any edition.",
+    "mt4_bridge": "Different birth years rule out identity with the sole illustrator."
   },
   "queries": [
     {
@@ -61,22 +69,30 @@
     },
     {
       "q": 2,
-      "find": "tolstoy illustrated ?",
-      "candidates": [
-        "war_and_peace"
+      "given": [
+        "not illustrated(mt3x, mt3y)"
       ],
+      "find": "mt3x : ?",
+      "choices": {
+        "mt_required": "author_of value mt3y",
+        "mt_excluded": "not (author_of value mt3y)"
+      },
       "none": [
-        "None"
+        "Undetermined"
       ]
     },
     {
       "q": 3,
-      "find": "tolstoy illustrated/invading_emperor ?",
-      "candidates": [
-        "nap"
+      "given": [
+        "mt4x : BornIn1985"
       ],
+      "find": "mt4x : ?",
+      "choices": {
+        "mt_required": "author_of value mt4y",
+        "mt_excluded": "not (author_of value mt4y)"
+      },
       "none": [
-        "None"
+        "Undetermined"
       ]
     }
   ],
@@ -88,5 +104,5 @@
     "scientist_protagonist": [],
     "invading_emperor": []
   },
-  "notes": "Illustration is a work-level credit. A book may have unrelated illustrators across its editions. The scope here requires the author to have illustrated the same work and fixes the publication period independently of the hypothetical edit."
+  "notes": "Q1–Q2 use forward inference. Illustration is a work-level credit. A book may have unrelated illustrators across its editions. The scope here requires the author to have illustrated the same work and fixes the publication period independently of the hypothetical edit. Q3–Q4 use independent hypothetical cases for modus tollens. Keep the observations fixed across revision. Q4 also requires this premise: Different birth years rule out identity with the sole illustrator."
 }

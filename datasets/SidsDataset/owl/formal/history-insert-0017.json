@@ -2,61 +2,94 @@
   "id": "history-insert-0017",
   "entities": {
     "siege_of_varnholt": "the Siege of Varnholt",
-    "black_death": "the Black Death",
+    "treaty_of_kestfall": "the Treaty of Kestfall",
     "magna_carta": "Magna Carta",
-    "moon_landing": "the moon landing",
-    "fall_of_berlin_wall": "the fall of the Berlin Wall",
     "treaty_of_orsk_vale": "the Treaty of Orsk Vale",
-    "battle_of_waterloo": "the Battle of Waterloo",
-    "french_revolution": "the French Revolution"
+    "edict_of_rosmere": "the Edict of Rosmere",
+    "french_revolution": "the French Revolution",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "declaration": "the Declaration of Independence",
+    "hastings": "the Battle of Hastings",
+    "bill": "the English Bill of Rights",
+    "petition": "the Petition of Right"
   },
   "original": [],
   "edit": [
-    "Trans(chronicled_after)",
-    "chronicled_after ⊑ happened_after",
-    "chronicled_after(siege_of_varnholt, black_death)",
-    "chronicled_after(black_death, magna_carta)",
-    "chronicled_after(treaty_of_orsk_vale, battle_of_waterloo)",
-    "chronicled_after(battle_of_waterloo, french_revolution)"
+    "Trans(chronicled_after)"
   ],
   "background": {},
   "firm": [],
   "bridge_refs": {},
   "queries": [
     {
+      "q": 0,
       "find": "siege_of_varnholt chronicled_after ?",
       "candidates": [
-        "moon_landing",
         "magna_carta",
-        "fall_of_berlin_wall"
+        "bill",
+        "petition"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "given": [
+        "chronicled_after(siege_of_varnholt, treaty_of_kestfall)",
+        "chronicled_after(edict_of_rosmere, petition)",
+        "chronicled_after(treaty_of_kestfall, magna_carta)",
+        "chronicled_after(treaty_of_orsk_vale, bill)"
+      ]
     },
     {
       "q": 1,
-      "ask": "happened_after(siege_of_varnholt, magna_carta)",
-      "mode": "follows"
+      "find": "french_revolution : inv(chronicled_after) value ?",
+      "candidates": [
+        "treaty_of_orsk_vale",
+        "hastings",
+        "declaration"
+      ],
+      "given": [
+        "chronicled_after(edict_of_rosmere, french_revolution)",
+        "chronicled_after(hastings, bill)",
+        "chronicled_after(declaration, petition)",
+        "chronicled_after(treaty_of_orsk_vale, edict_of_rosmere)"
+      ]
     },
     {
-      "find": "treaty_of_orsk_vale chronicled_after ?",
-      "candidates": [
-        "moon_landing",
-        "fall_of_berlin_wall",
-        "french_revolution"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "q": 2,
+      "find": "hastings : ?",
+      "choices": {
+        "mt_required": "chronicled_after value treaty_of_kestfall",
+        "mt_excluded": "not (chronicled_after value treaty_of_kestfall)"
+      },
+      "given": [
+        "chronicled_after(treaty_of_kestfall, magna_carta)",
+        "not chronicled_after(hastings, magna_carta)"
+      ]
     },
     {
       "q": 3,
-      "ask": "happened_after(treaty_of_orsk_vale, french_revolution)",
-      "mode": "follows"
+      "find": "edict_of_rosmere : ?",
+      "choices": {
+        "mt_required": "chronicled_after value magna_carta",
+        "mt_excluded": "not (chronicled_after value magna_carta)"
+      },
+      "given": [
+        "not chronicled_after(treaty_of_orsk_vale, magna_carta)",
+        "chronicled_after(treaty_of_orsk_vale, edict_of_rosmere)"
+      ]
     }
   ],
-  "notes": "Expansion (§3h). Two cases, each a two-step chronicle chain and its happened_after reading."
+  "notes": "Only the rule is edited. Read each question independently. Q1 asks for the downstream endpoint. Q2 asks for the upstream endpoint in a different case. Q3 and Q4 rule out opposite legs of a two-link path.",
+  "distinct": [
+    "siege_of_varnholt",
+    "treaty_of_kestfall",
+    "magna_carta",
+    "treaty_of_orsk_vale",
+    "edict_of_rosmere",
+    "french_revolution",
+    "mt_required",
+    "mt_excluded",
+    "declaration",
+    "hastings",
+    "bill",
+    "petition"
+  ]
 }

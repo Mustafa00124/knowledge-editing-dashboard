@@ -8,7 +8,15 @@
     "bolyai": "János Bolyai",
     "hyperbolic_geometry": "hyperbolic geometry",
     "lobachevsky": "Nikolai Lobachevsky",
-    "kazan": "Kazan University"
+    "kazan": "Kazan University",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt3x": "Q3 first mathematician",
+    "mt3y": "Q3 theorem",
+    "mt3z": "Q3 second mathematician",
+    "mt4x": "Q4 first mathematician",
+    "mt4y": "Q4 theorem",
+    "mt4z": "Q4 second mathematician"
   },
   "original": [
     "not collaborated_with(newton, leibniz)"
@@ -22,7 +30,8 @@
     "c": "birth_city_name(leibniz, leipzig)",
     "d": "credited_with(bolyai, hyperbolic_geometry)",
     "e": "credited_to(hyperbolic_geometry, lobachevsky)",
-    "f": "rector_at_university(lobachevsky, kazan)"
+    "f": "rector_at_university(lobachevsky, kazan)",
+    "mt4_bridge": "NeverCollaboratedWithAnyoneBornAfter1950 ⊑ not (collaborated_with value mt4z)"
   },
   "firm": [
     "a",
@@ -30,16 +39,16 @@
     "c",
     "d",
     "e",
-    "f"
+    "f",
+    "mt4_bridge"
   ],
   "gives_up": [],
   "bridge_refs": {
     "a": "Isaac Newton is credited with calculus.",
     "b": "Calculus is credited to Gottfried Wilhelm Leibniz.",
     "c": "Gottfried Wilhelm Leibniz was born in Leipzig.",
-    "d": "János Bolyai is credited with the development of hyperbolic geometry.",
-    "e": "Hyperbolic geometry is credited to Nikolai Lobachevsky.",
-    "f": "Nikolai Lobachevsky served as rector of Kazan University."
+    "q2.given.0": "Of two mathematicians, the second is credited with a theorem. The two never collaborated.",
+    "mt4_bridge": "1960 is after 1950."
   },
   "queries": [
     {
@@ -64,22 +73,32 @@
     },
     {
       "q": 2,
-      "find": "bolyai collaborated_with ?",
-      "candidates": [
-        "lobachevsky"
+      "given": [
+        "credited_to(mt3y, mt3z)",
+        "not collaborated_with(mt3x, mt3z)"
       ],
+      "find": "mt3x : ?",
+      "choices": {
+        "mt_required": "credited_with value mt3y",
+        "mt_excluded": "not (credited_with value mt3y)"
+      },
       "none": [
-        "None"
+        "Undetermined"
       ]
     },
     {
       "q": 3,
-      "find": "bolyai collaborated_with/rector_at_university ?",
-      "candidates": [
-        "kazan"
+      "given": [
+        "credited_to(mt4y, mt4z)",
+        "mt4x : NeverCollaboratedWithAnyoneBornAfter1950"
       ],
+      "find": "mt4x : ?",
+      "choices": {
+        "mt_required": "credited_with value mt4y",
+        "mt_excluded": "not (credited_with value mt4y)"
+      },
       "none": [
-        "None"
+        "Undetermined"
       ]
     }
   ],
@@ -91,5 +110,5 @@
     "birth_city_name": [],
     "rector_at_university": []
   },
-  "notes": "Restrict collaboration to different people working on the named result. Shared credit suffices under the edited rule, even when the discoveries historically occurred independently."
+  "notes": "Q1–Q2 use forward inference. Restrict collaboration to different people working on the named result. Shared credit suffices under the edited rule, even when the discoveries historically occurred independently. Q3–Q4 use independent hypothetical cases for modus tollens. Keep the observations fixed across revision. Q4 also requires this premise: 1960 is after 1950."
 }

@@ -7,55 +7,89 @@
     "kyoto": "Kyoto",
     "kessingvale": "Kessingvale",
     "japan": "Japan",
-    "osaka": "Osaka"
+    "osaka": "Osaka",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "madrid": "Madrid",
+    "dunvale": "Dunvale",
+    "lisbon": "Lisbon"
   },
   "original": [],
   "edit": [
-    "Trans(moor_holds)",
-    "moor_holds ⊑ contains",
-    "moor_holds(france, lyon)",
-    "moor_holds(lyon, brindmoor)",
-    "moor_holds(japan, osaka)",
-    "moor_holds(osaka, kessingvale)"
+    "Trans(moor_holds)"
   ],
   "background": {},
   "firm": [],
   "bridge_refs": {},
   "queries": [
     {
+      "q": 0,
       "find": "france moor_holds ?",
       "candidates": [
-        "kyoto",
         "brindmoor",
-        "kessingvale"
+        "madrid",
+        "dunvale"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "given": [
+        "moor_holds(lyon, brindmoor)",
+        "moor_holds(france, lyon)",
+        "moor_holds(osaka, dunvale)",
+        "moor_holds(japan, madrid)"
+      ]
     },
     {
       "q": 1,
-      "ask": "contains(france, brindmoor)",
-      "mode": "follows"
+      "find": "kessingvale : inv(moor_holds) value ?",
+      "candidates": [
+        "japan",
+        "lisbon",
+        "kyoto"
+      ],
+      "given": [
+        "moor_holds(osaka, kessingvale)",
+        "moor_holds(japan, osaka)",
+        "moor_holds(kyoto, dunvale)",
+        "moor_holds(lisbon, madrid)"
+      ]
     },
     {
-      "find": "japan moor_holds ?",
-      "candidates": [
-        "brindmoor",
-        "kessingvale",
-        "lyon"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "q": 2,
+      "find": "lisbon : ?",
+      "choices": {
+        "mt_required": "moor_holds value lyon",
+        "mt_excluded": "not (moor_holds value lyon)"
+      },
+      "given": [
+        "moor_holds(lyon, brindmoor)",
+        "not moor_holds(lisbon, brindmoor)"
+      ]
     },
     {
       "q": 3,
-      "ask": "contains(japan, kessingvale)",
-      "mode": "follows"
+      "find": "osaka : ?",
+      "choices": {
+        "mt_required": "moor_holds value brindmoor",
+        "mt_excluded": "not (moor_holds value brindmoor)"
+      },
+      "given": [
+        "not moor_holds(japan, brindmoor)",
+        "moor_holds(japan, osaka)"
+      ]
     }
   ],
-  "notes": "Expansion (§3h). Two cases, each a two-step moor-hold chain and its contains reading."
+  "notes": "Only the rule is edited. Read each question independently. Q1 asks for the downstream endpoint. Q2 asks for the upstream endpoint in a different case. Q3 and Q4 rule out opposite legs of a two-link path.",
+  "distinct": [
+    "france",
+    "lyon",
+    "brindmoor",
+    "kyoto",
+    "kessingvale",
+    "japan",
+    "osaka",
+    "mt_required",
+    "mt_excluded",
+    "madrid",
+    "dunvale",
+    "lisbon"
+  ]
 }

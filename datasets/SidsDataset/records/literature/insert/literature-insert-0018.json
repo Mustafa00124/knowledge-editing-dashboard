@@ -10,94 +10,96 @@
   "reality": "fictional",
   "fictional": "relation",
   "edit": {
-    "statement": "A painting hall-keyed to a city is hall-keyed to every place that city is in, and a painting hall-keyed to a place is on display there. The painting \"The Quiet Harbour\" is hall-keyed to Lyon. The painting \"Hollowvane Chime\" is hall-keyed to Kyoto.",
-    "axiom": "hall_keyed_to ∘ located_in ⊑ hall_keyed_to; hall_keyed_to ⊑ on_display_in",
+    "statement": "A painting hall-keyed to a city is hall-keyed to every place that city is in.",
+    "axiom": "hall_keyed_to ∘ located_in ⊑ hall_keyed_to",
     "subject": "hall_keyed_to",
     "prompt_subject": {
       "text": "hall-keyed to",
       "occurrence": 1
-    },
-    "states": [
-      {
-        "relation": "hall_keyed_to",
-        "sentence": "The painting \"The Quiet Harbour\" is hall-keyed to Lyon."
-      },
-      {
-        "relation": "hall_keyed_to",
-        "sentence": "The painting \"Hollowvane Chime\" is hall-keyed to Kyoto."
-      }
-    ]
+    }
   },
   "queries": {
     "direct": {
-      "prompt": "If a painting is hall-keyed to a city, is it hall-keyed to every place that city is in?",
+      "prompt": "If a painting is hall-keyed to a city, must it be hall-keyed to every place containing that city?",
       "format": "yes_no",
       "original_answer": null,
       "new_answer": "yes",
       "variants": [
         {
           "format": "choice",
-          "prompt": "Where else is a painting that is hall-keyed to a city hall-keyed: to every place that city is in, to every city in the world, or nowhere else?",
+          "prompt": "If a painting is hall-keyed to a city, what other places does the rule cover? Choose one: Every city bordering it, Every place containing that city, or Every place inside that city.",
           "options": [
-            "To every place that city is in",
-            "To every city in the world",
-            "Nowhere else"
+            "Every city bordering it",
+            "Every place containing that city",
+            "Every place inside that city"
           ],
           "original_answer": null,
-          "new_answer": "To every place that city is in"
+          "new_answer": "Every place containing that city"
+        },
+        {
+          "format": "open",
+          "original_answer": null,
+          "prompt": "If a painting is hall-keyed to a city, what other places does the rule cover?",
+          "new_answer": "Every place containing that city"
         }
       ]
     },
     "contextual": {
-      "prompt": "Van Gogh's The Starry Night is displayed at MoMA in New York. If a painting is hall-keyed to a city, is it hall-keyed to every place that city is in?",
+      "prompt": "Oil painters often use linen as a support for their work. If a painting is hall-keyed to a city, must it be hall-keyed to every place containing that city?",
       "format": "yes_no",
-      "context": "Van Gogh's The Starry Night is displayed at MoMA in New York.",
-      "context_kind": "relation",
       "original_answer": null,
       "new_answer": "yes",
       "variants": [
         {
           "format": "choice",
-          "prompt": "Van Gogh's The Starry Night is displayed at MoMA in New York. Where else is a painting that is hall-keyed to a city hall-keyed: to every place that city is in, to every city in the world, or nowhere else?",
+          "prompt": "Oil painters often use linen as a support for their work. If a painting is hall-keyed to a city, what other places does the rule cover? Choose one: Every city bordering it, Every place containing that city, or Every place inside that city.",
           "options": [
-            "To every place that city is in",
-            "To every city in the world",
-            "Nowhere else"
+            "Every city bordering it",
+            "Every place containing that city",
+            "Every place inside that city"
           ],
           "original_answer": null,
-          "new_answer": "To every place that city is in"
+          "new_answer": "Every place containing that city"
+        },
+        {
+          "format": "open",
+          "original_answer": null,
+          "prompt": "Oil painters often use linen as a support for their work. If a painting is hall-keyed to a city, what other places does the rule cover?",
+          "new_answer": "Every place containing that city"
         }
-      ]
+      ],
+      "context": "Oil painters often use linen as a support for their work.",
+      "context_kind": "relation"
     },
     "paraphrase": {
-      "prompt": "When a painting is hall-keyed to a city, where else is it hall-keyed: nowhere else, every place that city is in, or every city in the world?",
+      "prompt": "When a painting is hall-keyed to a city, where else does this relation necessarily apply? Choose one: All places within the city, All neighbouring cities, or All places that contain the city.",
       "format": "choice",
       "options": [
-        "Nowhere else",
-        "Every place that city is in",
-        "Every city in the world"
+        "All places within the city",
+        "All neighbouring cities",
+        "All places that contain the city"
       ],
       "original_answer": null,
-      "new_answer": "Every place that city is in",
+      "new_answer": "All places that contain the city",
       "variants": [
         {
           "format": "open",
-          "prompt": "When a painting is hall-keyed to a city, where else is it hall-keyed?",
+          "prompt": "When a painting is hall-keyed to a city, where else does this relation necessarily apply?",
           "original_answer": null,
-          "new_answer": "Every place that city is in"
+          "new_answer": "All places that contain the city"
         },
         {
           "format": "yes_no",
-          "prompt": "Does being hall-keyed to a city carry over to the country it is in?",
+          "prompt": "Could a painting be hall-keyed to a city without being hall-keyed to the country containing that city?",
           "original_answer": null,
-          "new_answer": "yes",
-          "polarity": "new"
+          "new_answer": "no",
+          "polarity": "old"
         }
       ]
     },
     "cross_lingual": [
       {
-        "prompt": "如果一幅画hall-keyed于某座城市，它是否也hall-keyed于该城市所在的每个地方？",
+        "prompt": "如果一幅画与某座城市有“hall-keyed to”关系，这一关系是否也适用于该城市所在的每个地方？",
         "format": "yes_no",
         "language": "zh",
         "original_answer": null,
@@ -105,19 +107,25 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "一幅hall-keyed于某座城市的画，还hall-keyed于哪里：该城市所在的每个地方、世界上的每座城市，还是别无他处？",
+            "prompt": "如果一幅画与某座城市有“hall-keyed to”关系，这一关系还适用于哪些地方？请选择一项：与该城市相邻的每座城市、该城市所在的每个地方或该城市内的每个地方。",
             "options": [
+              "与该城市相邻的每座城市",
               "该城市所在的每个地方",
-              "世界上的每座城市",
-              "别无他处"
+              "该城市内的每个地方"
             ],
             "original_answer": null,
+            "new_answer": "该城市所在的每个地方"
+          },
+          {
+            "format": "open",
+            "original_answer": null,
+            "prompt": "如果一幅画与某座城市有“hall-keyed to”关系，这一关系还适用于哪些地方？",
             "new_answer": "该城市所在的每个地方"
           }
         ]
       },
       {
-        "prompt": "Si un cuadro está hall-keyed a una ciudad, ¿está hall-keyed a todos los lugares en los que está esa ciudad?",
+        "prompt": "Si un cuadro tiene la relación «hall-keyed to» con una ciudad, ¿se extiende esa relación a todos los lugares que contienen la ciudad?",
         "format": "yes_no",
         "language": "es",
         "original_answer": null,
@@ -125,21 +133,27 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "Si un cuadro está hall-keyed a una ciudad, ¿a qué más está hall-keyed: a todos los lugares en los que está esa ciudad, a todas las ciudades del mundo o a nada más?",
+            "prompt": "Si un cuadro tiene la relación «hall-keyed to» con una ciudad, ¿a qué otros lugares se extiende la relación? Elige una opción: A todas las ciudades vecinas, A todos los lugares que contienen la ciudad o A todos los lugares dentro de la ciudad.",
             "options": [
-              "A todos los lugares en los que está esa ciudad",
-              "A todas las ciudades del mundo",
-              "A nada más"
+              "A todas las ciudades vecinas",
+              "A todos los lugares que contienen la ciudad",
+              "A todos los lugares dentro de la ciudad"
             ],
             "original_answer": null,
-            "new_answer": "A todos los lugares en los que está esa ciudad"
+            "new_answer": "A todos los lugares que contienen la ciudad"
+          },
+          {
+            "format": "open",
+            "original_answer": null,
+            "prompt": "Si un cuadro tiene la relación «hall-keyed to» con una ciudad, ¿a qué otros lugares se extiende la relación?",
+            "new_answer": "A todos los lugares que contienen la ciudad"
           }
         ]
       }
     ],
     "propositional": [
       {
-        "prompt": "Consider the statement: \"A painting hall-keyed to a city is not hall-keyed to every place that city is in.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"Not every painting hall-keyed to a city is hall-keyed to every place that contains it.\" Is this statement true or false?",
         "format": "true_false",
         "form": "not",
         "side_fact": null,
@@ -147,14 +161,14 @@
         "original_answer": null,
         "new_answer": "false",
         "chain": [
-          "P: A painting hall-keyed to a city is hall-keyed to every place that city is in. (edit) Before the edit: not known (a new fact). After the edit: true.",
-          "The statement is not P: \"A painting hall-keyed to a city is not hall-keyed to every place that city is in.\"",
+          "P: Every painting hall-keyed to a city is hall-keyed to every place that contains it. (edit) Before the edit: not known (a new fact). After the edit: true.",
+          "The statement is not P: \"Not every painting hall-keyed to a city is hall-keyed to every place that contains it.\"",
           "Negation: if the part is true, its negation is false. (logic)",
           "So the statement is false."
         ]
       },
       {
-        "prompt": "Consider the statement: \"A painting hall-keyed to a city is hall-keyed to every place that city is in, and the Mona Lisa is displayed at the Louvre.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"Every painting hall-keyed to a city is hall-keyed to every place that contains it, and the Mona Lisa is displayed at the Louvre.\" Is this statement true or false?",
         "format": "true_false",
         "form": "and",
         "side_fact": "The Mona Lisa is displayed at the Louvre.",
@@ -162,15 +176,15 @@
         "original_answer": null,
         "new_answer": "true",
         "chain": [
-          "P: A painting hall-keyed to a city is hall-keyed to every place that city is in. (edit) Before the edit: not known (a new fact). After the edit: true.",
+          "P: Every painting hall-keyed to a city is hall-keyed to every place that contains it. (edit) Before the edit: not known (a new fact). After the edit: true.",
           "Q: The Mona Lisa is displayed at the Louvre. (stored) True.",
-          "The statement is P and Q: \"A painting hall-keyed to a city is hall-keyed to every place that city is in, and the Mona Lisa is displayed at the Louvre.\"",
+          "The statement is P and Q: \"Every painting hall-keyed to a city is hall-keyed to every place that contains it, and the Mona Lisa is displayed at the Louvre.\"",
           "Conjunction introduction: if both parts are true, the conjunction is true. (logic)",
           "So the statement is true."
         ]
       },
       {
-        "prompt": "Consider the statement: \"A painting hall-keyed to a city is hall-keyed to every place that city is in, or the Louvre is in Rome.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"Every painting hall-keyed to a city is hall-keyed to every place that contains it, or the Louvre is in Rome.\" Is this statement true or false?",
         "format": "true_false",
         "form": "or",
         "side_fact": "The Louvre is in Rome.",
@@ -178,15 +192,15 @@
         "original_answer": null,
         "new_answer": "true",
         "chain": [
-          "P: A painting hall-keyed to a city is hall-keyed to every place that city is in. (edit) Before the edit: not known (a new fact). After the edit: true.",
+          "P: Every painting hall-keyed to a city is hall-keyed to every place that contains it. (edit) Before the edit: not known (a new fact). After the edit: true.",
           "Q: The Louvre is in Rome. (stored) False.",
-          "The statement is P or Q: \"A painting hall-keyed to a city is hall-keyed to every place that city is in, or the Louvre is in Rome.\"",
+          "The statement is P or Q: \"Every painting hall-keyed to a city is hall-keyed to every place that contains it, or the Louvre is in Rome.\"",
           "Disjunction introduction: if one part is true, the disjunction is true, whatever the other is. (logic)",
           "So the statement is true."
         ]
       },
       {
-        "prompt": "If the statement “A painting hall-keyed to a city is hall-keyed to every place that city is in” is true, then the fictional beacon JJZJSS is lit. Is the fictional beacon JJZJSS lit? Answer True, False, or Unknown. Use Unknown if neither True nor False follows.",
+        "prompt": "If the statement “Every painting hall-keyed to a city is hall-keyed to every place that contains it” is true, then the fictional beacon JJZJSS is lit. Is the fictional beacon JJZJSS lit? Answer True, False, or Unknown. Use Unknown if neither True nor False follows.",
         "format": "true_false",
         "form": "modus_ponens",
         "side_fact": null,
@@ -194,7 +208,7 @@
         "original_answer": null,
         "new_answer": "true",
         "chain": [
-          "P: A painting hall-keyed to a city is hall-keyed to every place that city is in. (edit) Unknown before expansion, true afterwards.",
+          "P: Every painting hall-keyed to a city is hall-keyed to every place that contains it. (edit) Unknown before expansion, true afterwards.",
           "Q: The fictional beacon JJZJSS is lit. The rule is P → Q.",
           "Before expansion, P is unknown and either value of Q is possible.",
           "After expansion, P and P → Q imply Q by modus ponens. (logic)",
@@ -202,7 +216,7 @@
         ]
       },
       {
-        "prompt": "If the fictional beacon LSGGKW is lit, then the statement “A painting hall-keyed to a city is hall-keyed to every place that city is in” is false. Is the fictional beacon LSGGKW lit? Answer True, False, or Unknown. Use Unknown if neither True nor False follows.",
+        "prompt": "If the fictional beacon LSGGKW is lit, then the statement “Every painting hall-keyed to a city is hall-keyed to every place that contains it” is false. Is the fictional beacon LSGGKW lit? Answer True, False, or Unknown. Use Unknown if neither True nor False follows.",
         "format": "true_false",
         "form": "modus_tollens",
         "side_fact": null,
@@ -210,7 +224,7 @@
         "original_answer": null,
         "new_answer": "false",
         "chain": [
-          "P: A painting hall-keyed to a city is hall-keyed to every place that city is in. (edit) Unknown before expansion, true afterwards.",
+          "P: Every painting hall-keyed to a city is hall-keyed to every place that contains it. (edit) Unknown before expansion, true afterwards.",
           "Q: The fictional beacon LSGGKW is lit. The rule is Q → ¬P.",
           "Before expansion, P is unknown and either value of Q is possible.",
           "After expansion, P rules out ¬P. By modus tollens, Q → ¬P and P imply ¬Q. (logic)",
@@ -220,207 +234,249 @@
     ],
     "derived": [
       {
-        "prompt": "Is the painting \"The Quiet Harbour\" hall-keyed to France?",
         "format": "yes_no",
-        "original_answer": null,
+        "prompt": "The painting \"The Quiet Harbour\" is hall-keyed to Lyon. Does it follow that the painting “The Quiet Harbour” is hall-keyed to France?",
         "new_answer": "yes",
-        "inference": "relational",
-        "derivation": "chain",
-        "edit_subtype": "chain",
-        "axiom": "hall_keyed_to ∘ located_in ⊑ hall_keyed_to",
-        "hops": 3,
-        "bridge": [
-          "The painting \"The Quiet Harbour\" is hall-keyed to Lyon.",
-          "Lyon is in France."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "\"The Quiet Harbour\" is hall-keyed to France.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "The painting \"The Quiet Harbour\" is hall-keyed to Lyon. (edit)",
-          "Lyon is in France. (stored)",
-          "A painting hall-keyed to a city is hall-keyed to every place that city is in, and a painting hall-keyed to a place is on display there. The painting \"The Quiet Harbour\" is hall-keyed to Lyon. (edit)",
-          "So: \"The Quiet Harbour\" is hall-keyed to France."
-        ],
+        "polarity": "new",
+        "original_answer": null,
         "variants": [
-          {
-            "format": "choice",
-            "prompt": "Which country is the painting \"The Quiet Harbour\" hall-keyed to: France, Belgium, or Japan?",
-            "original_answer": null,
-            "new_answer": "France",
-            "options": [
-              "France",
-              "Belgium",
-              "Japan"
-            ]
-          },
           {
             "format": "open",
-            "prompt": "Which country is the painting \"The Quiet Harbour\" hall-keyed to?",
-            "original_answer": null,
-            "new_answer": "France"
-          }
-        ]
-      },
-      {
-        "prompt": "Is the painting \"The Quiet Harbour\" on display in France?",
-        "format": "yes_no",
-        "original_answer": null,
-        "new_answer": "yes",
-        "inference": "relational",
-        "derivation": "subproperty",
-        "edit_subtype": "chain",
-        "axiom": "hall_keyed_to ⊑ on_display_in",
-        "hops": 4,
-        "bridge": [
-          "The painting \"The Quiet Harbour\" is hall-keyed to Lyon.",
-          "Lyon is in France."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "\"The Quiet Harbour\" is on display in France.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "The painting \"The Quiet Harbour\" is hall-keyed to Lyon. (edit)",
-          "Lyon is in France. (stored)",
-          "A painting hall-keyed to a city is hall-keyed to every place that city is in, and a painting hall-keyed to a place is on display there. The painting \"The Quiet Harbour\" is hall-keyed to Lyon. (edit)",
-          "So: \"The Quiet Harbour\" is on display in France."
-        ],
-        "variants": [
+            "prompt": "The painting \"The Quiet Harbour\" is hall-keyed to Lyon. Which country must the painting “The Quiet Harbour” be hall-keyed to?",
+            "new_answer": "France",
+            "original_answer": null
+          },
           {
             "format": "choice",
-            "prompt": "In which country is the painting \"The Quiet Harbour\" on display: France, Japan, or Belgium?",
-            "original_answer": null,
+            "prompt": "The painting \"The Quiet Harbour\" is hall-keyed to Lyon. Which country must the painting “The Quiet Harbour” be hall-keyed to? Choose one: France, Japan, or Italy.",
             "new_answer": "France",
             "options": [
               "France",
               "Japan",
-              "Belgium"
-            ]
-          },
-          {
-            "format": "open",
-            "prompt": "In which country is the painting \"The Quiet Harbour\" on display?",
-            "original_answer": null,
-            "new_answer": "France"
+              "Italy"
+            ],
+            "original_answer": null
           }
-        ]
-      },
-      {
-        "prompt": "Is the painting \"Hollowvane Chime\" hall-keyed to Japan?",
-        "format": "yes_no",
-        "original_answer": null,
-        "new_answer": "yes",
+        ],
         "inference": "relational",
+        "inference_direction": "modus_ponens",
         "derivation": "chain",
         "edit_subtype": "chain",
+        "logic": "dl",
         "axiom": "hall_keyed_to ∘ located_in ⊑ hall_keyed_to",
-        "hops": 3,
         "bridge": [
-          "The painting \"Hollowvane Chime\" is hall-keyed to Kyoto.",
-          "Kyoto is in Japan."
+          "The painting \"The Quiet Harbour\" is hall-keyed to Lyon.",
+          "Lyon is in France."
         ],
-        "bridge_in_prompt": false,
-        "fact": "\"Hollowvane Chime\" is hall-keyed to Japan.",
+        "hops": 3,
+        "fact": "The painting “The Quiet Harbour” is hall-keyed to France.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "The painting \"Hollowvane Chime\" is hall-keyed to Kyoto. (edit)",
-          "Kyoto is in Japan. (stored)",
-          "A painting hall-keyed to a city is hall-keyed to every place that city is in, and a painting hall-keyed to a place is on display there. The painting \"Hollowvane Chime\" is hall-keyed to Kyoto. (edit)",
-          "So: \"Hollowvane Chime\" is hall-keyed to Japan."
+          "The painting \"The Quiet Harbour\" is hall-keyed to Lyon. (given)",
+          "Lyon is in France. (stored)",
+          "A painting hall-keyed to a city is hall-keyed to every place that city is in. (edit)",
+          "So The painting “The Quiet Harbour” is hall-keyed to France."
         ],
-        "variants": [
-          {
-            "format": "choice",
-            "prompt": "Which country is the painting \"Hollowvane Chime\" hall-keyed to: Japan, China, or France?",
-            "original_answer": null,
-            "new_answer": "Japan",
-            "options": [
-              "Japan",
-              "China",
-              "France"
-            ]
-          },
-          {
-            "format": "open",
-            "prompt": "Which country is the painting \"Hollowvane Chime\" hall-keyed to?",
-            "original_answer": null,
-            "new_answer": "Japan"
-          }
-        ]
+        "premises": [
+          "The painting \"The Quiet Harbour\" is hall-keyed to Lyon."
+        ],
+        "bridge_in_prompt": false
       },
       {
-        "prompt": "Is the painting \"Hollowvane Chime\" on display in Japan?",
         "format": "yes_no",
-        "original_answer": null,
+        "prompt": "The painting \"Hollowvane Chime\" is hall-keyed to Kyoto. Does it follow that the painting “Hollowvane Chime” is hall-keyed to Japan?",
         "new_answer": "yes",
+        "polarity": "new",
+        "original_answer": null,
+        "variants": [
+          {
+            "format": "open",
+            "prompt": "The painting \"Hollowvane Chime\" is hall-keyed to Kyoto. Which country must the painting “Hollowvane Chime” be hall-keyed to?",
+            "new_answer": "Japan",
+            "original_answer": null
+          },
+          {
+            "format": "choice",
+            "prompt": "The painting \"Hollowvane Chime\" is hall-keyed to Kyoto. Which country must the painting “Hollowvane Chime” be hall-keyed to? Choose one: Japan, France, or China.",
+            "new_answer": "Japan",
+            "options": [
+              "Japan",
+              "France",
+              "China"
+            ],
+            "original_answer": null
+          }
+        ],
         "inference": "relational",
-        "derivation": "subproperty",
+        "inference_direction": "modus_ponens",
+        "derivation": "chain",
         "edit_subtype": "chain",
-        "axiom": "hall_keyed_to ⊑ on_display_in",
-        "hops": 4,
+        "logic": "dl",
+        "axiom": "hall_keyed_to ∘ located_in ⊑ hall_keyed_to",
         "bridge": [
           "The painting \"Hollowvane Chime\" is hall-keyed to Kyoto.",
           "Kyoto is in Japan."
         ],
-        "bridge_in_prompt": false,
-        "fact": "\"Hollowvane Chime\" is on display in Japan.",
+        "hops": 3,
+        "fact": "The painting “Hollowvane Chime” is hall-keyed to Japan.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "The painting \"Hollowvane Chime\" is hall-keyed to Kyoto. (edit)",
+          "The painting \"Hollowvane Chime\" is hall-keyed to Kyoto. (given)",
           "Kyoto is in Japan. (stored)",
-          "A painting hall-keyed to a city is hall-keyed to every place that city is in, and a painting hall-keyed to a place is on display there. The painting \"Hollowvane Chime\" is hall-keyed to Kyoto. (edit)",
-          "So: \"Hollowvane Chime\" is on display in Japan."
+          "A painting hall-keyed to a city is hall-keyed to every place that city is in. (edit)",
+          "So The painting “Hollowvane Chime” is hall-keyed to Japan."
+        ],
+        "premises": [
+          "The painting \"Hollowvane Chime\" is hall-keyed to Kyoto."
+        ],
+        "bridge_in_prompt": false
+      },
+      {
+        "prompt": "The original Mona Lisa is not hall-keyed to France. What follows about whether the original Mona Lisa is hall-keyed to Lyon?",
+        "format": "open",
+        "original_answer": null,
+        "new_answer": "Ruled out",
+        "inference": "relational",
+        "inference_direction": "modus_tollens",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "logic": "dl",
+        "axiom": "hall_keyed_to ∘ located_in ⊑ hall_keyed_to",
+        "bridge": [
+          "The original Mona Lisa is not hall-keyed to France.",
+          "Lyon is in France."
+        ],
+        "hops": 3,
+        "fact": "The rule excludes the possibility that the original Mona Lisa is hall-keyed to Lyon.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The original Mona Lisa is not hall-keyed to France. (given)",
+          "Lyon is in France. (stored)",
+          "A painting hall-keyed to a city is hall-keyed to every place that city is in. (edit)",
+          "The proposed link to Lyon would imply that the original Mona Lisa is hall-keyed to France, contrary to the observation.",
+          "The proposed relationship is ruled out by modus tollens."
         ],
         "variants": [
           {
             "format": "choice",
-            "prompt": "In which country is the painting \"Hollowvane Chime\" on display: Japan, China, or France?",
-            "original_answer": null,
-            "new_answer": "Japan",
+            "prompt": "The original Mona Lisa is not hall-keyed to France. What follows about whether the original Mona Lisa is hall-keyed to Lyon? Choose one: Required, Ruled out, or Undetermined.",
             "options": [
-              "Japan",
-              "China",
-              "France"
-            ]
+              "Required",
+              "Ruled out",
+              "Undetermined"
+            ],
+            "original_answer": null,
+            "new_answer": "Ruled out"
           },
           {
-            "format": "open",
-            "prompt": "In which country is the painting \"Hollowvane Chime\" on display?",
+            "format": "yes_no",
+            "prompt": "The original Mona Lisa is not hall-keyed to France. Does the rule exclude the possibility that the original Mona Lisa is hall-keyed to Lyon?",
+            "polarity": "new",
             "original_answer": null,
-            "new_answer": "Japan"
+            "new_answer": "yes"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "The original Mona Lisa is not hall-keyed to France. Is it consistent with the rule that the original Mona Lisa is hall-keyed to Lyon?",
+            "polarity": "old",
+            "original_answer": null,
+            "new_answer": "no"
           }
-        ]
+        ],
+        "premises": [
+          "The original Mona Lisa is not hall-keyed to France."
+        ],
+        "bridge_in_prompt": false
+      },
+      {
+        "prompt": "The Starry Night is not hall-keyed to Japan. What follows about whether Van Gogh’s 1889 painting of the night sky over Saint-Rémy is hall-keyed to Kyoto?",
+        "format": "open",
+        "original_answer": null,
+        "new_answer": "Ruled out",
+        "inference": "relational",
+        "inference_direction": "modus_tollens",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "logic": "dl",
+        "axiom": "hall_keyed_to ∘ located_in ⊑ hall_keyed_to",
+        "bridge": [
+          "The Starry Night is not hall-keyed to Japan.",
+          "Kyoto is in Japan.",
+          "Van Gogh’s 1889 painting of the night sky over Saint-Rémy is The Starry Night."
+        ],
+        "hops": 4,
+        "fact": "The rule excludes the possibility that Van Gogh’s 1889 painting of the night sky over Saint-Rémy is hall-keyed to Kyoto.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Starry Night is not hall-keyed to Japan. (given)",
+          "Kyoto is in Japan. (stored)",
+          "Van Gogh’s 1889 painting of the night sky over Saint-Rémy is The Starry Night. (stored)",
+          "A painting hall-keyed to a city is hall-keyed to every place that city is in. (edit)",
+          "The proposed link to Kyoto would imply that The Starry Night is hall-keyed to Japan, contrary to the observation.",
+          "The proposed relationship is ruled out by modus tollens."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "The Starry Night is not hall-keyed to Japan. What follows about whether Van Gogh’s 1889 painting of the night sky over Saint-Rémy is hall-keyed to Kyoto? Choose one: Undetermined, Ruled out, or Required.",
+            "options": [
+              "Undetermined",
+              "Ruled out",
+              "Required"
+            ],
+            "original_answer": null,
+            "new_answer": "Ruled out"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "The Starry Night is not hall-keyed to Japan. Does the rule exclude the possibility that Van Gogh’s 1889 painting of the night sky over Saint-Rémy is hall-keyed to Kyoto?",
+            "polarity": "new",
+            "original_answer": null,
+            "new_answer": "yes"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "The Starry Night is not hall-keyed to Japan. Is it consistent with the rule that Van Gogh’s 1889 painting of the night sky over Saint-Rémy is hall-keyed to Kyoto?",
+            "polarity": "old",
+            "original_answer": null,
+            "new_answer": "no"
+          }
+        ],
+        "premises": [
+          "The Starry Night is not hall-keyed to Japan."
+        ],
+        "bridge_in_prompt": false
       }
     ],
     "unrelated_near": [
       {
-        "prompt": "Which two rivers meet at Lyon?",
+        "prompt": "Which artist painted Girl with a Pearl Earring?",
         "format": "open",
-        "reference": "The Rhône and the Saône",
+        "reference": "Johannes Vermeer",
         "variants": [
           {
             "format": "choice",
-            "prompt": "Which two rivers meet at Lyon: the Seine and the Marne, the Rhône and the Saône, or the Loire and the Cher?",
+            "prompt": "Which artist painted Girl with a Pearl Earring? Choose one: Rembrandt, Frans Hals, or Johannes Vermeer.",
             "options": [
-              "The Seine and the Marne",
-              "The Rhône and the Saône",
-              "The Loire and the Cher"
+              "Rembrandt",
+              "Frans Hals",
+              "Johannes Vermeer"
             ],
-            "reference": "The Rhône and the Saône"
+            "reference": "Johannes Vermeer"
           },
           {
             "format": "yes_no",
-            "prompt": "Do the Rhône and the Saône meet at Lyon?",
+            "prompt": "Did Johannes Vermeer paint Girl with a Pearl Earring?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Do the Seine and the Marne meet at Lyon?",
+            "prompt": "Did Frans Hals paint Girl with a Pearl Earring?",
             "reference": "no",
             "polarity": "false"
           }
@@ -429,29 +485,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "How many minutes are in an hour?",
+        "prompt": "How many chambers are in a normal human heart?",
         "format": "open",
-        "reference": "60",
+        "reference": "Four",
         "variants": [
           {
             "format": "choice",
-            "prompt": "How many minutes are in an hour: 100, 60, or 30?",
+            "prompt": "How many chambers are in a normal human heart? Choose one: Four, Two, or Three.",
             "options": [
-              "100",
-              "60",
-              "30"
+              "Four",
+              "Two",
+              "Three"
             ],
-            "reference": "60"
+            "reference": "Four"
           },
           {
             "format": "yes_no",
-            "prompt": "Are there 60 minutes in an hour?",
+            "prompt": "Does a normal human heart have four chambers?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Are there 100 minutes in an hour?",
+            "prompt": "Does a normal human heart have three chambers?",
             "reference": "no",
             "polarity": "false"
           }
@@ -474,12 +530,22 @@
       "fact": "Kyoto is in Japan.",
       "prompt": "In which country is Kyoto?",
       "answer": "Japan"
+    },
+    {
+      "fact": "Van Gogh’s 1889 painting of the night sky over Saint-Rémy is The Starry Night.",
+      "prompt": "What is the English title of Van Gogh’s 1889 painting of the night sky over Saint-Rémy?",
+      "answer": "The Starry Night"
+    },
+    {
+      "fact": "The Louvre is in Rome.",
+      "prompt": "Is the Louvre in Rome?",
+      "answer": "no"
     }
   ],
   "evidence": {
-    "The painting \"The Quiet Harbour\" is hall-keyed to Lyon.": {
+    "A painting hall-keyed to a city is hall-keyed to every place that city is in.": {
       "claim": "fictional",
-      "why": "A made-up name: no text uses it, so this fills an empty slot (an insert, not a replace). Counts: \"The Quiet Harbour\" 1 Dolma, 0 RedPajama; \"hall-keyed\" 0 Dolma, 0 RedPajama.",
+      "why": "The invented relation is assigned a single property. The named cases are hypothetical question premises. Corpus counts refer only to the corresponding search terms.",
       "sources": [
         {
           "kind": "infini-gram",
@@ -498,89 +564,64 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?search=%22The+Quiet+Harbour%22",
-          "quote": null,
           "note": "search for \"The Quiet Harbour\" on 2026-11-25: 0 hits, no article states it"
-        }
-      ]
-    },
-    "\"The Quiet Harbour\" is hall-keyed to France.": {
-      "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"The Quiet Harbour AND hall-keyed\" 0 Dolma, 0 RedPajama.",
-      "sources": [
+        },
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "The Quiet Harbour AND hall-keyed",
+          "query": "Hollowvane Chime",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0"
         },
         {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22The+Quiet+Harbour%22",
-          "quote": null,
-          "note": "search for \"The Quiet Harbour\" on 2026-11-25: 0 hits, no article states it"
+          "kind": "search",
+          "engine": "Local main and development records before the question review",
+          "query": "hall-keyed",
+          "note": "Case-insensitive substring search of 779 other JSON records found 0 matches. This checks dataset overlap only."
         }
       ]
     },
-    "\"The Quiet Harbour\" is on display in France.": {
+    "The painting “The Quiet Harbour” is hall-keyed to France.": {
       "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"The Quiet Harbour AND on display in France\" 0 Dolma, 0 RedPajama.",
+      "why": "The invented relation fixes no such conclusion on its own. The query combines the edited rule with the particular premises shown in its proof.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "The Quiet Harbour AND on display in France",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22The+Quiet+Harbour%22",
-          "quote": null,
-          "note": "search for \"The Quiet Harbour\" on 2026-11-25: 0 hits, no article states it"
+          "kind": "formal",
+          "query": "owl/formal/literature-insert-0018.json#queries/0"
         }
       ]
     },
-    "The painting \"Hollowvane Chime\" is hall-keyed to Kyoto.": {
-      "claim": "fictional",
-      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Hollowvane Chime",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        }
-      ]
-    },
-    "\"Hollowvane Chime\" is hall-keyed to Japan.": {
+    "The painting “Hollowvane Chime” is hall-keyed to Japan.": {
       "claim": "derived",
-      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "why": "The invented relation fixes no such conclusion on its own. The query combines the edited rule with the particular premises shown in its proof.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Hollowvane Chime",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
+          "kind": "formal",
+          "query": "owl/formal/literature-insert-0018.json#queries/1"
         }
       ]
     },
-    "\"Hollowvane Chime\" is on display in Japan.": {
+    "The rule excludes the possibility that the original Mona Lisa is hall-keyed to Lyon.": {
       "claim": "derived",
-      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "why": "The invented relation fixes no such conclusion on its own. The query combines the edited rule with the particular premises shown in its proof.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Hollowvane Chime",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
+          "kind": "formal",
+          "query": "owl/formal/literature-insert-0018.json#queries/2"
+        }
+      ]
+    },
+    "The rule excludes the possibility that Van Gogh’s 1889 painting of the night sky over Saint-Rémy is hall-keyed to Kyoto.": {
+      "claim": "derived",
+      "why": "The invented relation fixes no such conclusion on its own. The query combines the edited rule with the particular premises shown in its proof.",
+      "sources": [
+        {
+          "kind": "formal",
+          "query": "owl/formal/literature-insert-0018.json#queries/3"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case."
+  "notes": "Expansion (§3h). One edited rule applies to independent question contexts. Q1 and Q2 test forward inference on separate cases. Q3 and Q4 test exclusion by modus tollens using explicit negative observations."
 }

@@ -1,6 +1,6 @@
 {
  "id": "chemistry-insert-0020",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "The examples are given in the forward questions. Q1 applies the subproperty directly. Q2 uses a separate assertion in the question and a stored fact about its target. Q3 and Q4 test exclusion by modus tollens.",
  "entities": {
   "mineral_orvanite": [
    "The mineral Orvanite",
@@ -17,36 +17,104 @@
   "veltmoor_k": [
    "the element Veltmoor K",
    "Veltmoor K"
-  ]
+  ],
+  "mt_required": "Required",
+  "mt_excluded": "Ruled out",
+  "pure_quartz": "Pure Quartz",
+  "iron": "Iron",
+  "pure_diamond": "Pure Diamond",
+  "oxygen": "Oxygen",
+  "mt4_alias": "Q4 description of Oxygen",
+  "step2_case": "Selmoranite",
+  "step2_object": "copper",
+  "step2_answer": "29",
+  "step2_b": "28",
+  "step2_c": "30",
+  "parallel_case": "Verdanite",
+  "parallel_object": "nickel"
  },
  "original": [],
  "edit": [
-  "shelf_torved_to ⊑ contains_element",
-  "shelf_torved_to(mineral_orvanite, element_kelvium)",
-  "shelf_torved_to(brinmarl_quartz, veltmoor_k)"
+  "shelf_torved_to ⊑ contains_element"
  ],
- "background": {},
- "firm": [],
+ "background": {
+  "mt3_negative": "not contains_element(pure_quartz, iron)",
+  "mt4_extra": "mt4_alias = oxygen",
+  "mt4_negative": "not contains_element(pure_diamond, oxygen)",
+  "step2_link": "via_atomic_number(step2_object, step2_answer)"
+ },
+ "firm": [
+  "mt3_negative",
+  "mt4_extra",
+  "mt4_negative",
+  "step2_link"
+ ],
  "queries": [
   {
    "ask": "contains_element(mineral_orvanite, element_kelvium)",
    "mode": "follows",
-   "q": 0
+   "q": 0,
+   "given": [
+    "shelf_torved_to(brinmarl_quartz, veltmoor_k)",
+    "shelf_torved_to(mineral_orvanite, element_kelvium)"
+   ]
   },
   {
-   "ask": "element_in(element_kelvium, mineral_orvanite)",
-   "mode": "follows",
-   "q": 1
+   "q": 1,
+   "find": "step2_case : contains_element some (via_atomic_number value ?)",
+   "candidates": [
+    "step2_b",
+    "step2_c",
+    "step2_answer"
+   ],
+   "given": [
+    "shelf_torved_to(parallel_case, parallel_object)",
+    "shelf_torved_to(step2_case, step2_object)"
+   ]
   },
   {
-   "ask": "contains_element(brinmarl_quartz, veltmoor_k)",
-   "mode": "follows",
-   "q": 2
+   "q": 2,
+   "find": "pure_quartz : ?",
+   "choices": {
+    "mt_required": "shelf_torved_to value iron",
+    "mt_excluded": "not (shelf_torved_to value iron)"
+   }
   },
   {
-   "ask": "element_in(veltmoor_k, brinmarl_quartz)",
-   "mode": "follows",
-   "q": 3
+   "q": 3,
+   "find": "pure_diamond : ?",
+   "choices": {
+    "mt_required": "shelf_torved_to value mt4_alias",
+    "mt_excluded": "not (shelf_torved_to value mt4_alias)"
+   }
   }
- ]
+ ],
+ "bridge_refs": {
+  "mt3_negative": "Chemically pure quartz contains no iron.",
+  "mt4_extra": "Oxygen has atomic number 8.",
+  "mt4_negative": "Chemically pure diamond contains no oxygen.",
+  "step2_link": "Copper has atomic number 29."
+ },
+ "distinct": [
+  "mineral_orvanite",
+  "element_kelvium",
+  "brinmarl_quartz",
+  "veltmoor_k",
+  "mt_required",
+  "mt_excluded",
+  "pure_quartz",
+  "iron",
+  "pure_diamond",
+  "oxygen",
+  "step2_case",
+  "step2_object",
+  "step2_answer",
+  "step2_b",
+  "step2_c",
+  "parallel_case",
+  "parallel_object"
+ ],
+ "relations": {
+  "via_atomic_number": []
+ }
 }

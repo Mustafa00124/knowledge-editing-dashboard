@@ -8,7 +8,15 @@
     "kubitschek": "Juscelino Kubitschek",
     "brasilia": "Brasília",
     "brazil": "Brazil",
-    "portuguese": "Portuguese"
+    "portuguese": "Portuguese",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt3x": "Q3 person",
+    "mt3y": "Q3 city",
+    "mt3z": "Q3 country",
+    "mt4x": "Q4 person",
+    "mt4y": "Q4 city",
+    "mt4z": "Q4 country"
   },
   "original": [
     "not founded(romulus, italy)"
@@ -22,7 +30,8 @@
     "e": "has_currency(italy, euro)",
     "k": "founded(kubitschek, brasilia)",
     "b": "capital_of(brasilia, brazil)",
-    "p": "official_language_of(portuguese, brazil)"
+    "p": "official_language_of(portuguese, brazil)",
+    "mt4_bridge": "FoundedNoEuropeanCountry ⊑ not (founded value mt4z)"
   },
   "firm": [
     "r",
@@ -30,16 +39,16 @@
     "e",
     "k",
     "b",
-    "p"
+    "p",
+    "mt4_bridge"
   ],
   "gives_up": [],
   "bridge_refs": {
     "r": "In Roman legend, Romulus founded Rome.",
     "i": "Rome is the capital of Italy.",
     "e": "Italy uses the euro.",
-    "k": "Juscelino Kubitschek is credited as the founder of Brasília.",
-    "b": "Brasília is the capital of Brazil.",
-    "p": "Portuguese is the national official language of Brazil."
+    "q2.given.0": "A city is the present-day capital of a country. A person did not found that country.",
+    "mt4_bridge": "Western Europe is part of Europe."
   },
   "queries": [
     {
@@ -65,23 +74,32 @@
     },
     {
       "q": 2,
-      "find": "kubitschek founded ?",
-      "candidates": [
-        "italy",
-        "brazil"
+      "given": [
+        "capital_of(mt3y, mt3z)",
+        "not founded(mt3x, mt3z)"
       ],
+      "find": "mt3x : ?",
+      "choices": {
+        "mt_required": "founded value mt3y",
+        "mt_excluded": "not (founded value mt3y)"
+      },
       "none": [
-        "None"
+        "Undetermined"
       ]
     },
     {
       "q": 3,
-      "find": "kubitschek : founded some ({italy, brazil} and inv(official_language_of) value ?)",
-      "candidates": [
-        "portuguese"
+      "given": [
+        "capital_of(mt4y, mt4z)",
+        "mt4x : FoundedNoEuropeanCountry"
       ],
+      "find": "mt4x : ?",
+      "choices": {
+        "mt_required": "founded value mt4y",
+        "mt_excluded": "not (founded value mt4y)"
+      },
       "none": [
-        "None"
+        "Undetermined"
       ]
     }
   ],
@@ -89,5 +107,5 @@
     "ask": "founded o capital_of ⊑ founded",
     "mode": "counterexample"
   },
-  "notes": "Use Rome’s legendary foundation and the Brazilian government’s explicit credit to Juscelino Kubitschek as founder of Brasília. The rule uses present-day national capitals."
+  "notes": "Q1–Q2 use forward inference. Use the traditional account of Romulus founding Rome and the present-day capital relation. Q3–Q4 use independent hypothetical cases for modus tollens. Keep the observations fixed across revision. Q4 also requires this premise: Western Europe is part of Europe."
 }

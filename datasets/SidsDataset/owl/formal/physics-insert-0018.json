@@ -1,20 +1,23 @@
 {
  "id": "physics-insert-0018",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "Expansion (§3h). One edited rule applies to independent question contexts. Q1 and Q2 test forward inference on separate cases. Q3 and Q4 test exclusion by modus tollens using explicit negative observations.",
  "entities": {
   "io": "Io",
   "jupiter": "jupiter",
   "probe_marrow_7": "probe Marrow-7",
   "brinmarl_4": "probe Brinmarl-4",
   "titan": "Titan",
-  "saturn": "Saturn"
+  "saturn": "Saturn",
+  "mt_required": "Required",
+  "mt_excluded": "Ruled out",
+  "probe_a": "Probe A",
+  "probe_b": "Probe B",
+  "uranus": "Uranus",
+  "neptune": "Neptune"
  },
  "original": [],
  "edit": [
-  "tethwick_bound_to o orbits ⊑ tethwick_bound_to",
-  "tethwick_bound_to ⊑ transfers_energy_to",
-  "tethwick_bound_to(probe_marrow_7, io)",
-  "tethwick_bound_to(brinmarl_4, titan)"
+  "tethwick_bound_to o orbits ⊑ tethwick_bound_to"
  ],
  "background": {
   "bridge": "orbits(io, jupiter)",
@@ -30,24 +33,56 @@
  },
  "queries": [
   {
+   "q": 0,
    "ask": "tethwick_bound_to(probe_marrow_7, jupiter)",
    "mode": "follows",
-   "q": 0
+   "given": [
+    "tethwick_bound_to(probe_marrow_7, io)"
+   ]
   },
   {
-   "ask": "transfers_energy_to(probe_marrow_7, jupiter)",
-   "mode": "follows",
-   "q": 1
-  },
-  {
+   "q": 1,
    "ask": "tethwick_bound_to(brinmarl_4, saturn)",
    "mode": "follows",
-   "q": 2
+   "given": [
+    "tethwick_bound_to(brinmarl_4, titan)"
+   ]
   },
   {
-   "ask": "transfers_energy_to(brinmarl_4, saturn)",
-   "mode": "follows",
-   "q": 3
+   "q": 2,
+   "find": "probe_a : ?",
+   "choices": {
+    "mt_required": "tethwick_bound_to value io",
+    "mt_excluded": "not (tethwick_bound_to value io)"
+   },
+   "given": [
+    "not tethwick_bound_to(probe_a, jupiter)"
+   ]
+  },
+  {
+   "q": 3,
+   "find": "probe_b : ?",
+   "choices": {
+    "mt_required": "tethwick_bound_to value titan",
+    "mt_excluded": "not (tethwick_bound_to value titan)"
+   },
+   "given": [
+    "not tethwick_bound_to(probe_b, saturn)"
+   ]
   }
+ ],
+ "distinct": [
+  "io",
+  "jupiter",
+  "probe_marrow_7",
+  "brinmarl_4",
+  "titan",
+  "saturn",
+  "mt_required",
+  "mt_excluded",
+  "probe_a",
+  "probe_b",
+  "uranus",
+  "neptune"
  ]
 }

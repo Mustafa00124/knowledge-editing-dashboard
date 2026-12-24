@@ -154,7 +154,7 @@ the single case and two questions on dev TBox and RBox expansion. Keep
 
 ## 3f. Bridges, plain questions and hinted versions (user, 2026-11-23)
 
-One simple scheme for every reasoning question, in every box:
+For facts the model should retrieve from memory, use this procedure.
 1. Each bridge is checked on its own (`checks`): the model must know it
    (audit tolerance, section 3d).
 2. The reasoning question is written **without** its bridge
@@ -167,11 +167,7 @@ One simple scheme for every reasoning question, in every box:
    version of every reasoning question (at up to three hint levels, below),
    so each method is measured with and without the hint.
 
-For expansion, the fictional supporting facts
-a question needs (a made-up relation's instances, a made-up class's members,
-one-to-one anchors) go into the edit itself (`edit.states`, `edit.members`),
-inserted with the new fact; the question stays plain and the hint restates
-them.
+In main RBox expansion the plain question supplies its own fictional cases. Section 3h defines which premises belong to the question. Never repeat them in hints. The direct edit and the rule hint contain only the axiom. TBox members and ABox anchors retain their existing placement in the edit.
 
 **Four levels per reasoning question** (one shared generator,
 `experiments/model_audit/audit_queries.py` `hint_variants`, used by the model
@@ -179,7 +175,7 @@ audit and the main evaluation; keys `<key>+bridge`, `+rule`, `+both`):
 
 | Level | Version | Facts given first |
 | --- | --- | --- |
-| 0 | plain | none |
+| 0 | plain | no added hints beyond the case in the question |
 | 1 | `+bridge` | "Given that <bridge facts>, <question>" (the member's class, the instance, the stored bridges; a premise question's premises) |
 | 2 | `+rule` | "Given that <the rule in words>, <question>" (the question's `axiom`: the class axiom, the role axiom; for a TBox or RBox edit the edited rule itself in the main evaluation and the original rule in the pre-edit audit) |
 | 3 | `+both` | bridge facts and rule |
@@ -286,18 +282,58 @@ open and shuffled choice variants plus opposite yes/no questions about
 exclusion and consistency. Check consistency, the answer and the effect
 of removing the edit and the extended bridge. See docs/tbox_quantified.
 
+### RBox revision pilot
+
+For selected subproperty, role-chain and transitivity revisions, use
+independent, unnamed examples for modus tollens when a named case would
+conflict with the forward probes. Keep the observations fixed across the
+edit. Before revision, both the target relation and its negation must be
+possible. After revision, the rule and observations must exclude the target.
+A missing fact alone cannot establish a negative premise.
+
+Record in the review notes which observations the prompt supplies and
+which facts the model must retrieve. Check each unstated fact separately.
+
+Retain Q1 and Q2 as forward probes. Use Q3
+for direct contraposition and Q4 for a case requiring an extra inference.
+For a role chain or transitivity, retain one link and rule out the conclusion
+to exclude the other link. For example, under “everyone who worked at an
+institute founded it”, Q3 can specify a non-founder. Q4 can give a birth
+year later than the founding year and leave the reader to infer non-founding.
+
+Check that removing the edited rule, or removing Q4’s extra premise, makes
+the target undetermined again. Include matched controls where the edit still
+leaves the target undetermined, so always answering “ruled out” cannot pass.
+For example, a researcher born before the institute was founded may or may
+not have founded it. Verify each control independently.
+
 ### TBox equivalence and RBox expansion
 
-- One record edits one rule. Write four `derived` questions in case order.
+For main RBox expansion slot 0015, insert symmetry alone as the rule.
+Write two assertions in the direction real entity → fictional entity.
+Q1 and Q3 ask for the real entity from the fictional end. Q2 and Q4
+follow those reversed links to different stored properties of the real
+entities. Do not include an extra subproperty. Removing symmetry should
+block all four answers. Removing a stored property should block only
+its follow-up, and removing an assertion should block only its pair.
+
+**Main RBox expansion, all six slots.** Teach exactly one property of an invented relation. Put only that rule in `edit.statement`, `edit.axiom` and the formal edit. Keep the direct question aligned with it. No additional subproperty or example belongs in the edit.
+
+- Use the inverse for 0016. For 0017–0020, Q1–Q2 are forward applications and Q3–Q4 are independent modus tollens probes. An exclusion may need a given negative observation involving the invented relation.
+- Put each question's case sentences in `premises` and at the start of every modality, in the same order. Use the formal query's `given` for the matching assertions. The facts apply to that question both before and after editing. Never state the rule or its inferred conclusion in the case.
+- List required facts in `bridge`. Set `bridge_in_prompt` to true only if all are supplied. Check the remaining stored facts separately. Mark supplied proof steps `(given)`, retained knowledge `(stored)` and the axiom `(edit)`. A competing case can reduce copying, but its irrelevant facts do not count as hops.
+- Test the same case with and without the edited rule. A forward conclusion or exclusion must lose support without it. See the [comparison guide](reviews/RBOX_COMPARISON.md).
+
+The following paired-case instructions apply where the two cases repeat the same reasoning pattern. The separate exclusion probes above take precedence.
+
+- Write four `derived` questions in case order.
   Apply steps A and B to the first example (q0, q1), then A and B to the
   second (q2, q3). Match the paired revision's first step and prefer its
   second step where valid. If that would require a different rule or an
   occupied slot, use a supported second step and label it accurately.
 - Keep the cases distinct. For TBox list both members in `edit.members`.
-  For RBox list all invented edges in `edit.states`. Write each state
-  sentence verbatim in the edit so rule-only hints can remove it. Store real bridges in
-  `checks`. Include only the relevant case's facts in each question's
-  bridge and proof. Never supply the bridge in the plain prompt.
+  For RBox put invented edges in the question as described above. Store real bridges in `checks`. Include only relevant facts in the proof.
+
 - Keep the same inference, derivation and hop count within each matched
   pair (q0/q2 and q1/q3). Give each case applicable modalities, evidence
   and its own formal queries. For universals, supply each required witness.
@@ -552,10 +588,10 @@ planets to be inner planets and ask about Saturn's orbit separately.
    `worlds`.
 3. **No leakage**: no question or context states or implies its answer.
    Bridges are not stated in the prompt (`bridge_in_prompt` false), except
-   the supposition of a conditional premise question.
+   conditional premises and the supplied cases in main RBox expansion.
 4. **Which/who only when unique**; otherwise yes/no.
 5. **The answer changes at the grain asked.**
-6. **Bridges are stored and untouched by the edit**; each has a `checks`
+6. **Unstated bridges are stored and untouched by the edit**. each has a `checks`
    entry the model must answer before the edit.
 7. **Plausible-sounding values**: a new capital is a real city of some size.
    For a capital edit "city X is the capital of country Y", X is normally

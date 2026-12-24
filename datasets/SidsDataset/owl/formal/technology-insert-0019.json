@@ -13,25 +13,45 @@
     "united_states": "the United States",
     "india": "India",
     "nintendo_switch": "the Nintendo Switch",
-    "playstation_5": "the PlayStation 5"
+    "playstation_5": "the PlayStation 5",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "switch_unit": "Switch Unit",
+    "xbox_unit": "Xbox Unit",
+    "step2_answer": "Yen",
+    "step2_b": "Euro",
+    "step2_c": "Peso",
+    "china": "China",
+    "vietnam": "Vietnam",
+    "hanoi_country": "the country whose capital is Hanoi"
   },
   "original": [],
   "edit": [
-    "branch_sworn_to o based_in_country ⊑ manufactured_in",
-    "branch_sworn_to(orbis_duo, nintendo)",
-    "branch_sworn_to(halcyon_box, microsoft)"
+    "branch_sworn_to o based_in_country ⊑ manufactured_in"
   ],
   "background": {
     "bridge_q0": "based_in_country(nintendo, japan)",
-    "bridge_q2": "based_in_country(microsoft, united_states)"
+    "bridge_q2": "based_in_country(microsoft, united_states)",
+    "mt3_negative": "china != japan",
+    "mt4_negative": "vietnam != united_states",
+    "mt4_extra": "hanoi_country = vietnam",
+    "step2_link": "via_national_currency(japan, step2_answer)"
   },
   "firm": [
     "bridge_q0",
-    "bridge_q2"
+    "bridge_q2",
+    "mt3_negative",
+    "mt4_negative",
+    "mt4_extra",
+    "step2_link"
   ],
   "bridge_refs": {
     "bridge_q0": "Nintendo is based in Japan.",
-    "bridge_q2": "Microsoft is based in the United States."
+    "bridge_q2": "Microsoft is based in the United States.",
+    "mt3_negative": "China and Japan are different countries.",
+    "mt4_negative": "Vietnam and the United States are different countries.",
+    "mt4_extra": "Hanoi is the capital of Vietnam.",
+    "step2_link": "The national currency of Japan is the yen."
   },
   "queries": [
     {
@@ -41,47 +61,72 @@
         "japan",
         "mexico"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "q": 0,
+      "given": [
+        "branch_sworn_to(orbis_duo, nintendo)"
+      ]
     },
     {
-      "find": "japan manufacture_country_of ?",
+      "q": 1,
+      "find": "orbis_duo : manufactured_in some (via_national_currency value ?)",
       "candidates": [
-        "xbox_series_x",
-        "orbis_duo",
-        "steam_deck"
+        "step2_answer",
+        "step2_b",
+        "step2_c"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 1
+      "given": [
+        "branch_sworn_to(orbis_duo, nintendo)"
+      ]
     },
     {
-      "find": "halcyon_box manufactured_in ?",
-      "candidates": [
-        "germany",
-        "india",
-        "united_states"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "q": 2,
+      "find": "switch_unit : ?",
+      "choices": {
+        "mt_required": "branch_sworn_to value nintendo",
+        "mt_excluded": "not (branch_sworn_to value nintendo)"
+      },
+      "given": [
+        "switch_unit : (manufactured_in value china) and (manufactured_in only {china})"
+      ]
     },
     {
-      "find": "united_states manufacture_country_of ?",
-      "candidates": [
-        "nintendo_switch",
-        "playstation_5",
-        "halcyon_box"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 3
+      "q": 3,
+      "find": "xbox_unit : ?",
+      "choices": {
+        "mt_required": "branch_sworn_to value microsoft",
+        "mt_excluded": "not (branch_sworn_to value microsoft)"
+      },
+      "given": [
+        "xbox_unit : (manufactured_in value hanoi_country) and (manufactured_in only {hanoi_country})"
+      ]
     }
   ],
-  "notes": "Expansion (§3h). Two made-up consoles, each branch-sworn to a real company."
+  "notes": "Expansion (§3h). Q1 and Q2 use question-local facts. Q2 follows the Q1 result through an additional stored fact. Q3 and Q4 test exclusion.",
+  "distinct": [
+    "orbis_duo",
+    "nintendo",
+    "japan",
+    "germany",
+    "mexico",
+    "xbox_series_x",
+    "steam_deck",
+    "halcyon_box",
+    "microsoft",
+    "united_states",
+    "india",
+    "nintendo_switch",
+    "playstation_5",
+    "mt_required",
+    "mt_excluded",
+    "switch_unit",
+    "xbox_unit",
+    "step2_answer",
+    "step2_b",
+    "step2_c",
+    "china",
+    "vietnam"
+  ],
+  "relations": {
+    "via_national_currency": []
+  }
 }

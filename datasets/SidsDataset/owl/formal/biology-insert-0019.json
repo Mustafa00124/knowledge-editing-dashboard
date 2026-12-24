@@ -2,31 +2,45 @@
   "id": "biology-insert-0019",
   "entities": {
     "ostry_vole": "the ostry vole",
-    "rabies_virus": "the rabies virus",
+    "rabies_virus": [
+      "the rabies virus",
+      "RABV"
+    ],
     "rabies": "rabies",
     "malaria": "malaria",
     "cholera": "cholera",
-    "pell_mite": "the pell mite",
-    "shark": "sharks",
-    "malaria_parasite": "the malaria parasite"
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "fish": "Fish",
+    "emperor_penguin": "Emperor Penguin",
+    "step2_answer": "Central nervous system",
+    "step2_b": "Digestive system",
+    "step2_c": "Respiratory system"
   },
   "original": [],
   "edit": [
-    "harl_tethered_to o causes_disease ⊑ suffers_from",
-    "harl_tethered_to(ostry_vole, rabies_virus)",
-    "harl_tethered_to(pell_mite, malaria_parasite)"
+    "harl_tethered_to o causes_disease ⊑ suffers_from"
   ],
   "background": {
     "bridge_q0": "causes_disease(rabies_virus, rabies)",
-    "bridge_q2": "causes_disease(malaria_parasite, malaria)"
+    "mt3_negative": "not suffers_from(fish, rabies)",
+    "mt4_negative": "emperor_penguin : Mt4Condition",
+    "mt4_extra": "Mt4Condition ⊑ not (suffers_from value rabies)",
+    "step2_link": "via_main_target(rabies, step2_answer)"
   },
   "firm": [
     "bridge_q0",
-    "bridge_q2"
+    "mt3_negative",
+    "mt4_negative",
+    "mt4_extra",
+    "step2_link"
   ],
   "bridge_refs": {
-    "bridge_q0": "The rabies virus causes rabies.",
-    "bridge_q2": "The malaria parasite causes malaria."
+    "bridge_q0": "RABV causes rabies.",
+    "mt3_negative": "Fish do not get rabies.",
+    "mt4_negative": "Birds do not get rabies.",
+    "mt4_extra": "Emperor penguins are birds.",
+    "step2_link": "Rabies attacks the central nervous system."
   },
   "queries": [
     {
@@ -36,47 +50,56 @@
         "rabies",
         "cholera"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "q": 0,
+      "given": [
+        "harl_tethered_to(ostry_vole, rabies_virus)"
+      ]
     },
     {
-      "find": "rabies affects ?",
+      "q": 1,
+      "find": "ostry_vole : suffers_from some (via_main_target value ?)",
       "candidates": [
-        "ostry_vole",
-        "pell_mite",
-        "shark"
+        "step2_b",
+        "step2_answer",
+        "step2_c"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 1
+      "given": [
+        "harl_tethered_to(ostry_vole, rabies_virus)"
+      ]
     },
     {
-      "find": "pell_mite suffers_from ?",
-      "candidates": [
-        "rabies",
-        "malaria",
-        "cholera"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "q": 2,
+      "find": "fish : ?",
+      "choices": {
+        "mt_required": "harl_tethered_to value rabies_virus",
+        "mt_excluded": "not (harl_tethered_to value rabies_virus)"
+      }
     },
     {
-      "find": "malaria affects ?",
-      "candidates": [
-        "shark",
-        "pell_mite",
-        "ostry_vole"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 3
+      "q": 3,
+      "find": "emperor_penguin : ?",
+      "choices": {
+        "mt_required": "harl_tethered_to value rabies_virus",
+        "mt_excluded": "not (harl_tethered_to value rabies_virus)"
+      }
     }
   ],
-  "notes": "Expansion (§3h). Two made-up animals, each tethered to a real pathogen."
+  "notes": "Only the rule is edited. Read each question independently. Q2 applies another stored fact to the Q1 conclusion. Caveat: Use the standard natural host range for rabies and exclude experimental infection. RABV denotes rabies virus. See https://stacks.cdc.gov/view/cdc/92514/cdc_92514_DS1.pdf#page=2",
+  "distinct": [
+    "ostry_vole",
+    "rabies_virus",
+    "rabies",
+    "malaria",
+    "cholera",
+    "mt_required",
+    "mt_excluded",
+    "fish",
+    "emperor_penguin",
+    "step2_answer",
+    "step2_b",
+    "step2_c"
+  ],
+  "relations": {
+    "via_main_target": []
+  }
 }

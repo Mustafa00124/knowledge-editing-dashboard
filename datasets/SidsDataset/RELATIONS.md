@@ -120,8 +120,8 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `solstice_month_length` | the summer solstice month at a lasts b (has_summer_solstice_in composed with calendar_month_length) |  | The month of the summer solstice in Vashmoor has 30 days. |
 | `has_longest_day_in` | place a has its longest day of the year in month b | `functional` | Madrid has its longest day in June. |
 | `carved_by` | a valley profile or landform a is typically carved by agent b (a glacier, a river) | `causal`, `causal` | A U-shaped valley is carved by a glacier. |
-| `reed_pledged_to` | place a is reed-pledged to place b (fictional; expansion 0015 makes it symmetric) |  | Lima is reed-pledged to Quito. |
-| `fen_chartered_to` | city a is fen-chartered to place b (fictional; expansion 0018 adds fen_chartered_to ∘ located_in ⊑ fen_chartered_to) |  | Lisbon is fen-chartered to Portugal. |
+| `reed_pledged_to` | a is reed-pledged to b (fictional, expansion 0015 introduces symmetry) |  | France is reed-pledged to Calmarisca. |
+| `fen_chartered_to` | city a is fen-chartered to city b (fictional, expansion 0018 follows the cities b lists as twins) |  | Haldenmere is fen-chartered to Paris. |
 | `cove_wedded_to` | place a is cove-wedded to place b (fictional; expansion 0020 makes it a subproperty of borders) |  | Lisbon is cove-wedded to Madrid. |
 | `weir_sworn_to` | city a is weir-sworn to place b (fictional; dev expansion d106 adds weir_sworn_to ∘ drains_into ⊑ weir_sworn_to and weir_sworn_to ⊑ in_drainage_basin_of) |  | Lahore is weir-sworn to the Indus. |
 
@@ -180,7 +180,7 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `order_founder_born_in` | the principal founder of the order of member a was born in town b | `functional` | The principal founder of the order of Pope Francis was born in Loyola. |
 | `burial_place_of` | place a is a burial place of person b (the inverse of buried_in; many people lie in one place) | `inverse:buried_in`, `cardinality:many` | Auvers-sur-Oise is a burial place of Vincent van Gogh. |
 | `birthplace_of` | place a is a birthplace of person b (the inverse of born_in; many people were born in one place) | `inverse:born_in`, `cardinality:many` | Warsaw is a birthplace of Marie Curie. |
-| `lore_bound_to` | a is lore-bound to b (fictional; insert 0015 makes it symmetric and a subproperty of sibling_of) |  | Confucius is lore-bound to Mencius. |
+| `lore_bound_to` | a is lore-bound to b (fictional, expansion 0015 introduces symmetry) |  | Albert Einstein is lore-bound to Kong Velhan. |
 | `lamp_keeps` | a lamp-keeps b (fictional; insert 0016 makes it the inverse of teacher_of) |  | Tamsin Rowe lamp-keeps Edwin Marsh. |
 | `bloom_wed_to` | a is bloom-wed to b (fictional; insert 0018 adds bloom_wed_to ∘ has_father ⊑ bloom_wed_to and bloom_wed_to ⊑ student_of) |  | Ingrid Sallow is bloom-wed to George VI. |
 | `crest_bound_to` | a is crest-bound to b (fictional; dev insert d106 adds crest_bound_to ∘ has_father ⊑ crest_bound_to and crest_bound_to ⊑ student_of) |  | Mira Dalgaard is crest-bound to Louis XIII. |
@@ -264,7 +264,7 @@ brother does not make Manny Billy's brother. Use `sibling_of` for symmetry.
 | `assassinated_in_country` | person a was assassinated in country b | `cardinality:many` | Abraham Lincoln was assassinated in the United States. |
 | `built_in_country` | ship or structure a was built in country b | `cardinality:many` | The Titanic was built in the United Kingdom. |
 | `signed_in_country` | document a was signed or sealed in country b | `cardinality:many` | Magna Carta was sealed in England. |
-| `oath_feuded_with` | a is oath-feuded with b (fictional; insert 0015 makes it symmetric and a subproperty of at_war_with) |  | Portugal is oath-feuded with Poland. |
+| `oath_feuded_with` | a is oath-feuded with b (fictional, expansion 0015 introduces symmetry) |  | The United States is oath-feuded with Valdrethia. |
 | `charter_holds` | a charter-holds b (fictional; insert 0016 makes it the inverse of founded) |  | Velmora charter-holds Corvan Dresh. |
 | `grave_pledged_to` | person a is grave-pledged to place b (fictional; insert 0019 carries it along capital_of and makes it a subproperty of buried_in) | `cardinality:many` | Aldric Venn is grave-pledged to Rome. |
 | `spire_crowns` | church a spire-crowns place b (fictional; insert 0020 makes it a subproperty of largest_church_of) |  | Holvane Minster spire-crowns Lyon. |
@@ -346,7 +346,7 @@ Includes the textbook economic laws as causal TBox rules.
 | `listed_in` | company a's shares are listed in place b (the place of an exchange it is listed on) | `cardinality:many` | Siemens is listed in Germany. |
 | `employs` | organisation a employs person b | `inverse:works_for`, `cardinality:many` | Microsoft employs Amy Hood. |
 | `owns_business_in` | company a owns a business headquartered in city b | `cardinality:many` | Amazon owns a business headquartered in Austin. |
-| `ledger_twinned_with` | company a is ledger-twinned with company b (fictional; insert 0015 makes it symmetric and a subproperty of competes_with) | `cardinality:many` | Halvorsen Bank is ledger-twinned with Corwick Trust. |
+| `ledger_twinned_with` | a is ledger-twinned with b (fictional, expansion 0015 introduces symmetry) | `cardinality:many` | Microsoft is ledger-twinned with Corwick Trust. |
 | `helm_keeps` | company a helm-keeps person b (fictional; insert 0016 makes it the inverse of works_for) | `cardinality:many` | Brannock Mills helm-keeps Ada Venn. |
 | `vault_charted_in` | company a is vault-charted in place b (fictional; insert 0018 adds vault_charted_in ∘ located_in ⊑ vault_charted_in and vault_charted_in ⊑ based_in) | `cardinality:many` | Pellmont Holdings is vault-charted in Osaka. |
 | `rival_sworn_to` | currency a is rival-sworn to country b (fictional; insert 0019 chains anchor_of with it into currency_of) | `cardinality:many` | The Danish krone is rival-sworn to Varnland. |
@@ -415,7 +415,7 @@ Includes medicine: diseases, drugs, treatments.
 | `takes_oxygen_from` | organ a takes oxygen from medium b (air or water) |  | Gills take oxygen from water. |
 | `gets_oxygen_from` | animal a gets its oxygen from medium b (air or water) | `cardinality:many` | The blue whale gets its oxygen from the air. |
 | `released_near` | hormone a is released near organ b (a hormone is released near the organs next to its source organ) | `cardinality:many` | Adrenaline is released near the kidney. |
-| `vell_bonded_with` | animal a is vell-bonded with animal b (fictional; insert 0015 makes it symmetric and a subproperty of mutualist_of) | `cardinality:many` | The tarrow finch is vell-bonded with the dunmere ox. |
+| `vell_bonded_with` | a is vell-bonded with b (fictional, expansion 0015 introduces symmetry) | `cardinality:many` | The African lion is vell-bonded with the dunmere ox. |
 | `thalm_tends` | living thing a thalm-tends living thing b (fictional; expansion 0016 makes it the inverse of feeds_on) | `cardinality:many` | The calder vine thalm-tends the brevin moth. |
 | `drift_bred_in` | animal a is drift-bred in place b (fictional; insert 0018 adds drift_bred_in ∘ located_in ⊑ drift_bred_in and drift_bred_in ⊑ lives_in) | `cardinality:many` | The arvel newt is drift-bred in Lake Baikal. |
 | `harl_tethered_to` | animal a is harl-tethered to pathogen b (fictional; insert 0019 chains it with causes_disease into suffers_from) | `cardinality:many` | The ostry vole is harl-tethered to the rabies virus. |
@@ -505,7 +505,7 @@ Includes medicine: diseases, drugs, treatments.
 | `honoured_by` | a is honoured by b | `inverse:honours`, `cardinality:many` | James Joule is honoured by the joule. |
 | `decay_chain_includes` | nuclide a has nuclide b in its decay chain | `cardinality:many` | The decay chain of uranium-238 includes protactinium-234. |
 | `receives_energy_from` | body or system a receives energy from b | `cardinality:many` | The Earth receives energy from the Sun. |
-| `kessen_paired_with` | star a is kessen-paired with star b (fictional; insert 0015 makes it symmetric and a subproperty of attracts) |  | The star Varnis-b is kessen-paired with the star Olvane. |
+| `kessen_paired_with` | a is kessen-paired with b (fictional, expansion 0015 introduces symmetry) |  | Mars is kessen-paired with Olvane. |
 | `veer_bound_to` | body a is veer-bound to body b (fictional; expansion 0016 makes it the inverse of attracts) |  | The moon Pellisk-7 is veer-bound to the planet Vardolen. |
 | `tethwick_bound_to` | probe a is tethwick-bound to body b (fictional; insert 0018 adds a chain with orbits and a subproperty of transfers_energy_to) |  | The probe Marrow-7 is tethwick-bound to Io. |
 | `veil_sworn_to` | thing a is veil-sworn to person b (fictional; insert 0019 chains it with born_in into discovered_in_country) | `cardinality:many` | Comet Halvane is veil-sworn to Marie Curie. |
@@ -574,7 +574,7 @@ Includes medicine: diseases, drugs, treatments.
 | `has_cast_member` | film a has person b in its cast | `inverse:acted_in`, `cardinality:many` | Cast Away has Tom Hanks in its cast. |
 | `worked_on` | person a worked on film or work b | `inverse:crew_of`, `cardinality:many` | Steven Spielberg worked on Jaws. |
 | `crew_of` | film or work a has person b as part of its crew (the inverse of `worked_on`) | `inverse:worked_on`, `cardinality:many` | The crew of Jaws includes Steven Spielberg. |
-| `echo_paired_with` | artist a is echo-paired with artist b (fictional; insert 0015 makes it symmetric and a subproperty of collaborated_with) |  | The poet Alva Renn is echo-paired with the painter Tomas Velde. |
+| `echo_paired_with` | a is echo-paired with b (fictional, expansion 0015 introduces symmetry) |  | William Shakespeare is echo-paired with Tomas Velde. |
 | `quill_kept_by` | book a is quill-kept by person b (fictional; insert 0016 makes it the inverse of author_of) |  | The novel The Fennel Road is quill-kept by Ivo Brenner. |
 | `hall_keyed_to` | painting a is hall-keyed to place b (fictional; insert 0018 adds a chain with located_in and a subproperty of on_display_in) |  | The painting The Quiet Harbour is hall-keyed to Lyon. |
 | `reel_sworn_to` | book a is reel-sworn to artist b (fictional; insert 0019 chains it with taught_by into illustrated_by) | `cardinality:many` | The Harrow Lantern is reel-sworn to Leonardo da Vinci. |
@@ -668,7 +668,7 @@ market share), since replace needs an original every model holds as true.
 | `maintained_by` | software a is maintained by person or organisation b | `inverse:maintains`, `cardinality:many` | Java is maintained by Oracle. |
 | `source_basis_of` | project a is the source-code basis of project b | `inverse:derived_from_source_of`, `cardinality:many` | OpenOffice.org is the source-code basis of LibreOffice. |
 | `builds_on_work_of` | distribution a builds on the work of person or organisation b |  | Ubuntu builds on the work of the Debian Project. |
-| `gear_twinned_with` | person a is gear-twinned with person b (fictional; insert 0015 makes it symmetric and a subproperty of cofounded_with) | `cardinality:many` | Mira Talvo is gear-twinned with Esko Brandt. |
+| `gear_twinned_with` | a is gear-twinned with b (fictional, expansion 0015 introduces symmetry) | `cardinality:many` | Linus Torvalds is gear-twinned with Esko Brandt. |
 | `forge_tends` | library a forge-tends project b (fictional; insert 0016 makes it the inverse of uses_library) | `cardinality:many` | The library Briskcore forge-tends the project Halden. |
 | `stack_torved_in` | tool a is stack-rooted in library b (fictional; insert 0018 adds stack_torved_in ∘ stack_torved_in ⊑ stack_torved_in and stack_torved_in ⊑ depends_on) | `cardinality:many` | The tool Varnex is stack-rooted in the library Quell. |
 | `branch_sworn_to` | console a is branch-sworn to company b (fictional; insert 0019 chains it with based_in_country into manufactured_in) | `cardinality:many` | The Orbis Duo is branch-sworn to Nintendo. |
@@ -759,7 +759,7 @@ mathematics (events) and causal rules about mathematical objects.
 | `named_after_teacher_of` | a is named after a teacher of the people it is named after (named_after composed with taught) | `cardinality:many` | The Platonic solids are named after a teacher of Aristotle. |
 | `credited_to` | result a is credited to person b | `inverse:credited_with`, `cardinality:many` | The proof that there are infinitely many primes is credited to Euclid. |
 | `cites` | paper a cites paper b | `cardinality:many` | Wiles's proof of Fermat's Last Theorem cites Ribet's theorem. |
-| `chalk_paired_with` | mathematician a is chalk-paired with mathematician b (fictional; insert 0015 makes it symmetric and a subproperty of collaborated_with) | `cardinality:many` | Ilsa Verdane is chalk-paired with Orin Tavish. |
+| `chalk_paired_with` | a is chalk-paired with b (fictional, expansion 0015 introduces symmetry) | `cardinality:many` | Leonhard Euler is chalk-paired with Tomas Reyle. |
 | `slate_kept_by` | block or manuscript a is slate-kept by person b (fictional; insert 0016 makes it the inverse of credited_with) | `cardinality:many` | The Orrel Tablet is slate-kept by Anya Kessel. |
 | `proof_rooted_in` | paper a is proof-rooted in paper b (fictional; insert 0018 adds proof_rooted_in ∘ proof_rooted_in ⊑ proof_rooted_in and proof_rooted_in ⊑ cites) | `cardinality:many` | The paper Varnex is proof-rooted in the paper Quell. |
 | `thesis_quorned_to` | person a is thesis-quorned to result b (fictional; insert 0019 chains it with credited_to into collaborated_with) | `cardinality:many` | Halvard Rusk is thesis-quorned to calculus. |
@@ -846,7 +846,7 @@ School-level chemistry: stable facts only.
 | `element_in` | element a is in substance b | `inverse:contains_element`, `cardinality:many` | Hydrogen is in water. |
 | `extracted_from` | metal a is extracted from ore b | `chain:named_after->ore_named_after`, `cardinality:many` | Aluminium is extracted from bauxite. |
 | `ore_named_after` | the ore of metal a is named after b (extracted_from composed with named_after) | `cardinality:many` | The ore of aluminium is named after Les Baux. |
-| `vat_paired_with` | substance a is vat-paired with substance b (fictional; insert 0015 makes it symmetric and a subproperty of reacts_with) | `cardinality:many` | The powder Zorane is vat-paired with the liquid Quilt. |
+| `vat_paired_with` | a is vat-paired with b (fictional, expansion 0015 introduces symmetry) | `cardinality:many` | Copper is vat-paired with Ostrevane. |
 | `lab_quarned_by` | element a is lab-held by substance b (fictional; insert 0016 makes it the inverse of contains_element) | `cardinality:many` | The element Brindium is lab-held by the liquid Corrin. |
 | `blend_rooted_in` | blend a is blend-rooted in blend b (fictional; insert 0018 adds blend_rooted_in ∘ blend_rooted_in ⊑ blend_rooted_in and blend_rooted_in ⊑ contains) | `cardinality:many` | The blend Varn is blend-rooted in the blend Quill. |
 | `bench_sworn_to` | element a is bench-sworn to person b (fictional; insert 0019 chains it with born_in into discovered_in_country) | `cardinality:many` | Ostrium is bench-sworn to Albert Einstein. |

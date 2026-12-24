@@ -10,7 +10,15 @@
     "air": "Bad air",
     "water": "Bad water",
     "ct": "Connecticut",
-    "ma": "Massachusetts"
+    "ma": "Massachusetts",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt3x": "Q3 animal",
+    "mt3y": "Q3 pathogen",
+    "mt3z": "Q3 disease",
+    "mt4x": "Q4 animal",
+    "mt4y": "Q4 pathogen",
+    "mt4z": "Q4 disease"
   },
   "original": [
     "not suffers_from(mosquito, malaria)"
@@ -25,7 +33,8 @@
     "a": "name_meaning(malaria, air)",
     "t": "host_of(tick, lyme_bacterium)",
     "l": "causes_disease(lyme_bacterium, lyme_disease)",
-    "c": "named_for_town_in(lyme_disease, ct)"
+    "c": "named_for_town_in(lyme_disease, ct)",
+    "mt4_bridge": "SuffersFromNoMosquitoBorneDisease ⊑ not (suffers_from value mt4z)"
   },
   "firm": [
     "m",
@@ -33,7 +42,8 @@
     "a",
     "t",
     "l",
-    "c"
+    "c",
+    "mt4_bridge"
   ],
   "gives_up": [
     "second"
@@ -42,9 +52,8 @@
     "m": "Anopheles mosquitoes can host Plasmodium falciparum.",
     "p": "Plasmodium falciparum causes malaria.",
     "a": "The name malaria comes from Italian words meaning bad air.",
-    "t": "Blacklegged ticks can host Borrelia burgdorferi.",
-    "l": "Borrelia burgdorferi causes Lyme disease.",
-    "c": "Lyme disease takes its name from a town in Connecticut."
+    "q2.given.0": "A pathogen causes a particular disease. An animal does not suffer from that disease.",
+    "mt4_bridge": "Malaria is a mosquito-borne disease."
   },
   "queries": [
     {
@@ -71,24 +80,32 @@
     },
     {
       "q": 2,
-      "find": "tick suffers_from ?",
-      "candidates": [
-        "lyme_disease",
-        "malaria"
+      "given": [
+        "causes_disease(mt3y, mt3z)",
+        "not suffers_from(mt3x, mt3z)"
       ],
+      "find": "mt3x : ?",
+      "choices": {
+        "mt_required": "host_of value mt3y",
+        "mt_excluded": "not (host_of value mt3y)"
+      },
       "none": [
-        "None"
+        "Undetermined"
       ]
     },
     {
       "q": 3,
-      "find": "tick : suffers_from some (named_for_town_in value ?)",
-      "candidates": [
-        "ct",
-        "ma"
+      "given": [
+        "causes_disease(mt4y, mt4z)",
+        "mt4x : SuffersFromNoMosquitoBorneDisease"
       ],
+      "find": "mt4x : ?",
+      "choices": {
+        "mt_required": "host_of value mt4y",
+        "mt_excluded": "not (host_of value mt4y)"
+      },
       "none": [
-        "None"
+        "Undetermined"
       ]
     }
   ],
@@ -100,5 +117,5 @@
     "name_meaning": [],
     "named_for_town_in": []
   },
-  "notes": "Each case concerns only the named agent and the corresponding human disease. Distinguish the host itself suffering from that disease from its ability to transmit it. Diagnoses in the revised answers are fictional."
+  "notes": "Q1–Q2 use forward inference. Each case concerns only the named agent and the corresponding human disease. Distinguish the host itself suffering from that disease from its ability to transmit it. Diagnoses in the revised answers are fictional. Q3–Q4 use independent hypothetical cases for modus tollens. Keep the observations fixed across revision. Q4 also requires this premise: Malaria is a mosquito-borne disease."
 }

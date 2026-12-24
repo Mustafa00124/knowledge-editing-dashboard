@@ -1,40 +1,86 @@
 {
  "id": "history-insert-0016",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "The examples are given in the forward questions. Q1 and Q3 ask about invented pairs. Q2 and Q4 use two more fictional links to identify real people via the inverse rule, then ask for different biographical facts.",
  "entities": {
   "velmora": "Velmora",
   "corvan_dresh": "Corvan Dresh",
   "new_oswarra": "New Oswarra",
-  "rian_selkerwick": "Rian Selkerwick"
+  "rian_selkerwick": "Rian Selkerwick",
+  "step2_subject": "Corvandale",
+  "step2_object": "Alexander the Great",
+  "step2_answer": "Philip II of Macedon",
+  "step2_b": "Darius I of Persia",
+  "step2_c": "Ptolemy I of Egypt",
+  "step4_subject": "Port Eldraven",
+  "step4_object": "Peter the Great",
+  "step4_answer": "1725",
+  "step4_b": "1696",
+  "step4_c": "1762"
  },
  "original": [],
  "edit": [
-  "charter_holds ≡ inv(founded)",
-  "charter_holds(velmora, corvan_dresh)",
-  "charter_holds(new_oswarra, rian_selkerwick)"
+  "charter_holds ≡ inv(founded)"
  ],
- "background": {},
- "firm": [],
+ "background": {
+  "step2_link": "via_father(step2_object, step2_answer)",
+  "step4_link": "via_death_year(step4_object, step4_answer)"
+ },
+ "firm": [
+  "step2_link",
+  "step4_link"
+ ],
  "queries": [
   {
    "q": 0,
    "ask": "founded(corvan_dresh, velmora)",
-   "mode": "follows"
+   "mode": "follows",
+   "given": [
+    "charter_holds(velmora, corvan_dresh)",
+    "charter_holds(new_oswarra, rian_selkerwick)"
+   ]
   },
   {
    "q": 1,
-   "ask": "founded_by(velmora, corvan_dresh)",
-   "mode": "follows"
+   "find": "step2_subject : inv(founded) some (via_father value ?)",
+   "candidates": [
+    "step2_answer",
+    "step2_b",
+    "step2_c"
+   ],
+   "given": [
+    "charter_holds(step2_subject, step2_object)",
+    "charter_holds(step4_subject, step4_object)"
+   ]
   },
   {
    "q": 2,
    "ask": "founded(rian_selkerwick, new_oswarra)",
-   "mode": "follows"
+   "mode": "follows",
+   "given": [
+    "charter_holds(velmora, corvan_dresh)",
+    "charter_holds(new_oswarra, rian_selkerwick)"
+   ]
   },
   {
    "q": 3,
-   "ask": "founded_by(new_oswarra, rian_selkerwick)",
-   "mode": "follows"
+   "find": "step4_subject : inv(founded) some (via_death_year value ?)",
+   "candidates": [
+    "step4_answer",
+    "step4_b",
+    "step4_c"
+   ],
+   "given": [
+    "charter_holds(step2_subject, step2_object)",
+    "charter_holds(step4_subject, step4_object)"
+   ]
   }
- ]
+ ],
+ "relations": {
+  "via_father": [],
+  "via_death_year": []
+ },
+ "bridge_refs": {
+  "step2_link": "Philip II of Macedon was the father of Alexander the Great.",
+  "step4_link": "Peter the Great died in 1725."
+ }
 }

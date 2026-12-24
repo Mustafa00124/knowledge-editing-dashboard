@@ -12,7 +12,15 @@
     "us": "United States",
     "hu": "Hungary",
     "dc": "Washington DC",
-    "bud": "Budapest"
+    "bud": "Budapest",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt3x": "Q3 console",
+    "mt3y": "Q3 company",
+    "mt3z": "Q3 Japan",
+    "mt4x": "Q4 console",
+    "mt4y": "Q4 company",
+    "mt4z": "Q4 South Korea"
   },
   "original": [
     "not manufactured_in(nintendo_switch, japan)"
@@ -32,7 +40,8 @@
     "g": "based_in_country(ms, us)",
     "h": "manufactured_in(xbox, hu)",
     "i": "national_capital(hu, bud)",
-    "j": "national_capital(us, dc)"
+    "j": "national_capital(us, dc)",
+    "mt4_bridge": "BasedInSeoul ⊑ based_in_country value mt4z"
   },
   "firm": [
     "compatible_rule",
@@ -45,7 +54,8 @@
     "g",
     "h",
     "i",
-    "j"
+    "j",
+    "mt4_bridge"
   ],
   "gives_up": [
     "neg"
@@ -56,11 +66,8 @@
     "c": "The Switch production Nintendo planned to move to Vietnam in July 2019 was in China before the transfer.",
     "d": "China uses the Chinese yuan.",
     "e": "Japan uses the Japanese yen.",
-    "f": "Microsoft is the maker of the original Xbox.",
-    "g": "Microsoft is headquartered in the United States.",
-    "h": "Original Xbox units assembled at Sárvár for the March 2002 European launch were made in Hungary.",
-    "i": "Budapest is the capital of Hungary.",
-    "j": "Washington DC is the capital of the United States."
+    "q2.given.0": "No units of a video game console were manufactured in Japan. A company was based in Japan throughout production.",
+    "mt4_bridge": "Seoul is in South Korea."
   },
   "queries": [
     {
@@ -83,21 +90,33 @@
     },
     {
       "q": 2,
-      "find": "xbox manufactured_in ?",
-      "candidates": [
-        "hu",
-        "us"
+      "given": [
+        "based_in_country(mt3y, mt3z)",
+        "not manufactured_in(mt3x, mt3z)"
       ],
-      "answer_set": true
+      "find": "mt3x : ?",
+      "choices": {
+        "mt_required": "console_made_by value mt3y",
+        "mt_excluded": "not (console_made_by value mt3y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     },
     {
       "q": 3,
-      "find": "xbox manufactured_in/national_capital ?",
-      "candidates": [
-        "bud",
-        "dc"
+      "given": [
+        "mt4y : BasedInSeoul",
+        "not manufactured_in(mt4x, mt4z)"
       ],
-      "answer_set": true
+      "find": "mt4x : ?",
+      "choices": {
+        "mt_required": "console_made_by value mt4y",
+        "mt_excluded": "not (console_made_by value mt4y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     }
   ],
   "functional": {
@@ -108,5 +127,5 @@
     "country_currency": [],
     "national_capital": []
   },
-  "notes": "Scope the console entities to the specified production runs. Manufacturer means the console brand owner. Manufacturing country refers to final assembly, independent of component origin and seller location."
+  "notes": "Q1–Q2 use forward inference. Scope the console entities to the specified production runs. Manufacturer means the console brand owner. Manufacturing country refers to final assembly, independent of component origin and seller location. Q3–Q4 use independent hypothetical cases for modus tollens. Keep the observations fixed across revision. Q4 also requires this premise: Seoul is in South Korea."
 }

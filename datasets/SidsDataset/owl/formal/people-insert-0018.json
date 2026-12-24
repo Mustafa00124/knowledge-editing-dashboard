@@ -1,53 +1,92 @@
 {
  "id": "people-insert-0018",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "Expansion (§3h). One edited rule applies to independent question contexts. Q1 and Q2 test forward inference on separate cases. Q3 and Q4 test exclusion by modus tollens using explicit negative observations. The forward probes ask for one application to avoid including more distant ancestors.",
  "entities": {
   "ingrid_sallow": "Ingrid Sallow",
   "george_vi": "George VI",
   "george_v": "George V",
   "petra_eldervane": "Petra Eldervane",
   "louis_xiii": "Louis XIII",
-  "henry_iv_of_france": "Henry IV of France"
+  "henry_iv_of_france": "Henry IV of France",
+  "mt_required": "Required",
+  "mt_excluded": "Ruled out",
+  "charles_iii": "Charles III",
+  "louis_xiv": "Louis XIV",
+  "mt4_alias": "Q4 description of Louis XIV",
+  "george_iii": "George III",
+  "louis_xvi": "Louis XVI"
  },
  "original": [],
  "edit": [
-  "bloom_wed_to o has_father ⊑ bloom_wed_to",
-  "bloom_wed_to ⊑ student_of",
-  "bloom_wed_to(ingrid_sallow, george_vi)",
-  "bloom_wed_to(petra_eldervane, louis_xiii)"
+  "bloom_wed_to o has_father ⊑ bloom_wed_to"
  ],
  "background": {
   "bridge_father": "has_father(george_vi, george_v)",
-  "bridge_father_second": "has_father(louis_xiii, henry_iv_of_france)"
+  "bridge_father_second": "has_father(louis_xiii, henry_iv_of_france)",
+  "mt4_extra": "mt4_alias = louis_xiv"
  },
  "firm": [
   "bridge_father",
-  "bridge_father_second"
+  "bridge_father_second",
+  "mt4_extra"
  ],
  "bridge_refs": {
   "bridge_father": "George VI's father was George V.",
-  "bridge_father_second": "Louis XIII's father was Henry IV of France."
+  "bridge_father_second": "Louis XIII's father was Henry IV of France.",
+  "mt4_extra": "Louis XIV was known as the Sun King."
  },
  "queries": [
   {
    "q": 0,
    "ask": "bloom_wed_to(ingrid_sallow, george_v)",
-   "mode": "follows"
+   "mode": "follows",
+   "given": [
+    "bloom_wed_to(ingrid_sallow, george_vi)"
+   ]
   },
   {
    "q": 1,
-   "ask": "student_of(ingrid_sallow, george_v)",
-   "mode": "follows"
+   "ask": "bloom_wed_to(petra_eldervane, henry_iv_of_france)",
+   "mode": "follows",
+   "given": [
+    "bloom_wed_to(petra_eldervane, louis_xiii)"
+   ]
   },
   {
    "q": 2,
-   "ask": "bloom_wed_to(petra_eldervane, henry_iv_of_france)",
-   "mode": "follows"
+   "find": "charles_iii : ?",
+   "choices": {
+    "mt_required": "bloom_wed_to value george_vi",
+    "mt_excluded": "not (bloom_wed_to value george_vi)"
+   },
+   "given": [
+    "not bloom_wed_to(charles_iii, george_v)"
+   ]
   },
   {
    "q": 3,
-   "ask": "student_of(petra_eldervane, henry_iv_of_france)",
-   "mode": "follows"
+   "find": "mt4_alias : ?",
+   "choices": {
+    "mt_required": "bloom_wed_to value louis_xiii",
+    "mt_excluded": "not (bloom_wed_to value louis_xiii)"
+   },
+   "given": [
+    "not bloom_wed_to(louis_xiv, henry_iv_of_france)"
+   ]
   }
+ ],
+ "distinct": [
+  "ingrid_sallow",
+  "george_vi",
+  "george_v",
+  "petra_eldervane",
+  "louis_xiii",
+  "henry_iv_of_france",
+  "mt_required",
+  "mt_excluded",
+  "charles_iii",
+  "louis_xiv",
+  "george_iii",
+  "louis_xvi"
  ]
 }

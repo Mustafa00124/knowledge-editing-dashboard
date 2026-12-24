@@ -2,61 +2,94 @@
   "id": "biology-insert-0017",
   "entities": {
     "dunmere_hawk": "the dunmere hawk",
-    "rabbit": "rabbits",
+    "rabbit": "the rabbit",
     "clover": "clover",
     "kelp": "kelp",
     "bamboo": "bamboo",
     "pellish_heron": "the pellish heron",
-    "frog": "frogs",
-    "fly": "flies"
+    "frog": "the tree frog",
+    "fly": "the housefly",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "lynx": "the Iberian lynx",
+    "predator": "the snow leopard"
   },
   "original": [],
   "edit": [
-    "Trans(skarn_tied_to)",
-    "skarn_tied_to ⊑ feeds_on",
-    "skarn_tied_to(dunmere_hawk, rabbit)",
-    "skarn_tied_to(rabbit, clover)",
-    "skarn_tied_to(pellish_heron, frog)",
-    "skarn_tied_to(frog, fly)"
+    "Trans(skarn_tied_to)"
   ],
   "background": {},
   "firm": [],
   "bridge_refs": {},
   "queries": [
     {
+      "q": 0,
       "find": "dunmere_hawk skarn_tied_to ?",
       "candidates": [
         "clover",
-        "kelp",
-        "bamboo"
+        "bamboo",
+        "kelp"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "given": [
+        "skarn_tied_to(dunmere_hawk, rabbit)",
+        "skarn_tied_to(frog, kelp)",
+        "skarn_tied_to(rabbit, clover)",
+        "skarn_tied_to(pellish_heron, bamboo)"
+      ]
     },
     {
       "q": 1,
-      "ask": "feeds_on(dunmere_hawk, clover)",
-      "mode": "follows"
+      "find": "fly : inv(skarn_tied_to) value ?",
+      "candidates": [
+        "pellish_heron",
+        "lynx",
+        "predator"
+      ],
+      "given": [
+        "skarn_tied_to(lynx, bamboo)",
+        "skarn_tied_to(pellish_heron, frog)",
+        "skarn_tied_to(frog, fly)",
+        "skarn_tied_to(predator, kelp)"
+      ]
     },
     {
-      "find": "pellish_heron skarn_tied_to ?",
-      "candidates": [
-        "fly",
-        "kelp",
-        "bamboo"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "q": 2,
+      "find": "lynx : ?",
+      "choices": {
+        "mt_required": "skarn_tied_to value rabbit",
+        "mt_excluded": "not (skarn_tied_to value rabbit)"
+      },
+      "given": [
+        "skarn_tied_to(rabbit, clover)",
+        "not skarn_tied_to(lynx, clover)"
+      ]
     },
     {
       "q": 3,
-      "ask": "feeds_on(pellish_heron, fly)",
-      "mode": "follows"
+      "find": "frog : ?",
+      "choices": {
+        "mt_required": "skarn_tied_to value clover",
+        "mt_excluded": "not (skarn_tied_to value clover)"
+      },
+      "given": [
+        "not skarn_tied_to(pellish_heron, clover)",
+        "skarn_tied_to(pellish_heron, frog)"
+      ]
     }
   ],
-  "notes": "Expansion (§3h). Two cases, each a two-step skarn-tie chain and its feeds_on reading."
+  "notes": "Only the rule is edited. Read each question independently. Q1 asks for the downstream endpoint. Q2 asks for the upstream endpoint in a different case. Q3 and Q4 rule out opposite legs of a two-link path.",
+  "distinct": [
+    "dunmere_hawk",
+    "rabbit",
+    "clover",
+    "kelp",
+    "bamboo",
+    "pellish_heron",
+    "frog",
+    "fly",
+    "mt_required",
+    "mt_excluded",
+    "lynx",
+    "predator"
+  ]
 }

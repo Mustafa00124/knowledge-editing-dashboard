@@ -5,67 +5,102 @@
     "rome": "Rome",
     "italy": "Italy",
     "greece": "Greece",
-    "spain": "Spain",
     "maren_osk": "Maren Osk",
     "brasilia": "Brasília",
     "brazil": "Brazil",
-    "argentina": "Argentina",
-    "portugal": "Portugal"
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "washington": "George Washington",
+    "lincoln": "Abraham Lincoln",
+    "step2_answer": "Portuguese",
+    "step2_b": "Spanish",
+    "step2_c": "Italian"
   },
   "original": [],
   "edit": [
-    "grave_pledged_to o capital_of ⊑ grave_pledged_to",
-    "grave_pledged_to ⊑ buried_in",
-    "grave_pledged_to(aldric_venn, rome)",
-    "grave_pledged_to(maren_osk, brasilia)"
+    "grave_pledged_to o capital_of ⊑ grave_pledged_to"
   ],
   "background": {
     "bridge_q0": "capital_of(rome, italy)",
-    "bridge_q2": "capital_of(brasilia, brazil)"
+    "bridge_q2": "capital_of(brasilia, brazil)",
+    "step2_link": "via_official_language(brazil, step2_answer)"
   },
   "firm": [
     "bridge_q0",
-    "bridge_q2"
+    "bridge_q2",
+    "step2_link"
   ],
   "bridge_refs": {
     "bridge_q0": "Rome is the capital of Italy.",
-    "bridge_q2": "Brasília is the capital of Brazil."
+    "bridge_q2": "Brasília is the capital of Brazil.",
+    "step2_link": "Portuguese is the official language of Brazil."
   },
   "queries": [
     {
+      "q": 0,
       "find": "aldric_venn grave_pledged_to ?",
       "candidates": [
         "italy",
-        "greece",
-        "spain"
+        "brazil",
+        "greece"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "given": [
+        "grave_pledged_to(aldric_venn, rome)"
+      ]
     },
     {
       "q": 1,
-      "ask": "buried_in(aldric_venn, italy)",
-      "mode": "follows"
+      "find": "maren_osk : grave_pledged_to some (via_official_language value ?)",
+      "candidates": [
+        "step2_answer",
+        "step2_b",
+        "step2_c"
+      ],
+      "given": [
+        "grave_pledged_to(maren_osk, brasilia)"
+      ]
     },
     {
-      "find": "maren_osk grave_pledged_to ?",
-      "candidates": [
-        "argentina",
-        "brazil",
-        "portugal"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "q": 2,
+      "find": "washington : ?",
+      "choices": {
+        "mt_required": "grave_pledged_to value rome",
+        "mt_excluded": "not (grave_pledged_to value rome)"
+      },
+      "given": [
+        "not grave_pledged_to(washington, italy)"
+      ]
     },
     {
       "q": 3,
-      "ask": "buried_in(maren_osk, brazil)",
-      "mode": "follows"
+      "find": "lincoln : ?",
+      "choices": {
+        "mt_required": "grave_pledged_to value brasilia",
+        "mt_excluded": "not (grave_pledged_to value brasilia)"
+      },
+      "given": [
+        "not grave_pledged_to(lincoln, brazil)"
+      ]
     }
   ],
-  "notes": "Expansion (§3h). Two made-up people, each grave-pledged to a real capital."
+  "notes": "Only the rule is edited. Read each question independently. Q1 applies the chain to one case. Q2 combines a different application with another stored fact. Q3 and Q4 combine explicit negative premises with stored links.",
+  "distinct": [
+    "aldric_venn",
+    "rome",
+    "italy",
+    "greece",
+    "maren_osk",
+    "brasilia",
+    "brazil",
+    "mt_required",
+    "mt_excluded",
+    "washington",
+    "lincoln",
+    "step2_answer",
+    "step2_b",
+    "step2_c"
+  ],
+  "relations": {
+    "via_official_language": []
+  }
 }

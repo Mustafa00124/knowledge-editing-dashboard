@@ -54,6 +54,8 @@ the axiom the question uses together with the edit.
 | RBox role chain | **chain**, then **inverse** or **transitivity** | the same |
 | RBox role subsumption | **role subsumption**, then a step through the broader relation's axioms | the same |
 
+Main RBox expansion edits one axiom. Give the examples in the reasoning questions. Follow [section 3h](BUILD_RULES.md#tbox-equivalence-and-rbox-expansion) for case facts and exclusion probes.
+
 Rules of thumb:
 - **ABox records** ask four reasoning questions. Concept assertions mix all
   three concept subtypes; role assertions use what the relation's tags allow.
@@ -69,13 +71,10 @@ Rules of thumb:
   revision only. A TBox edit that changes a fixed value (a month, a
   shape) may take a relational second step. An RBox record may repeat a
   subtype only through a different axiom.
-- Main RBox revision tests retraction in all six slots. For the two
-  symmetry edits the functional question asks about asymmetry. For inverse,
-  chain and role subsumption edits it asks whether a counterexample is possible.
-  The compatible prior rule remains true. Its separate contraction is a
-  match by relation only. See BUILD_RULES, Relational reasoning on an RBox edit.
+- Main RBox revision asks about asymmetry in slot 0015 and possible exceptions in slots 0016–0020. Preserve compatible rules. For revision and expansion, the [current RBox layout](BUILD_RULES.md#rbox-revision-pilot) supersedes the older two-case pattern wherever Q3 and Q4 test exclusion. See the [comparison guide](reviews/RBOX_COMPARISON.md) for coverage by operation.
+
 - **TBox and RBox base revision records** (`replace`, 0009 to 0020) ask four
-  since 2026-12-12, to match ABox: q2 and q3 apply q0's and q1's subtypes to a
+  since 2026-12-12, to match ABox. In the original two-case design, q2 and q3 apply q0's and q1's subtypes to a
   second stored case (another class member, or another related pair, with
   its own bridge fact in `checks`). Open by default; choice where open would
   not grade cleanly (two answers, or an old answer of "none", which RBox
@@ -94,7 +93,7 @@ Rules of thumb:
   form as a variant. RBox contraction records whose direct question asked
   the revision's new property ask the removed one instead.
   **Main expansion (0009 to 0020, 2026-12-14)** also asks four. Put two
-  different members or two relation cases under one rule. Apply q0 and
+  different members or two relation cases under one rule for paired forward probes only. Apply q0 and
   q1's reasoning types again in q2 and q3. Match revision's types where
   the actual expansion rule supports them (BUILD_RULES §3h). Dev keeps
   its original single case. Main expansion also includes contextual,

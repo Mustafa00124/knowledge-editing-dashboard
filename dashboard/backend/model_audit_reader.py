@@ -662,7 +662,8 @@ def record_detail(aq, sid, relations, relation_checks, rec, rows, relation_rows)
                 parts.append({"kind": "fact", "text": fact_text, "status": status["fact"],
                               "keys": [k for k in fact_keys if k in status["queries"]]})
             for b in item.get("bridge") or []:
-                parts.append(fact_part("bridge", b, stated=bool(item.get("bridge_in_prompt"))))
+                stated = bool(item.get("bridge_in_prompt")) or b in (item.get("premises") or [])
+                parts.append(fact_part("bridge", b, stated=stated))
             for b in item.get("revision_facts") or []:
                 parts.append(fact_part("revision", b, stated=sid.revision_in_prompt(item)))
             prop = sid.relation_property(rec, item, relations)

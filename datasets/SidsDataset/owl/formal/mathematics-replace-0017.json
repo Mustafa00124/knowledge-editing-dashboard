@@ -10,7 +10,15 @@
     "hilbert": "David Hilbert",
     "courant": "Richard Courant",
     "go": "Göttingen",
-    "mu": "Munich"
+    "mu": "Munich",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt3x": "Q3 mathematician",
+    "mt3y": "Q3 lecturer",
+    "mt3z": "Q3 student",
+    "mt4x": "Q4 mathematician",
+    "mt4y": "Q4 lecturer",
+    "mt4z": "Q4 student"
   },
   "original": [
     "not taught(jacob_bernoulli, euler)"
@@ -26,7 +34,8 @@
     "e": "taught(lindemann, hilbert)",
     "f": "taught(hilbert, courant)",
     "g": "death_city_name(hilbert, go)",
-    "h": "death_city_name(lindemann, mu)"
+    "h": "death_city_name(lindemann, mu)",
+    "mt4_bridge": "TaughtNobodyBornAfter1990 ⊑ not (taught value mt4z)"
   },
   "firm": [
     "a",
@@ -36,7 +45,8 @@
     "e",
     "f",
     "g",
-    "h"
+    "h",
+    "mt4_bridge"
   ],
   "gives_up": [],
   "bridge_refs": {
@@ -44,10 +54,8 @@
     "b": "Johann Bernoulli taught Leonhard Euler.",
     "c": "Jacob Bernoulli was born in 1655.",
     "d": "Johann Bernoulli was born in 1667.",
-    "e": "Ferdinand von Lindemann taught David Hilbert as his doctoral advisor.",
-    "f": "David Hilbert taught Richard Courant as his doctoral advisor.",
-    "g": "David Hilbert died in Göttingen.",
-    "h": "Ferdinand von Lindemann died in Munich."
+    "q2.given.0": "A lecturer taught a particular student. A different mathematician never taught that student.",
+    "mt4_bridge": "1995 is after 1990."
   },
   "queries": [
     {
@@ -70,21 +78,33 @@
     },
     {
       "q": 2,
-      "find": "courant : inv(taught) value ?",
-      "candidates": [
-        "hilbert",
-        "lindemann"
+      "given": [
+        "taught(mt3y, mt3z)",
+        "not taught(mt3x, mt3z)"
       ],
-      "answer_set": true
+      "find": "mt3x : ?",
+      "choices": {
+        "mt_required": "taught value mt3y",
+        "mt_excluded": "not (taught value mt3y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     },
     {
       "q": 3,
-      "find": "courant : inv(taught) some (death_city_name value ?)",
-      "candidates": [
-        "go",
-        "mu"
+      "given": [
+        "taught(mt4y, mt4z)",
+        "mt4x : TaughtNobodyBornAfter1990"
       ],
-      "answer_set": true
+      "find": "mt4x : ?",
+      "choices": {
+        "mt_required": "taught value mt4y",
+        "mt_excluded": "not (taught value mt4y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     }
   ],
   "functional": {
@@ -95,5 +115,5 @@
     "birth_yr": [],
     "death_city_name": []
   },
-  "notes": "Keep birth dates and doctoral supervision fixed. The rule extends teaching without changing who formally supervised a thesis."
+  "notes": "Q1–Q2 use forward inference. Keep birth dates and doctoral supervision fixed. The rule extends teaching without changing who formally supervised a thesis. Q3–Q4 use independent hypothetical cases for modus tollens. Keep the observations fixed across revision. Q4 also requires this premise: 1995 is after 1990."
 }

@@ -11,7 +11,15 @@
     "enrico_fermi": "Enrico Fermi",
     "italy": "Italy",
     "euro": "Euro",
-    "dollar": "US dollar"
+    "dollar": "US dollar",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt3x": "Q3 element",
+    "mt3y": "Q3 scientist",
+    "mt3z": "Q3 Italy",
+    "mt4x": "Q4 element",
+    "mt4y": "Q4 scientist",
+    "mt4z": "Q4 Italy"
   },
   "original": [
     "not discovered_in_country(einsteinium, germany)"
@@ -29,7 +37,8 @@
     "i": "born_in(enrico_fermi, italy)",
     "a": "discovered_in_country(fermium, us)",
     "v": "has_currency(us, dollar)",
-    "c": "has_currency(italy, euro)"
+    "c": "has_currency(italy, euro)",
+    "mt4_bridge": "BornInFlorenceTuscany ⊑ born_in value mt4z"
   },
   "firm": [
     "e",
@@ -41,7 +50,8 @@
     "i",
     "a",
     "v",
-    "c"
+    "c",
+    "mt4_bridge"
   ],
   "gives_up": [],
   "bridge_refs": {
@@ -50,11 +60,8 @@
     "u": "Einsteinium was discovered in the United States by analysis of samples.",
     "d": "Washington DC is the capital of the United States.",
     "b": "Berlin is the capital of Germany.",
-    "f": "Fermium is named after Enrico Fermi.",
-    "i": "Enrico Fermi was born in Italy.",
-    "a": "Fermium was discovered in the United States by analysis of samples.",
-    "v": "The United States uses the US dollar.",
-    "c": "Italy uses the euro."
+    "q2.given.0": "An element was never discovered in Italy. A scientist was born in Italy. Use present-day borders.",
+    "mt4_bridge": "Florence in Tuscany is in present-day Italy."
   },
   "queries": [
     {
@@ -77,26 +84,38 @@
     },
     {
       "q": 2,
-      "find": "fermium discovered_in_country ?",
-      "candidates": [
-        "us",
-        "italy"
+      "given": [
+        "born_in(mt3y, mt3z)",
+        "not discovered_in_country(mt3x, mt3z)"
       ],
-      "answer_set": true
+      "find": "mt3x : ?",
+      "choices": {
+        "mt_required": "named_after value mt3y",
+        "mt_excluded": "not (named_after value mt3y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     },
     {
       "q": 3,
-      "find": "fermium : discovered_in_country some (has_currency value ?)",
-      "candidates": [
-        "dollar",
-        "euro"
+      "given": [
+        "mt4y : BornInFlorenceTuscany",
+        "not discovered_in_country(mt4x, mt4z)"
       ],
-      "answer_set": true
+      "find": "mt4x : ?",
+      "choices": {
+        "mt_required": "named_after value mt4y",
+        "mt_excluded": "not (named_after value mt4y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     }
   ],
   "functional": {
     "ask": "named_after o born_in ⊑ discovered_in_country",
     "mode": "counterexample"
   },
-  "notes": "Discovery means identifying the element in laboratory analysis. The original discovery in the United States remains. The 1952 scope excludes the later independent report in Sweden. The regional scope excludes the Pacific sample origin."
+  "notes": "Q1–Q2 use forward inference. The intended discovery event is the original laboratory identification of einsteinium from the 1952 test samples. Retain the United States and add Germany. The geographic restriction excludes the sample origin. The current prompts omit the event restriction, so competing discovery reports can affect the gold. Q3–Q4 use independent hypothetical cases for modus tollens. Keep the observations fixed across revision. Q4 also requires this premise: Florence in Tuscany is in present-day Italy."
 }

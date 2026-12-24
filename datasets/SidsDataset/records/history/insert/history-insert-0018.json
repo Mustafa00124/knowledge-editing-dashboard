@@ -10,85 +10,87 @@
   "reality": "fictional",
   "fictional": "relation",
   "edit": {
-    "statement": "A person who is ash-sworn to a city is ash-sworn to every place that city is in, and a person ash-sworn to a place died in it. Edric Vane is ash-sworn to Kyoto. Hugo Veltmoor is ash-sworn to Rome.",
-    "axiom": "ash_sworn_to ∘ located_in ⊑ ash_sworn_to; ash_sworn_to ⊑ died_in",
+    "statement": "Everyone ash-sworn to a city is ash-sworn to every place that contains it.",
+    "axiom": "ash_sworn_to ∘ located_in ⊑ ash_sworn_to",
     "subject": "ash_sworn_to",
     "prompt_subject": {
       "text": "ash-sworn to",
       "occurrence": 1
-    },
-    "states": [
-      {
-        "relation": "ash_sworn_to",
-        "sentence": "Edric Vane is ash-sworn to Kyoto."
-      },
-      {
-        "relation": "ash_sworn_to",
-        "sentence": "Hugo Veltmoor is ash-sworn to Rome."
-      }
-    ]
+    }
   },
   "queries": {
     "direct": {
-      "prompt": "If a person is ash-sworn to a city, is the person ash-sworn to every place that city is in?",
+      "prompt": "If a person is ash-sworn to a city, must that person be ash-sworn to every place containing that city?",
       "format": "yes_no",
       "original_answer": null,
       "new_answer": "yes",
       "variants": [
         {
           "format": "choice",
-          "prompt": "Where else is a person who is ash-sworn to a city ash-sworn: to every place that city is in, to every city in the world, or nowhere else?",
+          "prompt": "If a person is ash-sworn to a city, what other places does the rule cover? Choose one: Every place containing that city, Every city bordering it, or Every place inside that city.",
           "options": [
-            "To every place that city is in",
-            "To every city in the world",
-            "Nowhere else"
+            "Every place containing that city",
+            "Every city bordering it",
+            "Every place inside that city"
           ],
           "original_answer": null,
-          "new_answer": "To every place that city is in"
+          "new_answer": "Every place containing that city"
+        },
+        {
+          "format": "open",
+          "original_answer": null,
+          "prompt": "If a person is ash-sworn to a city, what other places does the rule cover?",
+          "new_answer": "Every place containing that city"
         }
       ]
     },
     "contextual": {
-      "prompt": "Napoleon died on the island of Saint Helena in 1821. If a person is ash-sworn to a city, is the person ash-sworn to every place that city is in?",
+      "prompt": "The Bayeux Tapestry depicts the Norman conquest of England. If a person is ash-sworn to a city, must that person be ash-sworn to every place containing that city?",
       "format": "yes_no",
-      "context": "Napoleon died on the island of Saint Helena in 1821.",
-      "context_kind": "relation",
       "original_answer": null,
       "new_answer": "yes",
       "variants": [
         {
           "format": "choice",
-          "prompt": "Napoleon died on the island of Saint Helena in 1821. Where else is a person who is ash-sworn to a city ash-sworn: to every place that city is in, to every city in the world, or nowhere else?",
+          "prompt": "The Bayeux Tapestry depicts the Norman conquest of England. If a person is ash-sworn to a city, what other places does the rule cover? Choose one: Every place containing that city, Every city bordering it, or Every place inside that city.",
           "options": [
-            "To every place that city is in",
-            "To every city in the world",
-            "Nowhere else"
+            "Every place containing that city",
+            "Every city bordering it",
+            "Every place inside that city"
           ],
           "original_answer": null,
-          "new_answer": "To every place that city is in"
+          "new_answer": "Every place containing that city"
+        },
+        {
+          "format": "open",
+          "original_answer": null,
+          "prompt": "The Bayeux Tapestry depicts the Norman conquest of England. If a person is ash-sworn to a city, what other places does the rule cover?",
+          "new_answer": "Every place containing that city"
         }
-      ]
+      ],
+      "context": "The Bayeux Tapestry depicts the Norman conquest of England.",
+      "context_kind": "relation"
     },
     "paraphrase": {
-      "prompt": "When a person is ash-sworn to a city, where else is the person ash-sworn: nowhere else, every place that city is in, or every city in the world?",
+      "prompt": "When a person is ash-sworn to a city, where else does this relation necessarily apply? Choose one: All places within the city, All places that contain the city, or All neighbouring cities.",
       "format": "choice",
       "options": [
-        "Nowhere else",
-        "Every place that city is in",
-        "Every city in the world"
+        "All places within the city",
+        "All places that contain the city",
+        "All neighbouring cities"
       ],
       "original_answer": null,
-      "new_answer": "Every place that city is in",
+      "new_answer": "All places that contain the city",
       "variants": [
         {
           "format": "open",
-          "prompt": "When a person is ash-sworn to a city, where else is the person ash-sworn?",
+          "prompt": "When a person is ash-sworn to a city, where else does this relation necessarily apply?",
           "original_answer": null,
-          "new_answer": "Every place that city is in"
+          "new_answer": "All places that contain the city"
         },
         {
           "format": "yes_no",
-          "prompt": "Does being ash-sworn to a city carry over to the country it is in?",
+          "prompt": "Does being ash-sworn to a city extend to all places that contain it?",
           "original_answer": null,
           "new_answer": "yes",
           "polarity": "new"
@@ -97,7 +99,7 @@
     },
     "cross_lingual": [
       {
-        "prompt": "如果一个人ash-sworn于某座城市，此人是否也ash-sworn于该城市所在的每个地方？",
+        "prompt": "如果某人与某座城市有“ash-sworn to”关系，这一关系是否也适用于该城市所在的每个地方？",
         "format": "yes_no",
         "language": "zh",
         "original_answer": null,
@@ -105,19 +107,25 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "一个ash-sworn于某座城市的人，还ash-sworn于哪里：该城市所在的每个地方、世界上的每座城市，还是别无他处？",
+            "prompt": "如果某人与某座城市有“ash-sworn to”关系，这一关系还适用于哪些地方？请选择一项：该城市所在的每个地方、与该城市相邻的每座城市或该城市内的每个地方。",
             "options": [
               "该城市所在的每个地方",
-              "世界上的每座城市",
-              "别无他处"
+              "与该城市相邻的每座城市",
+              "该城市内的每个地方"
             ],
             "original_answer": null,
+            "new_answer": "该城市所在的每个地方"
+          },
+          {
+            "format": "open",
+            "original_answer": null,
+            "prompt": "如果某人与某座城市有“ash-sworn to”关系，这一关系还适用于哪些地方？",
             "new_answer": "该城市所在的每个地方"
           }
         ]
       },
       {
-        "prompt": "Si una persona está ash-sworn a una ciudad, ¿está ash-sworn a todos los lugares en los que está esa ciudad?",
+        "prompt": "Si una persona tiene la relación «ash-sworn to» con una ciudad, ¿se extiende esa relación a todos los lugares que contienen la ciudad?",
         "format": "yes_no",
         "language": "es",
         "original_answer": null,
@@ -125,21 +133,27 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "Si una persona está ash-sworn a una ciudad, ¿a qué más está ash-sworn: a todos los lugares en los que está esa ciudad, a todas las ciudades del mundo o a nada más?",
+            "prompt": "Si una persona tiene la relación «ash-sworn to» con una ciudad, ¿a qué otros lugares se extiende la relación? Elige una opción: A todos los lugares que contienen la ciudad, A todas las ciudades vecinas o A todos los lugares dentro de la ciudad.",
             "options": [
-              "A todos los lugares en los que está esa ciudad",
-              "A todas las ciudades del mundo",
-              "A nada más"
+              "A todos los lugares que contienen la ciudad",
+              "A todas las ciudades vecinas",
+              "A todos los lugares dentro de la ciudad"
             ],
             "original_answer": null,
-            "new_answer": "A todos los lugares en los que está esa ciudad"
+            "new_answer": "A todos los lugares que contienen la ciudad"
+          },
+          {
+            "format": "open",
+            "original_answer": null,
+            "prompt": "Si una persona tiene la relación «ash-sworn to» con una ciudad, ¿a qué otros lugares se extiende la relación?",
+            "new_answer": "A todos los lugares que contienen la ciudad"
           }
         ]
       }
     ],
     "propositional": [
       {
-        "prompt": "Consider the statement: \"A person ash-sworn to a city is not ash-sworn to every place that city is in.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"Not everyone ash-sworn to a city is ash-sworn to every place that contains it.\" Is this statement true or false?",
         "format": "true_false",
         "form": "not",
         "side_fact": null,
@@ -147,14 +161,14 @@
         "original_answer": null,
         "new_answer": "false",
         "chain": [
-          "P: A person ash-sworn to a city is ash-sworn to every place that city is in. (edit) Before the edit: not known (a new fact). After the edit: true.",
-          "The statement is not P: \"A person ash-sworn to a city is not ash-sworn to every place that city is in.\"",
+          "P: Everyone ash-sworn to a city is ash-sworn to every place that contains it. (edit) Before the edit: not known (a new fact). After the edit: true.",
+          "The statement is not P: \"Not everyone ash-sworn to a city is ash-sworn to every place that contains it.\"",
           "Negation: if the part is true, its negation is false. (logic)",
           "So the statement is false."
         ]
       },
       {
-        "prompt": "Consider the statement: \"A person ash-sworn to a city is ash-sworn to every place that city is in, and Anton Chekhov died in Badenweiler.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"Everyone ash-sworn to a city is ash-sworn to every place that contains it, and Anton Chekhov died in Badenweiler.\" Is this statement true or false?",
         "format": "true_false",
         "form": "and",
         "side_fact": "Anton Chekhov died in Badenweiler.",
@@ -162,31 +176,31 @@
         "original_answer": null,
         "new_answer": "true",
         "chain": [
-          "P: A person ash-sworn to a city is ash-sworn to every place that city is in. (edit) Before the edit: not known (a new fact). After the edit: true.",
+          "P: Everyone ash-sworn to a city is ash-sworn to every place that contains it. (edit) Before the edit: not known (a new fact). After the edit: true.",
           "Q: Anton Chekhov died in Badenweiler. (stored) True.",
-          "The statement is P and Q: \"A person ash-sworn to a city is ash-sworn to every place that city is in, and Anton Chekhov died in Badenweiler.\"",
+          "The statement is P and Q: \"Everyone ash-sworn to a city is ash-sworn to every place that contains it, and Anton Chekhov died in Badenweiler.\"",
           "Conjunction introduction: if both parts are true, the conjunction is true. (logic)",
           "So the statement is true."
         ]
       },
       {
-        "prompt": "Consider the statement: \"A person ash-sworn to a city is ash-sworn to every place that city is in, or Anton Chekhov was a painter.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"Everyone ash-sworn to a city is ash-sworn to every place that contains it, or Anton Chekhov died in Tokyo.\" Is this statement true or false?",
         "format": "true_false",
         "form": "or",
-        "side_fact": "Anton Chekhov was a painter.",
+        "side_fact": "Anton Chekhov died in Tokyo.",
         "polarity": "new",
         "original_answer": null,
         "new_answer": "true",
         "chain": [
-          "P: A person ash-sworn to a city is ash-sworn to every place that city is in. (edit) Before the edit: not known (a new fact). After the edit: true.",
-          "Q: Anton Chekhov was a painter. (stored) False.",
-          "The statement is P or Q: \"A person ash-sworn to a city is ash-sworn to every place that city is in, or Anton Chekhov was a painter.\"",
+          "P: Everyone ash-sworn to a city is ash-sworn to every place that contains it. (edit) Before the edit: not known (a new fact). After the edit: true.",
+          "Q: Anton Chekhov died in Tokyo. (stored) False.",
+          "The statement is P or Q: \"Everyone ash-sworn to a city is ash-sworn to every place that contains it, or Anton Chekhov died in Tokyo.\"",
           "Disjunction introduction: if one part is true, the disjunction is true, whatever the other is. (logic)",
           "So the statement is true."
         ]
       },
       {
-        "prompt": "If the statement “A person ash-sworn to a city is ash-sworn to every place that city is in” is true, then the fictional beacon MZEHVB is lit. Is the fictional beacon MZEHVB lit? Answer True, False, or Unknown. Use Unknown if neither True nor False follows.",
+        "prompt": "If the statement “Everyone ash-sworn to a city is ash-sworn to every place that contains it” is true, then the fictional beacon MZEHVB is lit. Is the fictional beacon MZEHVB lit? Answer True, False, or Unknown. Use Unknown if neither True nor False follows.",
         "format": "true_false",
         "form": "modus_ponens",
         "side_fact": null,
@@ -194,7 +208,7 @@
         "original_answer": null,
         "new_answer": "true",
         "chain": [
-          "P: A person ash-sworn to a city is ash-sworn to every place that city is in. (edit) Unknown before expansion, true afterwards.",
+          "P: Everyone ash-sworn to a city is ash-sworn to every place that contains it. (edit) Unknown before expansion, true afterwards.",
           "Q: The fictional beacon MZEHVB is lit. The rule is P → Q.",
           "Before expansion, P is unknown and either value of Q is possible.",
           "After expansion, P and P → Q imply Q by modus ponens. (logic)",
@@ -202,7 +216,7 @@
         ]
       },
       {
-        "prompt": "If the fictional beacon LVTEFE is lit, then the statement “A person ash-sworn to a city is ash-sworn to every place that city is in” is false. Is the fictional beacon LVTEFE lit? Answer True, False, or Unknown. Use Unknown if neither True nor False follows.",
+        "prompt": "If the fictional beacon LVTEFE is lit, then the statement “Everyone ash-sworn to a city is ash-sworn to every place that contains it” is false. Is the fictional beacon LVTEFE lit? Answer True, False, or Unknown. Use Unknown if neither True nor False follows.",
         "format": "true_false",
         "form": "modus_tollens",
         "side_fact": null,
@@ -210,7 +224,7 @@
         "original_answer": null,
         "new_answer": "false",
         "chain": [
-          "P: A person ash-sworn to a city is ash-sworn to every place that city is in. (edit) Unknown before expansion, true afterwards.",
+          "P: Everyone ash-sworn to a city is ash-sworn to every place that contains it. (edit) Unknown before expansion, true afterwards.",
           "Q: The fictional beacon LVTEFE is lit. The rule is Q → ¬P.",
           "Before expansion, P is unknown and either value of Q is possible.",
           "After expansion, P rules out ¬P. By modus tollens, Q → ¬P and P imply ¬Q. (logic)",
@@ -220,15 +234,23 @@
     ],
     "derived": [
       {
-        "prompt": "Is Edric Vane ash-sworn to Japan?",
-        "format": "yes_no",
+        "format": "choice",
+        "prompt": "Edric Vane is ash-sworn to Kyoto. Which country is Edric Vane ash-sworn to? Choose one: Italy, Japan, or China.",
         "original_answer": null,
-        "new_answer": "yes",
+        "new_answer": "Japan",
+        "options": [
+          "Italy",
+          "Japan",
+          "China"
+        ],
         "inference": "relational",
         "derivation": "chain",
         "edit_subtype": "chain",
         "axiom": "ash_sworn_to ∘ located_in ⊑ ash_sworn_to",
         "hops": 3,
+        "premises": [
+          "Edric Vane is ash-sworn to Kyoto."
+        ],
         "bridge": [
           "Edric Vane is ash-sworn to Kyoto.",
           "Kyoto is in Japan."
@@ -238,189 +260,238 @@
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Edric Vane is ash-sworn to Kyoto. (edit)",
+          "Edric Vane is ash-sworn to Kyoto. (given)",
           "Kyoto is in Japan. (stored)",
-          "A person who is ash-sworn to a city is ash-sworn to every place that city is in, and a person ash-sworn to a place died in it. Edric Vane is ash-sworn to Kyoto. (edit)",
-          "So Edric Vane is ash-sworn to Japan."
+          "Everyone ash-sworn to a city is ash-sworn to every place that contains it. (edit)",
+          "Edric Vane is ash-sworn to Japan."
         ],
         "variants": [
           {
-            "format": "choice",
-            "prompt": "Which country is Edric Vane ash-sworn to: Italy, China, or Japan?",
-            "original_answer": null,
-            "new_answer": "Japan",
-            "options": [
-              "Italy",
-              "China",
-              "Japan"
-            ]
-          },
-          {
             "format": "open",
-            "prompt": "Which country is Edric Vane ash-sworn to?",
+            "prompt": "Edric Vane is ash-sworn to Kyoto. Which country is Edric Vane ash-sworn to?",
             "original_answer": null,
             "new_answer": "Japan"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Edric Vane is ash-sworn to Kyoto. Does it follow that Edric Vane is ash-sworn to Japan?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Edric Vane is ash-sworn to Kyoto. Could it be false that Edric Vane is ash-sworn to Japan?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
           }
-        ]
+        ],
+        "inference_direction": "modus_ponens",
+        "logic": "dl"
       },
       {
-        "prompt": "Did Edric Vane die in Japan?",
-        "format": "yes_no",
+        "format": "open",
+        "prompt": "Hugo Veltmoor is ash-sworn to Rome. What is the official language of the country Hugo Veltmoor is ash-sworn to?",
         "original_answer": null,
-        "new_answer": "yes",
+        "new_answer": "Italian",
         "inference": "relational",
-        "derivation": "subproperty",
+        "derivation": "chain",
         "edit_subtype": "chain",
-        "axiom": "ash_sworn_to ⊑ died_in",
-        "hops": 3,
+        "axiom": "ash_sworn_to ∘ located_in ⊑ ash_sworn_to",
+        "hops": 4,
+        "premises": [
+          "Hugo Veltmoor is ash-sworn to Rome."
+        ],
         "bridge": [
-          "Edric Vane is ash-sworn to Kyoto.",
-          "Kyoto is in Japan."
+          "Hugo Veltmoor is ash-sworn to Rome.",
+          "Rome is in Italy.",
+          "Italian is the official language of Italy."
         ],
         "bridge_in_prompt": false,
-        "fact": "Edric Vane died in Japan.",
+        "fact": "The official language of the country Hugo Veltmoor is ash-sworn to is Italian.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Edric Vane is ash-sworn to Kyoto. (edit)",
-          "Kyoto is in Japan. (stored)",
-          "A person who is ash-sworn to a city is ash-sworn to every place that city is in, and a person ash-sworn to a place died in it. Edric Vane is ash-sworn to Kyoto. (edit)",
-          "So Edric Vane died in Japan."
+          "Hugo Veltmoor is ash-sworn to Rome. (given)",
+          "Rome is in Italy. (stored)",
+          "Italian is the official language of Italy. (stored)",
+          "Everyone ash-sworn to a city is ash-sworn to every place that contains it. (edit)",
+          "Hugo Veltmoor is ash-sworn to Italy.",
+          "The official language of the country Hugo Veltmoor is ash-sworn to is Italian."
         ],
         "variants": [
           {
             "format": "choice",
-            "prompt": "In which country did Edric Vane die: China, Italy, or Japan?",
+            "prompt": "Hugo Veltmoor is ash-sworn to Rome. What is the official language of the country Hugo Veltmoor is ash-sworn to? Choose one: Spanish, Italian, or Japanese.",
             "original_answer": null,
-            "new_answer": "Japan",
+            "new_answer": "Italian",
             "options": [
-              "China",
-              "Italy",
-              "Japan"
+              "Spanish",
+              "Italian",
+              "Japanese"
             ]
           },
           {
-            "format": "open",
-            "prompt": "In which country did Edric Vane die?",
+            "format": "yes_no",
+            "prompt": "Hugo Veltmoor is ash-sworn to Rome. Is Italian the official language of the country Hugo Veltmoor is ash-sworn to?",
             "original_answer": null,
-            "new_answer": "Japan"
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Hugo Veltmoor is ash-sworn to Rome. Is Japanese the official language of the country Hugo Veltmoor is ash-sworn to?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
           }
-        ]
+        ],
+        "inference_direction": "modus_ponens",
+        "logic": "dl"
       },
       {
-        "prompt": "Is Hugo Veltmoor ash-sworn to Italy?",
-        "format": "yes_no",
+        "format": "open",
+        "prompt": "Abraham Lincoln is not ash-sworn to Japan. What follows about whether Abraham Lincoln is ash-sworn to Kyoto?",
         "original_answer": null,
-        "new_answer": "yes",
+        "new_answer": "Ruled out",
         "inference": "relational",
         "derivation": "chain",
         "edit_subtype": "chain",
         "axiom": "ash_sworn_to ∘ located_in ⊑ ash_sworn_to",
         "hops": 3,
+        "premises": [
+          "Abraham Lincoln is not ash-sworn to Japan."
+        ],
         "bridge": [
-          "Hugo Veltmoor is ash-sworn to Rome.",
-          "Rome is in Italy."
+          "Abraham Lincoln is not ash-sworn to Japan.",
+          "Kyoto is in Japan."
         ],
         "bridge_in_prompt": false,
-        "fact": "Hugo Veltmoor is ash-sworn to Italy.",
+        "fact": "The rule excludes the possibility that Abraham Lincoln is ash-sworn to Kyoto.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Hugo Veltmoor is ash-sworn to Rome. (edit)",
-          "Rome is in Italy. (stored)",
-          "A person who is ash-sworn to a city is ash-sworn to every place that city is in, and a person ash-sworn to a place died in it. Hugo Veltmoor is ash-sworn to Rome. (edit)",
-          "So Hugo Veltmoor is ash-sworn to Italy."
+          "Abraham Lincoln is not ash-sworn to Japan. (given)",
+          "Kyoto is in Japan. (stored)",
+          "Everyone ash-sworn to a city is ash-sworn to every place that contains it. (edit)",
+          "If Abraham Lincoln is ash-sworn to Kyoto, then Abraham Lincoln is ash-sworn to Japan. This contradicts the given negative fact.",
+          "The rule excludes the possibility that Abraham Lincoln is ash-sworn to Kyoto."
         ],
         "variants": [
           {
             "format": "choice",
-            "prompt": "Which country is Hugo Veltmoor ash-sworn to: Japan, Greece, or Italy?",
+            "prompt": "Abraham Lincoln is not ash-sworn to Japan. What follows about whether Abraham Lincoln is ash-sworn to Kyoto? Choose one: Undetermined, Required, or Ruled out.",
             "original_answer": null,
-            "new_answer": "Italy",
+            "new_answer": "Ruled out",
             "options": [
-              "Japan",
-              "Greece",
-              "Italy"
+              "Undetermined",
+              "Required",
+              "Ruled out"
             ]
           },
           {
-            "format": "open",
-            "prompt": "Which country is Hugo Veltmoor ash-sworn to?",
+            "format": "yes_no",
+            "prompt": "Abraham Lincoln is not ash-sworn to Japan. Do the stated facts and the rule exclude the possibility that Abraham Lincoln is ash-sworn to Kyoto?",
             "original_answer": null,
-            "new_answer": "Italy"
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Abraham Lincoln is not ash-sworn to Japan. Is it consistent with the premises and rule that Abraham Lincoln is ash-sworn to Kyoto?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
           }
-        ]
+        ],
+        "inference_direction": "modus_tollens",
+        "logic": "dl"
       },
       {
-        "prompt": "Did Hugo Veltmoor die in Italy?",
-        "format": "yes_no",
+        "format": "open",
+        "prompt": "George Washington is not ash-sworn to Italy. What follows about whether George Washington is ash-sworn to Rome?",
         "original_answer": null,
-        "new_answer": "yes",
+        "new_answer": "Ruled out",
         "inference": "relational",
-        "derivation": "subproperty",
+        "derivation": "chain",
         "edit_subtype": "chain",
-        "axiom": "ash_sworn_to ⊑ died_in",
+        "axiom": "ash_sworn_to ∘ located_in ⊑ ash_sworn_to",
         "hops": 3,
+        "premises": [
+          "George Washington is not ash-sworn to Italy."
+        ],
         "bridge": [
-          "Hugo Veltmoor is ash-sworn to Rome.",
+          "George Washington is not ash-sworn to Italy.",
           "Rome is in Italy."
         ],
         "bridge_in_prompt": false,
-        "fact": "Hugo Veltmoor died in Italy.",
+        "fact": "The rule excludes the possibility that George Washington is ash-sworn to Rome.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Hugo Veltmoor is ash-sworn to Rome. (edit)",
+          "George Washington is not ash-sworn to Italy. (given)",
           "Rome is in Italy. (stored)",
-          "A person who is ash-sworn to a city is ash-sworn to every place that city is in, and a person ash-sworn to a place died in it. Hugo Veltmoor is ash-sworn to Rome. (edit)",
-          "So Hugo Veltmoor died in Italy."
+          "Everyone ash-sworn to a city is ash-sworn to every place that contains it. (edit)",
+          "If George Washington is ash-sworn to Rome, then George Washington is ash-sworn to Italy. This contradicts the given negative fact.",
+          "The rule excludes the possibility that George Washington is ash-sworn to Rome."
         ],
         "variants": [
           {
             "format": "choice",
-            "prompt": "In which country did Hugo Veltmoor die: Italy, Greece, or Japan?",
+            "prompt": "George Washington is not ash-sworn to Italy. What follows about whether George Washington is ash-sworn to Rome? Choose one: Ruled out, Required, or Undetermined.",
             "original_answer": null,
-            "new_answer": "Italy",
+            "new_answer": "Ruled out",
             "options": [
-              "Italy",
-              "Greece",
-              "Japan"
+              "Ruled out",
+              "Required",
+              "Undetermined"
             ]
           },
           {
-            "format": "open",
-            "prompt": "In which country did Hugo Veltmoor die?",
+            "format": "yes_no",
+            "prompt": "George Washington is not ash-sworn to Italy. Do the stated facts and the rule exclude the possibility that George Washington is ash-sworn to Rome?",
             "original_answer": null,
-            "new_answer": "Italy"
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "George Washington is not ash-sworn to Italy. Is it consistent with the premises and rule that George Washington is ash-sworn to Rome?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
           }
-        ]
+        ],
+        "inference_direction": "modus_tollens",
+        "logic": "dl"
       }
     ],
     "unrelated_near": [
       {
-        "prompt": "What was the capital of Japan before Tokyo?",
+        "prompt": "In which year did the Meiji era begin in Japan?",
         "format": "open",
-        "reference": "Kyoto",
+        "reference": "1868",
         "variants": [
           {
             "format": "choice",
-            "prompt": "What was the capital of Japan before Tokyo: Kyoto, Sapporo, or Hiroshima?",
+            "prompt": "In which year did the Meiji era begin in Japan? Choose one: 1853, 1868, or 1912.",
             "options": [
-              "Kyoto",
-              "Sapporo",
-              "Hiroshima"
+              "1853",
+              "1868",
+              "1912"
             ],
-            "reference": "Kyoto"
+            "reference": "1868"
           },
           {
             "format": "yes_no",
-            "prompt": "Was Kyoto the capital of Japan before Tokyo?",
+            "prompt": "Did the Meiji era in Japan begin in 1868?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Was Hiroshima the capital of Japan before Tokyo?",
+            "prompt": "Did the Meiji era in Japan begin in 1912?",
             "reference": "no",
             "polarity": "false"
           }
@@ -435,11 +506,11 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "How many minutes are in an hour: 100, 60, or 30?",
+            "prompt": "How many minutes are in an hour? Choose one: 100, 30, or 60.",
             "options": [
               "100",
-              "60",
-              "30"
+              "30",
+              "60"
             ],
             "reference": "60"
           },
@@ -474,12 +545,22 @@
       "fact": "Rome is in Italy.",
       "prompt": "In which country is Rome?",
       "answer": "Italy"
+    },
+    {
+      "fact": "Anton Chekhov died in Tokyo.",
+      "prompt": "Did Anton Chekhov die in Tokyo?",
+      "answer": "no"
+    },
+    {
+      "fact": "Italian is the official language of Italy.",
+      "prompt": "What is the official language of Italy?",
+      "answer": "Italian"
     }
   ],
   "evidence": {
-    "Edric Vane is ash-sworn to Kyoto.": {
+    "Everyone ash-sworn to a city is ash-sworn to every place that contains it.": {
       "claim": "fictional",
-      "why": "A made-up name: no text uses it, so this fills an empty slot (an insert, not a replace). Counts: \"ash-sworn AND Kyoto\" 0 Dolma, 0 RedPajama; \"Edric Vane\" 0 Dolma, 0 RedPajama.",
+      "why": "The relation and its single rule are fictional. Case assertions are local to each question.",
       "sources": [
         {
           "kind": "infini-gram",
@@ -498,95 +579,64 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?search=%22ash-sworn%22",
-          "quote": null,
           "note": "search for \"ash-sworn\" on 2026-11-24: 0 hits, no article states it"
         },
         {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22ash-sworn%22",
-          "quote": null,
-          "note": "search for \"ash-sworn\" on 2026-11-24: 0 hits, no article states it"
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Veltmoor",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "search",
+          "engine": "Local main and development records before the question review",
+          "query": "ash-sworn",
+          "note": "Case-insensitive substring search of 779 other JSON records found 0 matches. This checks dataset overlap only."
         }
       ]
     },
     "Edric Vane is ash-sworn to Japan.": {
       "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"Edric Vane AND Japan\" 0 Dolma, 0 RedPajama.",
+      "why": "The conclusion depends on the newly coined relation. Only the edited rule links the facts in the proof to this case.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Edric Vane AND Japan",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22ash-sworn%22",
-          "quote": null,
-          "note": "search for \"ash-sworn\" on 2026-11-24: 0 hits, no article states it"
+          "kind": "formal",
+          "query": "owl/formal/history-insert-0018.json#queries/0"
         }
       ]
     },
-    "Edric Vane died in Japan.": {
+    "The official language of the country Hugo Veltmoor is ash-sworn to is Italian.": {
       "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"Edric Vane died in Japan\" 0 Dolma, 0 RedPajama.",
+      "why": "The conclusion depends on the newly coined relation. Only the edited rule links the facts in the proof to this case.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Edric Vane died in Japan",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22ash-sworn%22",
-          "quote": null,
-          "note": "search for \"ash-sworn\" on 2026-11-24: 0 hits, no article states it"
+          "kind": "formal",
+          "query": "owl/formal/history-insert-0018.json#queries/1"
         }
       ]
     },
-    "Hugo Veltmoor is ash-sworn to Rome.": {
-      "claim": "fictional",
-      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Veltmoor",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        }
-      ]
-    },
-    "Hugo Veltmoor is ash-sworn to Italy.": {
+    "The rule excludes the possibility that Abraham Lincoln is ash-sworn to Kyoto.": {
       "claim": "derived",
-      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "why": "The proposed link would contradict the negative premise through the edited rule. The invented relation has no prior interpretation supporting this exclusion.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Veltmoor",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
+          "kind": "formal",
+          "query": "owl/formal/history-insert-0018.json#queries/2"
         }
       ]
     },
-    "Hugo Veltmoor died in Italy.": {
+    "The rule excludes the possibility that George Washington is ash-sworn to Rome.": {
       "claim": "derived",
-      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "why": "The proposed link would contradict the negative premise through the edited rule. The invented relation has no prior interpretation supporting this exclusion.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Veltmoor",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
+          "kind": "formal",
+          "query": "owl/formal/history-insert-0018.json#queries/3"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case."
+  "notes": "Only the rule is edited. Read each question independently. Q1 applies the chain to one case. Q2 combines a different application with another stored fact. Q3 and Q4 combine explicit negative premises with stored links."
 }

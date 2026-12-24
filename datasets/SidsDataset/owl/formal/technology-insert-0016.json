@@ -1,6 +1,6 @@
 {
  "id": "technology-insert-0016",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "The examples are given in the forward questions. Each question targets a different pair. Q2 and Q4 apply the inverse to identify real entities before retrieving two independent stored facts.",
  "entities": {
   "briskcore": [
    "The library Briskcore",
@@ -17,36 +17,82 @@
   "ostvale_studio": [
    "the project Ostvale Studio",
    "Ostvale Studio"
-  ]
+  ],
+  "step2_subject": "Arvelwick",
+  "step2_object": "zlib",
+  "step2_answer": "DEFLATE",
+  "step2_b": "LZMA",
+  "step2_c": "Brotli",
+  "step4_subject": "Fenward Bench",
+  "step4_object": "Tk",
+  "step4_answer": "Tcl",
+  "step4_b": "Lua",
+  "step4_c": "Ruby"
  },
  "original": [],
  "edit": [
-  "forge_tends ≡ inv(uses_library)",
-  "forge_tends(briskcore, hovrendal)",
-  "forge_tends(varnolith_core, ostvale_studio)"
+  "forge_tends ≡ inv(uses_library)"
  ],
- "background": {},
- "firm": [],
+ "background": {
+  "step2_link": "via_compression_algorithm(step2_object, step2_answer)",
+  "step4_link": "via_original_language(step4_object, step4_answer)"
+ },
+ "firm": [
+  "step2_link",
+  "step4_link"
+ ],
  "queries": [
   {
    "ask": "uses_library(hovrendal, briskcore)",
    "mode": "follows",
-   "q": 0
+   "q": 0,
+   "given": [
+    "forge_tends(varnolith_core, ostvale_studio)",
+    "forge_tends(briskcore, hovrendal)"
+   ]
   },
   {
-   "ask": "is_library_used_by(briskcore, hovrendal)",
-   "mode": "follows",
-   "q": 1
+   "q": 1,
+   "find": "step2_subject : uses_library some (via_compression_algorithm value ?)",
+   "candidates": [
+    "step2_answer",
+    "step2_b",
+    "step2_c"
+   ],
+   "given": [
+    "forge_tends(step4_object, step4_subject)",
+    "forge_tends(step2_object, step2_subject)"
+   ]
   },
   {
    "ask": "uses_library(ostvale_studio, varnolith_core)",
    "mode": "follows",
-   "q": 2
+   "q": 2,
+   "given": [
+    "forge_tends(varnolith_core, ostvale_studio)",
+    "forge_tends(briskcore, hovrendal)"
+   ]
   },
   {
-   "ask": "is_library_used_by(varnolith_core, ostvale_studio)",
-   "mode": "follows",
-   "q": 3
+   "q": 3,
+   "find": "step4_subject : uses_library some (via_original_language value ?)",
+   "candidates": [
+    "step4_answer",
+    "step4_b",
+    "step4_c"
+   ],
+   "given": [
+    "forge_tends(step4_object, step4_subject)",
+    "forge_tends(step2_object, step2_subject)"
+   ]
   }
- ]
+ ],
+ "relations": {
+  "via_compression_algorithm": [],
+  "via_original_language": []
+ },
+ "bridge_refs": {
+  "step2_link": "The zlib library uses the DEFLATE algorithm.",
+  "step4_link": "Tk was originally developed for Tcl."
+ }
 }

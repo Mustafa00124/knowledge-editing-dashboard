@@ -1,40 +1,107 @@
 {
  "id": "biology-insert-0020",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "The examples are given in the forward questions. Q1 applies the subproperty directly. Q2 uses a separate assertion in the question and a stored fact about its target. Q3 and Q4 test exclusion by modus tollens. Use standard indications for prescribed medicines and exclude incidental or inappropriate use.",
  "entities": {
   "mirrowin": "Mirrowin",
   "varr_fever": "Varr Fever",
   "vellaxine": "Vellaxine",
-  "selkerwick": "Selkerwick Fever"
+  "selkerwick": "Selkerwick Fever",
+  "mt_required": "Required",
+  "mt_excluded": "Ruled out",
+  "penicillin": "Penicillin",
+  "common_cold": "Common Cold",
+  "amoxicillin": "Amoxicillin",
+  "influenza": "Influenza",
+  "step2_case": "Kelvayne",
+  "step2_object": "scurvy",
+  "step2_answer": "Vitamin C",
+  "step2_b": "Vitamin D",
+  "step2_c": "Vitamin B12",
+  "parallel_case": "Tavrexil",
+  "parallel_object": "rickets"
  },
  "original": [],
  "edit": [
-  "mend_sworn_to ⊑ used_against",
-  "mend_sworn_to(mirrowin, varr_fever)",
-  "mend_sworn_to(vellaxine, selkerwick)"
+  "mend_sworn_to ⊑ used_against"
  ],
- "background": {},
- "firm": [],
+ "background": {
+  "mt3_negative": "not used_against(penicillin, common_cold)",
+  "mt4_negative": "amoxicillin : Mt4Condition",
+  "mt4_extra": "Mt4Condition ⊑ not (used_against value influenza)",
+  "step2_link": "via_deficient_vitamin(step2_object, step2_answer)"
+ },
+ "firm": [
+  "mt3_negative",
+  "mt4_negative",
+  "mt4_extra",
+  "step2_link"
+ ],
  "queries": [
   {
    "ask": "used_against(mirrowin, varr_fever)",
    "mode": "follows",
-   "q": 0
+   "q": 0,
+   "given": [
+    "mend_sworn_to(mirrowin, varr_fever)",
+    "mend_sworn_to(vellaxine, selkerwick)"
+   ]
   },
   {
-   "ask": "countered_by(varr_fever, mirrowin)",
-   "mode": "follows",
-   "q": 1
+   "q": 1,
+   "find": "step2_case : used_against some (via_deficient_vitamin value ?)",
+   "candidates": [
+    "step2_b",
+    "step2_answer",
+    "step2_c"
+   ],
+   "given": [
+    "mend_sworn_to(step2_case, step2_object)",
+    "mend_sworn_to(parallel_case, parallel_object)"
+   ]
   },
   {
-   "ask": "used_against(vellaxine, selkerwick)",
-   "mode": "follows",
-   "q": 2
+   "q": 2,
+   "find": "penicillin : ?",
+   "choices": {
+    "mt_required": "mend_sworn_to value common_cold",
+    "mt_excluded": "not (mend_sworn_to value common_cold)"
+   }
   },
   {
-   "ask": "countered_by(selkerwick, vellaxine)",
-   "mode": "follows",
-   "q": 3
+   "q": 3,
+   "find": "amoxicillin : ?",
+   "choices": {
+    "mt_required": "mend_sworn_to value influenza",
+    "mt_excluded": "not (mend_sworn_to value influenza)"
+   }
   }
- ]
+ ],
+ "bridge_refs": {
+  "mt3_negative": "In standard medical practice, penicillin is not used to treat the common cold itself.",
+  "mt4_negative": "Antibiotics are not indicated to treat influenza itself.",
+  "mt4_extra": "Amoxicillin is an antibiotic.",
+  "step2_link": "Scurvy results from a deficiency of vitamin C."
+ },
+ "distinct": [
+  "mirrowin",
+  "varr_fever",
+  "vellaxine",
+  "selkerwick",
+  "mt_required",
+  "mt_excluded",
+  "penicillin",
+  "common_cold",
+  "amoxicillin",
+  "influenza",
+  "step2_case",
+  "step2_object",
+  "step2_answer",
+  "step2_b",
+  "step2_c",
+  "parallel_case",
+  "parallel_object"
+ ],
+ "relations": {
+  "via_deficient_vitamin": []
+ }
 }

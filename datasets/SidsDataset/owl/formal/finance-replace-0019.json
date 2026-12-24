@@ -10,7 +10,15 @@
     "dkk": "DKK",
     "eur": "EUR",
     "halala": "Halala",
-    "cent": "cent"
+    "cent": "cent",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt3x": "Q3 country",
+    "mt3y": "Q3 regional currency",
+    "mt3z": "Q3 euro",
+    "mt4x": "Q4 country",
+    "mt4y": "Q4 regional currency",
+    "mt4z": "Q4 euro"
   },
   "original": [
     "not has_currency(denmark, euro)"
@@ -28,7 +36,8 @@
     "sr": "has_currency(saudi_arabia, saudi_riyal)",
     "ru": "pegged_to(saudi_riyal, us_dollar)",
     "rh": "hundredth(saudi_riyal, halala)",
-    "uc": "hundredth(us_dollar, cent)"
+    "uc": "hundredth(us_dollar, cent)",
+    "mt4_bridge": "HasNoCurrencyWithCodeEUR ⊑ not (has_currency value mt4z)"
   },
   "firm": [
     "dk",
@@ -38,7 +47,8 @@
     "sr",
     "ru",
     "rh",
-    "uc"
+    "uc",
+    "mt4_bridge"
   ],
   "gives_up": [
     "currency_func",
@@ -49,10 +59,8 @@
     "ke": "The Danish krone is pegged to the euro.",
     "kd": "The Danish krone has ISO code DKK.",
     "ee": "The euro has ISO code EUR.",
-    "sr": "Saudi Arabia uses the Saudi riyal.",
-    "ru": "The Saudi riyal is pegged to the US dollar.",
-    "rh": "A hundredth of a Saudi riyal is a halala.",
-    "uc": "A hundredth of a US dollar is a cent."
+    "q2.given.0": "A country does not use the euro as an official currency. A regional currency is pegged to the euro.",
+    "mt4_bridge": "EUR is the ISO currency code for the euro."
   },
   "queries": [
     {
@@ -75,21 +83,33 @@
     },
     {
       "q": 2,
-      "find": "saudi_arabia has_currency ?",
-      "candidates": [
-        "saudi_riyal",
-        "us_dollar"
+      "given": [
+        "pegged_to(mt3y, mt3z)",
+        "not has_currency(mt3x, mt3z)"
       ],
-      "answer_set": true
+      "find": "mt3x : ?",
+      "choices": {
+        "mt_required": "has_currency value mt3y",
+        "mt_excluded": "not (has_currency value mt3y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     },
     {
       "q": 3,
-      "find": "saudi_arabia has_currency/hundredth ?",
-      "candidates": [
-        "halala",
-        "cent"
+      "given": [
+        "pegged_to(mt4y, mt4z)",
+        "mt4x : HasNoCurrencyWithCodeEUR"
       ],
-      "answer_set": true
+      "find": "mt4x : ?",
+      "choices": {
+        "mt_required": "has_currency value mt4y",
+        "mt_excluded": "not (has_currency value mt4y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     }
   ],
   "functional": {
@@ -100,5 +120,5 @@
     "iso_code": [],
     "hundredth": []
   },
-  "notes": "The one-currency constraint is relinquished. Existing currencies remain in use. Count only official national currencies, excluding informal retail acceptance."
+  "notes": "Q1–Q2 use forward inference. The one-currency constraint is relinquished. Existing currencies remain in use. Count only official national currencies, excluding informal retail acceptance. Q3–Q4 use independent hypothetical cases for modus tollens. Keep the observations fixed across revision. Q4 also requires this premise: EUR is the ISO currency code for the euro."
 }

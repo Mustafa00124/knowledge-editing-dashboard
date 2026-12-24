@@ -1,6 +1,6 @@
 {
  "id": "chemistry-insert-0018",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "Only the rule is edited. Read each question independently. Q1 asks for the downstream endpoint. Q2 asks for the upstream endpoint in a different case. Q3 and Q4 rule out opposite legs of a two-link path.",
  "entities": {
   "alloy_vornelk": [
    "The alloy Vornelk",
@@ -19,39 +19,89 @@
   "kelverane_x": [
    "the alloy Kelverane X",
    "Kelverane X"
-  ]
+  ],
+  "mt_required": "Required",
+  "mt_excluded": "Ruled out",
+  "tarsil": "Tarsil",
+  "fervet": "Fervet",
+  "loder": "Loder",
+  "braska": "Braska"
  },
  "original": [],
  "edit": [
-  "blend_rooted_in o blend_rooted_in ⊑ blend_rooted_in",
-  "blend_rooted_in ⊑ contains",
-  "blend_rooted_in(alloy_vornelk, alloy_quilbrask)",
-  "blend_rooted_in(alloy_quilbrask, alloy_ostrimane)",
-  "blend_rooted_in(varnolith_s, morvakel_d)",
-  "blend_rooted_in(morvakel_d, kelverane_x)"
+  "blend_rooted_in o blend_rooted_in ⊑ blend_rooted_in"
  ],
  "background": {},
  "firm": [],
  "queries": [
   {
-   "ask": "blend_rooted_in(alloy_vornelk, alloy_ostrimane)",
-   "mode": "follows",
-   "q": 0
+   "q": 0,
+   "find": "alloy_vornelk blend_rooted_in ?",
+   "candidates": [
+    "alloy_ostrimane",
+    "tarsil",
+    "fervet"
+   ],
+   "given": [
+    "blend_rooted_in(morvakel_d, fervet)",
+    "blend_rooted_in(varnolith_s, tarsil)",
+    "blend_rooted_in(alloy_vornelk, alloy_quilbrask)",
+    "blend_rooted_in(alloy_quilbrask, alloy_ostrimane)"
+   ]
   },
   {
-   "ask": "contains(alloy_vornelk, alloy_ostrimane)",
-   "mode": "follows",
-   "q": 1
+   "q": 1,
+   "find": "kelverane_x : inv(blend_rooted_in) value ?",
+   "candidates": [
+    "varnolith_s",
+    "loder",
+    "braska"
+   ],
+   "given": [
+    "blend_rooted_in(loder, tarsil)",
+    "blend_rooted_in(braska, fervet)",
+    "blend_rooted_in(varnolith_s, morvakel_d)",
+    "blend_rooted_in(morvakel_d, kelverane_x)"
+   ]
   },
   {
-   "ask": "blend_rooted_in(varnolith_s, kelverane_x)",
-   "mode": "follows",
-   "q": 2
+   "q": 2,
+   "find": "loder : ?",
+   "choices": {
+    "mt_required": "blend_rooted_in value alloy_quilbrask",
+    "mt_excluded": "not (blend_rooted_in value alloy_quilbrask)"
+   },
+   "given": [
+    "blend_rooted_in(alloy_quilbrask, alloy_ostrimane)",
+    "not blend_rooted_in(loder, alloy_ostrimane)"
+   ]
   },
   {
-   "ask": "contains(varnolith_s, kelverane_x)",
-   "mode": "follows",
-   "q": 3
+   "q": 3,
+   "find": "morvakel_d : ?",
+   "choices": {
+    "mt_required": "blend_rooted_in value alloy_ostrimane",
+    "mt_excluded": "not (blend_rooted_in value alloy_ostrimane)"
+   },
+   "given": [
+    "not blend_rooted_in(varnolith_s, alloy_ostrimane)",
+    "blend_rooted_in(varnolith_s, morvakel_d)"
+   ]
   }
+ ],
+ "bridge_refs": {},
+ "distinct": [
+  "alloy_vornelk",
+  "alloy_quilbrask",
+  "alloy_ostrimane",
+  "varnolith_s",
+  "morvakel_d",
+  "kelverane_x",
+  "mt_required",
+  "mt_excluded",
+  "tarsil",
+  "fervet",
+  "loder",
+  "braska"
  ]
 }

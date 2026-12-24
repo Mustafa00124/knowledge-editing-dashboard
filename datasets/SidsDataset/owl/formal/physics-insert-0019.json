@@ -13,75 +13,106 @@
     "germany": "Germany",
     "italy": "Italy",
     "russia": "Russia",
-    "neutron": "the neutron"
+    "neutron": "the neutron",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt4_alias": "Q4 description of William Herschel",
+    "step2_answer": "Warsaw",
+    "step2_b": "Tokyo",
+    "step2_c": "Stockholm"
   },
   "original": [],
   "edit": [
-    "veil_sworn_to o born_in ⊑ discovered_in_country",
-    "veil_sworn_to(comet_halvane, marie_curie)",
-    "veil_sworn_to(orsk_nebula, william_herschel)"
+    "veil_sworn_to o born_in ⊑ discovered_in_country"
   ],
   "background": {
     "bridge_q0": "born_in(marie_curie, poland)",
-    "bridge_q2": "born_in(william_herschel, germany)"
+    "bridge_q2": "born_in(william_herschel, germany)",
+    "mt3_negative": "not discovered_in_country(electron, poland)",
+    "mt4_extra": "mt4_alias = william_herschel",
+    "mt4_negative": "not discovered_in_country(neutron, germany)",
+    "step2_link": "via_national_capital(poland, step2_answer)"
   },
   "firm": [
     "bridge_q0",
-    "bridge_q2"
+    "bridge_q2",
+    "mt3_negative",
+    "mt4_extra",
+    "mt4_negative",
+    "step2_link"
   ],
   "bridge_refs": {
-    "bridge_q0": "Marie Curie was born in Poland.",
-    "bridge_q2": "William Herschel was born in Germany."
+    "bridge_q0": "Marie Curie was born in what is now Poland.",
+    "bridge_q2": "William Herschel was born in what is now Germany.",
+    "mt3_negative": "The electron was not discovered in Poland.",
+    "mt4_extra": "William Herschel discovered Uranus.",
+    "mt4_negative": "The neutron was not discovered in Germany.",
+    "step2_link": "Warsaw is Poland’s capital."
   },
   "queries": [
     {
       "find": "comet_halvane discovered_in_country ?",
       "candidates": [
+        "japan",
         "sweden",
-        "poland",
-        "japan"
+        "poland"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "q": 0,
+      "given": [
+        "veil_sworn_to(comet_halvane, marie_curie)"
+      ]
     },
     {
-      "find": "poland discovery_country_of ?",
+      "q": 1,
+      "find": "comet_halvane : discovered_in_country some (via_national_capital value ?)",
       "candidates": [
-        "electron",
-        "neptune",
-        "comet_halvane"
+        "step2_b",
+        "step2_c",
+        "step2_answer"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 1
+      "given": [
+        "veil_sworn_to(comet_halvane, marie_curie)"
+      ]
     },
     {
-      "find": "orsk_nebula discovered_in_country ?",
-      "candidates": [
-        "italy",
-        "germany",
-        "russia"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "q": 2,
+      "find": "electron : ?",
+      "choices": {
+        "mt_required": "veil_sworn_to value marie_curie",
+        "mt_excluded": "not (veil_sworn_to value marie_curie)"
+      }
     },
     {
-      "find": "germany discovery_country_of ?",
-      "candidates": [
-        "electron",
-        "orsk_nebula",
-        "neutron"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 3
+      "q": 3,
+      "find": "neutron : ?",
+      "choices": {
+        "mt_required": "veil_sworn_to value mt4_alias",
+        "mt_excluded": "not (veil_sworn_to value mt4_alias)"
+      }
     }
   ],
-  "notes": "Expansion (§3h). Two made-up discoveries, each veil-sworn to a real scientist."
+  "notes": "Expansion (§3h). Q1 and Q2 use question-local facts. Q2 follows the Q1 result through an additional stored fact. Q3 and Q4 test exclusion. Use present-day borders for both birthplace and discovery.",
+  "distinct": [
+    "comet_halvane",
+    "marie_curie",
+    "poland",
+    "sweden",
+    "japan",
+    "electron",
+    "neptune",
+    "orsk_nebula",
+    "william_herschel",
+    "germany",
+    "italy",
+    "russia",
+    "neutron",
+    "mt_required",
+    "mt_excluded",
+    "step2_answer",
+    "step2_b",
+    "step2_c"
+  ],
+  "relations": {
+    "via_national_capital": []
+  }
 }

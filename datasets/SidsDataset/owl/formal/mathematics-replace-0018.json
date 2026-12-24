@@ -10,7 +10,15 @@
     "w": "Andrew Wiles",
     "co": "John Coates",
     "uk": "United Kingdom",
-    "au": "Australia"
+    "au": "Australia",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt3x": "Q3 problem",
+    "mt3y": "Q3 mathematician",
+    "mt3z": "Q3 doctoral supervisor",
+    "mt4x": "Q4 problem",
+    "mt4y": "Q4 mathematician",
+    "mt4z": "Q4 doctoral supervisor"
   },
   "original": [
     "not solved_by(basel_problem, johann_bernoulli)"
@@ -27,7 +35,8 @@
     "e": "solved_by(flt, w)",
     "f": "taught_by(w, co)",
     "g": "birth_nation(w, uk)",
-    "h": "birth_nation(co, au)"
+    "h": "birth_nation(co, au)",
+    "mt4_bridge": "UnsolvedUntil1990 ⊑ not (solved_by value mt4z)"
   },
   "firm": [
     "compatible_rule",
@@ -38,7 +47,8 @@
     "e",
     "f",
     "g",
-    "h"
+    "h",
+    "mt4_bridge"
   ],
   "gives_up": [],
   "bridge_refs": {
@@ -46,10 +56,8 @@
     "b": "Leonhard Euler was taught by Johann Bernoulli.",
     "c": "Leonhard Euler died in Saint Petersburg.",
     "d": "Johann Bernoulli died in Basel.",
-    "e": "Andrew Wiles solved Fermat’s Last Theorem.",
-    "f": "Andrew Wiles was taught by his doctoral supervisor John Coates.",
-    "g": "Andrew Wiles was born in the United Kingdom.",
-    "h": "John Coates was born in Australia."
+    "q2.given.0": "A mathematician’s doctoral supervisor never solved a particular problem.",
+    "mt4_bridge": "Someone who died in 1980 could not solve a problem that remained unsolved until 1990."
   },
   "queries": [
     {
@@ -72,21 +80,33 @@
     },
     {
       "q": 2,
-      "find": "flt solved_by ?",
-      "candidates": [
-        "w",
-        "co"
+      "given": [
+        "taught_by(mt3y, mt3z)",
+        "not solved_by(mt3x, mt3z)"
       ],
-      "answer_set": true
+      "find": "mt3x : ?",
+      "choices": {
+        "mt_required": "solved_by value mt3y",
+        "mt_excluded": "not (solved_by value mt3y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     },
     {
       "q": 3,
-      "find": "flt solved_by/birth_nation ?",
-      "candidates": [
-        "uk",
-        "au"
+      "given": [
+        "taught_by(mt4y, mt4z)",
+        "mt4x : UnsolvedUntil1990"
       ],
-      "answer_set": true
+      "find": "mt4x : ?",
+      "choices": {
+        "mt_required": "solved_by value mt4y",
+        "mt_excluded": "not (solved_by value mt4y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     }
   ],
   "functional": {
@@ -97,5 +117,5 @@
     "death_city_name": [],
     "birth_nation": []
   },
-  "notes": "The two cases use university mentorship and doctoral supervision respectively. Birth cohorts restrict the outputs without naming the solvers. The second case replaces the repeated Euler path."
+  "notes": "Q1–Q2 use forward inference. Use Euler’s university mentor for the Basel problem and apply the birth-year restriction. The two hypothetical cases below use doctoral supervision. Q3–Q4 use independent hypothetical cases for modus tollens. Keep the observations fixed across revision. Q4 also requires this premise: Someone who died in 1980 could not solve a problem that remained unsolved until 1990."
 }

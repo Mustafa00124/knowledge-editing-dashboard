@@ -1,40 +1,103 @@
 {
  "id": "finance-insert-0020",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "The examples are given in the forward questions. Q1 applies the subproperty directly. Q2 uses a separate assertion in the question and a stored fact about the resulting endpoint. Q3 and Q4 test exclusion.",
  "entities": {
   "oren_blake": "Oren Blake",
   "fennick_bank": "Fennick Bank",
   "mirelle_hartsock": "Mirelle Hartsock",
-  "brinmarl_bank": "Brinmarl Bank"
+  "brinmarl_bank": "Brinmarl Bank",
+  "mt_required": "Required",
+  "mt_excluded": "Ruled out",
+  "einstein": "Einstein",
+  "apple": "Apple",
+  "marie_curie": "Marie Curie",
+  "microsoft": "Microsoft",
+  "step2_case": "Ina Falverick",
+  "step2_answer": "Washington",
+  "step2_b": "California",
+  "step2_c": "Texas",
+  "parallel_case": "Arlen Velmoor"
  },
  "original": [],
  "edit": [
-  "ledger_reeve_of ⊑ works_for",
-  "ledger_reeve_of(oren_blake, fennick_bank)",
-  "ledger_reeve_of(mirelle_hartsock, brinmarl_bank)"
+  "ledger_reeve_of ⊑ works_for"
  ],
- "background": {},
- "firm": [],
+ "background": {
+  "mt3_negative": "not works_for(einstein, apple)",
+  "mt4_negative": "marie_curie : Mt4Condition",
+  "mt4_extra": "Mt4Condition ⊑ not (works_for value microsoft)",
+  "step2_link": "via_hq_state(microsoft, step2_answer)"
+ },
+ "firm": [
+  "mt3_negative",
+  "mt4_negative",
+  "mt4_extra",
+  "step2_link"
+ ],
  "queries": [
   {
    "ask": "works_for(oren_blake, fennick_bank)",
    "mode": "follows",
-   "q": 0
+   "q": 0,
+   "given": [
+    "ledger_reeve_of(oren_blake, fennick_bank)",
+    "ledger_reeve_of(mirelle_hartsock, brinmarl_bank)"
+   ]
   },
   {
-   "ask": "employs(fennick_bank, oren_blake)",
-   "mode": "follows",
-   "q": 1
+   "q": 1,
+   "find": "step2_case : works_for some (via_hq_state value ?)",
+   "candidates": [
+    "step2_answer",
+    "step2_b",
+    "step2_c"
+   ],
+   "given": [
+    "ledger_reeve_of(step2_case, microsoft)",
+    "ledger_reeve_of(parallel_case, apple)"
+   ]
   },
   {
-   "ask": "works_for(mirelle_hartsock, brinmarl_bank)",
-   "mode": "follows",
-   "q": 2
+   "q": 2,
+   "find": "einstein : ?",
+   "choices": {
+    "mt_required": "ledger_reeve_of value apple",
+    "mt_excluded": "not (ledger_reeve_of value apple)"
+   }
   },
   {
-   "ask": "employs(brinmarl_bank, mirelle_hartsock)",
-   "mode": "follows",
-   "q": 3
+   "q": 3,
+   "find": "marie_curie : ?",
+   "choices": {
+    "mt_required": "ledger_reeve_of value microsoft",
+    "mt_excluded": "not (ledger_reeve_of value microsoft)"
+   }
   }
- ]
+ ],
+ "bridge_refs": {
+  "mt3_negative": "Albert Einstein never worked for Apple Inc.",
+  "mt4_negative": "Marie Curie died in 1934.",
+  "mt4_extra": "Microsoft was founded in 1975.",
+  "step2_link": "Microsoft is headquartered in Washington state."
+ },
+ "distinct": [
+  "oren_blake",
+  "fennick_bank",
+  "mirelle_hartsock",
+  "brinmarl_bank",
+  "mt_required",
+  "mt_excluded",
+  "einstein",
+  "apple",
+  "marie_curie",
+  "microsoft",
+  "step2_case",
+  "step2_answer",
+  "step2_b",
+  "step2_c",
+  "parallel_case"
+ ],
+ "relations": {
+  "via_hq_state": []
+ }
 }

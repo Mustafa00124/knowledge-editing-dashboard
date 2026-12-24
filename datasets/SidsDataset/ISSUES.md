@@ -8,10 +8,12 @@ Keep this list for outstanding work. Record the scope, status, remaining action 
 
 | Scope | Status | Remaining work and completion check |
 |---|---|---|
-| Main RBox expansion, 60 records | Open | Redesign repetitive follow-ups. In 59 records neither follow-up adds an unstated background fact. Check that each intended rule and extra reasoning step is necessary. |
-| Main RBox expansion, modalities | Open | All 240 derived yes/no prompts currently expect yes. Add opposing variants and assess the 114 questions without open forms. Recount formats and polarity after rewriting. |
-| Main RBox expansion, leakage and ambiguity | Open | Review context, locality and multiple answers. Start with Biology 0017 (context answers the near question) and People 0019 (spouse scope). Verify gold across formats. |
-| Main RBox formal checks | Pending verification | Reconcile the 52 partial expansion proof matches and rerun stale checks on the final records. Distinguish annotation gaps from failed entailments. |
+| Main RBox revision choices | Open | Render the 46 missing option lists and balance cardinality on 88 list questions. Check prompts as delivered to the model. |
+| Main RBox prompt and key fixes | Open | Resolve the geography 0017 disjunction, functional and paraphrase scope, chemistry discovery scope and technology preservation cue. See [item flags](reviews/CODEX_FLAGS.md) and rerun affected checks. |
+| Main RBox expansion, 60 records | Pending model audit | [One rule per edit](reviews/RBOX_COMPARISON.md), case assertions supplied per question. Rerun model audits before interpreting scores. Separate contextual, mixed and memory-only premises. Check for matching shortcuts and the inverse shortcut in geography 0016. |
+| Main RBox expansion, modalities | Pending model audit | All 240 reasoning items have open, choice and binary formats. Check pre-edit guesses by format. Direct and translated binary probes are affirmative and exclusion probes share a target. |
+| Main RBox expansion, preservation | Open | The geography 0015 piano control shares its answer with a few-shot example. Exclude that control in the few-shot condition until the example or question changes. |
+| Main RBox formal checks | Pending verification | All 480 pre-edit and 480 post-edit reasoning checks pass across both operations, including two world-dependent items. Refresh the separate proof matching report before interpreting its annotations. The legacy record validator rejects the revision field before checking expanded RBox metadata. |
 | Mathematics revision 0012 | Partial | Q3 and Q4 now use parity and a triangle bound in `.claude/worktrees/tbox-quantified` on branch `merge-quantified-tbox`. Local checks passed. Integrate the pending changes and verify the record, review and proof reports on main. |
 
 ## Evaluation and maintenance

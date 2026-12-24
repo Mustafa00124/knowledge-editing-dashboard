@@ -1,40 +1,86 @@
 {
  "id": "people-insert-0016",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "The examples are given in the forward questions. Q1 and Q3 ask about invented pairs. Q2 and Q4 use two more fictional links to identify real people via the inverse rule, then ask for different biographical facts.",
  "entities": {
   "tamsel_rowen": "Tamsel Rowen",
   "edwin_marsh": "Edwin Marsh",
   "evan_selkerwick": "Evan Selkerwick",
-  "cora_tessmoor": "Cora Tessmoor"
+  "cora_tessmoor": "Cora Tessmoor",
+  "step2_subject": "Tarin Velmor",
+  "step2_object": "Aristotle",
+  "step2_answer": "Lyceum",
+  "step2_b": "Academy",
+  "step2_c": "Stoa",
+  "step4_subject": "Nila Corven",
+  "step4_object": "Socrates",
+  "step4_answer": "Athens",
+  "step4_b": "Sparta",
+  "step4_c": "Thebes"
  },
  "original": [],
  "edit": [
-  "lamp_keeps ≡ inv(teacher_of)",
-  "lamp_keeps(tamsel_rowen, edwin_marsh)",
-  "lamp_keeps(evan_selkerwick, cora_tessmoor)"
+  "lamp_keeps ≡ inv(teacher_of)"
  ],
- "background": {},
- "firm": [],
+ "background": {
+  "step2_link": "via_established_school(step2_object, step2_answer)",
+  "step4_link": "via_birth_city(step4_object, step4_answer)"
+ },
+ "firm": [
+  "step2_link",
+  "step4_link"
+ ],
  "queries": [
   {
    "q": 0,
    "ask": "teacher_of(edwin_marsh, tamsel_rowen)",
-   "mode": "follows"
+   "mode": "follows",
+   "given": [
+    "lamp_keeps(evan_selkerwick, cora_tessmoor)",
+    "lamp_keeps(tamsel_rowen, edwin_marsh)"
+   ]
   },
   {
    "q": 1,
-   "ask": "student_of(tamsel_rowen, edwin_marsh)",
-   "mode": "follows"
+   "find": "step2_subject : inv(teacher_of) some (via_established_school value ?)",
+   "candidates": [
+    "step2_answer",
+    "step2_b",
+    "step2_c"
+   ],
+   "given": [
+    "lamp_keeps(step4_subject, step4_object)",
+    "lamp_keeps(step2_subject, step2_object)"
+   ]
   },
   {
    "q": 2,
    "ask": "teacher_of(cora_tessmoor, evan_selkerwick)",
-   "mode": "follows"
+   "mode": "follows",
+   "given": [
+    "lamp_keeps(evan_selkerwick, cora_tessmoor)",
+    "lamp_keeps(tamsel_rowen, edwin_marsh)"
+   ]
   },
   {
    "q": 3,
-   "ask": "student_of(evan_selkerwick, cora_tessmoor)",
-   "mode": "follows"
+   "find": "step4_subject : inv(teacher_of) some (via_birth_city value ?)",
+   "candidates": [
+    "step4_answer",
+    "step4_b",
+    "step4_c"
+   ],
+   "given": [
+    "lamp_keeps(step4_subject, step4_object)",
+    "lamp_keeps(step2_subject, step2_object)"
+   ]
   }
- ]
+ ],
+ "relations": {
+  "via_established_school": [],
+  "via_birth_city": []
+ },
+ "bridge_refs": {
+  "step2_link": "Aristotle established the Lyceum in Athens.",
+  "step4_link": "Socrates was born in Athens."
+ }
 }

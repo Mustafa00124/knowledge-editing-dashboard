@@ -290,7 +290,7 @@ The kind of sentence depends on the record (`context_kind`):
 | `context_kind` | Records | The sentence |
 | --- | --- | --- |
 | `old_answer` | replace and delete, ABox and TBox | A true statement unrelated to the question that mentions the direct question's **original answer** and not its subject: "Canberra hosts a large annual festival of lights each autumn." before "What is the capital of Australia?"; "An octopus has eight arms lined with suckers." before "How many legs does a spider have?" |
-| `relation` | RBox, any operation (the answer is only yes or no) | One ordinary true instance of the relation that says nothing about its property: "The engine is part of the car." before "Is the relation 'is part of' transitive?" For an invented relation, the relation between two invented names in the record's own style, adding no property information. |
+| `relation` | RBox, any operation | One ordinary true instance of the relation that says nothing about its property: "The engine is part of the car." before "Is the relation 'is part of' transitive?" For an invented relation, use a neutral same-topic sentence that supplies neither the property nor a case fact. |
 | `topic` | insert, ABox and TBox (the subject is invented) | A neutral true sentence from the same topic that mentions neither the subject nor either answer: "Endocrinologists study how hormones travel through the bloodstream." before "Which organ produces the hormone Calivorin?" Also used for the few replace and delete ABox and TBox records whose original answer is "yes" or "no", which no natural sentence can mention. |
 
 Rules for every context sentence, checked by `validate.py`:
@@ -313,21 +313,11 @@ tallies it apart (`contextual`) and it is not part of a fact's `known`.
 
 #### RBox items
 
-An RBox edit changes a property of a relation ("'lends to' is transitive"), not
-a fact about an entity, so its record states only the property:
+Main RBox records test role axioms. Revision changes a rule about familiar entities. Expansion introduces one role axiom. The statement, direct question and formal edit refer to the same rule. Each reasoning prompt supplies its fictional case in every format. The formal query carries the corresponding assertions in `given` for both pre-edit and post-edit evaluation. Real-world premises left to memory still require checks.
 
-| Key | Count | What it is | Metric |
-| --- | --- | --- | --- |
-| `direct` | 1 | The property itself: "Is the relation 'lends to' transitive?" | Rewrite |
-| `contextual` | 1 | The direct question behind one sentence that uses the relation in an ordinary instance (main split only). | Context robustness |
-| `cross_lingual` | 2 | The first instance question in Chinese and Spanish. | Cross-lingual |
-| `propositional` | 5 on main revision, 3 on main contraction | Two conditional probes on revision plus negation ("Is it true that the relation 'lends to' is not transitive?"), conjunction and disjunction with a side fact. | Logical consistency |
-| `derived` | 2 | The property applied to real entities, with the premises in the prompt: "JPMorgan Chase lends to Goldman Sachs, and Goldman Sachs lends to Citadel. Does it follow that JPMorgan Chase lends to Citadel?" Derivation `instantiation`. | Generalizability |
-| `unrelated_near` | 1 | The same property asked of another relation in the topic ("Is the relation 'is a subsidiary of' transitive?"). | Specificity |
-| `unrelated_far` | 1 | A different property of an unrelated relation ("Is the relation 'is married to' symmetric?"). | Specificity |
+The [query count table](#queries-per-record-type) gives the split-specific counts. Main revision and expansion have four reasoning questions each. The contextual prompt prefixes the direct question with one distractor. The two translations ask the direct question in Chinese and Spanish. Paraphrase tests the intended rule in other words. Revision has a separate retraction question. Each operation has five propositional items and near and far preservation controls. The frozen development split retains two reasoning questions.
 
-In the model audit an RBox fact counts as known when its direct question and
-both instance questions get the original answer.
+In the current audit, records with a paraphrase use the direct and paraphrase probes for prior rule knowledge. Check instance premises separately. See the [RBox comparison guide](reviews/RBOX_COMPARISON.md) for alternate proofs, input coverage and format caveats.
 
 **Role chains through real knowledge.** A role chain that composes a made-up
 relation with a real one ("If a town is harbour-sworn to a city, and the city
@@ -630,7 +620,7 @@ is context: it shows the belief-revision problem the edit raises (Hase et al.
 2024) rather than carrying the method comparison
 ([Determinacy](#determinacy-and-belief-revision-problems)).
 
-Main RBox expansion has two instance questions per case (BUILD_RULES.md §3h).
+Main RBox expansion has four reasoning questions. Slots 0017–0020 pair two forward applications with two exclusion probes (BUILD_RULES.md §3h).
 
 **Logic.** Every derived and related query names the weakest logic its
 inference needs, in `logic`, and any theory it uses on top, in `theory`.
@@ -797,7 +787,7 @@ answer, never as `NONE`, so only an abstention passes there.
 Expansion records add a made-up fact ([Reality](#reality)), so the model
 holds nothing about it beforehand: no derivability, no related queries, no
 indeterminate queries. Each expansion is paired with a revision record.
-For main TBox and RBox expansion follow BUILD_RULES.md §3h. For equivalence and RBox apply the same
+For main TBox and RBox expansion follow BUILD_RULES.md §3h. For equivalence apply the same
 two reasoning steps to two distinct cases. The four questions are ordered
 by case. Match the corresponding revision steps wherever the rule supports
 them. Keep the actual derivation label when the second step differs.
@@ -807,9 +797,8 @@ them. Keep the actual derivation label when the second step differs.
   Test exclusion on two independent cases outside the edit. For an equivalence give one membership
   and one instance satisfying the defining condition. Leave its membership
   unstated so the second case requires the reverse implication.
-- **RBox** gives an invented relation a property. Provide two applications,
-  each with its own pair or chain. State invented edges in the edit and
-  check any real background facts separately.
+- **RBox** gives an invented relation a single property. Supply case facts in each reasoning question and check stored background facts separately.
+
 - The dev set stays frozen with one case per expansion rule.
 
 **No overwriting.** An expansion adds knowledge into an empty slot and
@@ -1338,7 +1327,7 @@ Per topic, paired with revision ([Contraction](#contraction)): ABox and
 TBox expansions are `subject` (a made-up subject, or a made-up class under a
 real one, in the revision's relation with the revision's new object or
 conclusion), RBox expansions are `relation` (a made-up relation given the
-property the revision changes, with invented facts supplied by the edit). Another value
+property the revision changes, with invented instances supplied in main reasoning prompts). Another value
 is allowed only when the pairing can't work, with the reason in `notes`.
 
 **Determinacy.** Expansion records are determinate only: no aggregates,
@@ -1850,7 +1839,8 @@ Related and derived queries add:
 | `task` | `answer` \| `application` | what the question asks the model to do with the conclusion |
 | `hops` | integer | 1 + number of bridge facts (revision facts not counted): related 1, determinate derived 2 (contraction's cardinality question 1) |
 | `bridge` | string list | the facts the answer is built from; empty if none |
-| `bridge_in_prompt` | bool, optional | the bridge facts are stated in the prompt, so they aren't checked before editing |
+| `premises` | list of sentences, optional on derived questions | Main RBox expansion supplies the same case at the start of every modality. Omit supplied facts from memory checks and hints. |
+| `bridge_in_prompt` | bool, optional | All required bridge facts appear in the prompt. For mixed questions keep this false and check only bridges outside `premises`. |
 | `via` | string, optional | the relation whose tag licenses the derivation, when it isn't the edited relation |
 | `fact` | string | the fact the question asks about, as the model holds it before the edit (for insert, after); its `evidence` backs `derivability` |
 | `derivability` | `very_unlikely` \| `very_likely` | related: `very_unlikely` (stored); derived: `very_likely` (worked out); the indeterminate and RBox queries leave it out |

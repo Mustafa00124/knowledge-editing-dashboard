@@ -1236,7 +1236,7 @@ def check_supporting_evidence(recs):
     for r in recs:
         ev = r.get('evidence') or {}
         facts = [('bridge', b) for q in r['queries'].get('derived', []) if not q.get('bridge_in_prompt')
-                 for b in q.get('bridge') or [] if not supplied_bridge(r, b)]
+                 for b in q.get('bridge') or [] if b not in (q.get('premises') or []) and not supplied_bridge(r, b)]
         facts += [('revision fact', b) for q in r['queries'].get('derived', []) if not q.get('revision_in_prompt')
                   for b in q.get('revision_facts') or []]
         facts += [('side fact', p['side_fact']) for p in r['queries'].get('propositional') or [] if p.get('side_fact')]

@@ -12,7 +12,15 @@
     "kr": "South Korea",
     "us": "United States",
     "chips": "Owners of Lay’s and Pringles in 2022",
-    "washers": "Makers of Galaxy phones and Maytag washers in 2022"
+    "washers": "Makers of Galaxy phones and Maytag washers in 2022",
+    "mt_required": "Required",
+    "mt_excluded": "Ruled out",
+    "mt3x": "Q3 first company",
+    "mt3y": "Q3 second company",
+    "mt3z": "Q3 third company",
+    "mt4x": "Q4 retailer",
+    "mt4y": "Q4 wholesaler",
+    "mt4z": "Q4 manufacturer"
   },
   "original": [
     "not competes_with(coca_cola, kelloggs)"
@@ -37,7 +45,8 @@
       "in_group(whirlpool, washers)"
     ],
     "sk": "hq_country(samsung, kr)",
-    "wu": "hq_country(whirlpool, us)"
+    "wu": "hq_country(whirlpool, us)",
+    "mt4_bridge": "HasNoCompetitorHeadquarteredInJapan ⊑ not (competes_with value mt4z)"
   },
   "firm": [
     "cp",
@@ -49,7 +58,8 @@
     "sw",
     "washers",
     "sk",
-    "wu"
+    "wu",
+    "mt4_bridge"
   ],
   "gives_up": [
     "awneg"
@@ -60,11 +70,8 @@
     "chips": "PepsiCo and Kellogg Company owned Lay’s and Pringles respectively in 2022.",
     "pn": "PepsiCo was headquartered in New York State in 2022.",
     "km": "Kellogg Company was headquartered in Michigan in 2022.",
-    "as": "Apple competed with Samsung Electronics in smartphones in 2022.",
-    "sw": "Samsung Electronics competed with Whirlpool in appliances in 2022.",
-    "washers": "Samsung Electronics and Whirlpool made Galaxy phones and Maytag washers respectively in 2022.",
-    "sk": "Samsung Electronics was headquartered in South Korea in 2022.",
-    "wu": "Whirlpool Corporation was headquartered in the United States in 2022."
+    "q2.given.0": "In 2022, the second of three companies competed with the third. The first did not compete with the third.",
+    "mt4_bridge": "Osaka is in Japan."
   },
   "queries": [
     {
@@ -87,21 +94,33 @@
     },
     {
       "q": 2,
-      "find": "apple : competes_with some ({?} and in_group value washers)",
-      "candidates": [
-        "samsung",
-        "whirlpool"
+      "given": [
+        "competes_with(mt3y, mt3z)",
+        "not competes_with(mt3x, mt3z)"
       ],
-      "answer_set": true
+      "find": "mt3x : ?",
+      "choices": {
+        "mt_required": "competes_with value mt3y",
+        "mt_excluded": "not (competes_with value mt3y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     },
     {
       "q": 3,
-      "find": "apple : competes_with some (in_group value washers and hq_country value ?)",
-      "candidates": [
-        "kr",
-        "us"
+      "given": [
+        "competes_with(mt4y, mt4z)",
+        "mt4x : HasNoCompetitorHeadquarteredInJapan"
       ],
-      "answer_set": true
+      "find": "mt4x : ?",
+      "choices": {
+        "mt_required": "competes_with value mt4y",
+        "mt_excluded": "not (competes_with value mt4y)"
+      },
+      "none": [
+        "Undetermined"
+      ]
     }
   ],
   "functional": {
@@ -112,5 +131,5 @@
     "hq_state": [],
     "hq_country": []
   },
-  "notes": "Use the 2022 parent companies and ordinary direct product-market competition. Brand ownership bounds each query independently of the rivalry links. Ignore general competition for consumer spending."
+  "notes": "Q1–Q2 use forward inference. Use the 2022 parent companies and ordinary direct product-market competition. Brand ownership bounds each query independently of the rivalry links. Ignore general competition for consumer spending. Q3–Q4 use independent hypothetical cases for modus tollens. Keep the observations fixed across revision. Q4 also requires this premise: Osaka is in Japan."
 }

@@ -1,40 +1,86 @@
 {
  "id": "biology-insert-0016",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
+ "notes": "The examples are given in the forward questions. Q1 and Q3 infer which vines the two moths feed on. Q2 and Q4 apply the same inverse rule to two beetles and then retrieve separate botanical facts.",
  "entities": {
   "calder_vine": "Calder Vine",
   "brevin_moth": "Brevin Moth",
   "brinmarl": "Brinmarl Vine",
-  "tessmoor": "Tessmoor Moth"
+  "tessmoor": "Tessmoor Moth",
+  "step2_subject": "Verlith beetle",
+  "step2_object": "Bamboo",
+  "step2_answer": "Poaceae",
+  "step2_b": "Fabaceae",
+  "step2_c": "Rosaceae",
+  "step4_subject": "Kandrel beetle",
+  "step4_object": "Eucalyptus",
+  "step4_answer": "Australia",
+  "step4_b": "Europe",
+  "step4_c": "Africa"
  },
  "original": [],
  "edit": [
-  "thalm_tends ≡ inv(feeds_on)",
-  "thalm_tends(calder_vine, brevin_moth)",
-  "thalm_tends(brinmarl, tessmoor)"
+  "thalm_tends ≡ inv(feeds_on)"
  ],
- "background": {},
- "firm": [],
+ "background": {
+  "step2_link": "via_plant_family(step2_object, step2_answer)",
+  "step4_link": "via_native_continent(step4_object, step4_answer)"
+ },
+ "firm": [
+  "step2_link",
+  "step4_link"
+ ],
  "queries": [
   {
    "ask": "feeds_on(brevin_moth, calder_vine)",
    "mode": "follows",
-   "q": 0
+   "q": 0,
+   "given": [
+    "thalm_tends(calder_vine, brevin_moth)",
+    "thalm_tends(brinmarl, tessmoor)"
+   ]
   },
   {
-   "ask": "food_of(calder_vine, brevin_moth)",
-   "mode": "follows",
-   "q": 1
+   "q": 1,
+   "find": "step2_subject : feeds_on some (via_plant_family value ?)",
+   "candidates": [
+    "step2_answer",
+    "step2_b",
+    "step2_c"
+   ],
+   "given": [
+    "thalm_tends(step2_object, step2_subject)",
+    "thalm_tends(step4_object, step4_subject)"
+   ]
   },
   {
    "ask": "feeds_on(tessmoor, brinmarl)",
    "mode": "follows",
-   "q": 2
+   "q": 2,
+   "given": [
+    "thalm_tends(calder_vine, brevin_moth)",
+    "thalm_tends(brinmarl, tessmoor)"
+   ]
   },
   {
-   "ask": "food_of(brinmarl, tessmoor)",
-   "mode": "follows",
-   "q": 3
+   "q": 3,
+   "find": "step4_subject : feeds_on some (via_native_continent value ?)",
+   "candidates": [
+    "step4_b",
+    "step4_c",
+    "step4_answer"
+   ],
+   "given": [
+    "thalm_tends(step2_object, step2_subject)",
+    "thalm_tends(step4_object, step4_subject)"
+   ]
   }
- ]
+ ],
+ "relations": {
+  "via_plant_family": [],
+  "via_native_continent": []
+ },
+ "bridge_refs": {
+  "step2_link": "Bamboo belongs to the grass family.",
+  "step4_link": "Most species of eucalyptus are native to Australia."
+ }
 }
