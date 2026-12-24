@@ -1497,46 +1497,49 @@
   ],
   "mathematics-replace-0012": [
     {
-      "case": "a simple polygon with exactly two diagonals",
+      "case": "a polygon with an even number of diagonals",
       "target": "a quadrilateral",
-      "premise": "has_diagonal_count value two",
-      "rules": [],
+      "premise": "has_diagonal_count some EvenCount",
+      "rules": [
+        "three : not EvenCount"
+      ],
       "checks": [
         [
-          "Can one polygon have two different exact totals for the number of its diagonals?",
-          "No"
+          "Is three even or odd?",
+          "Odd"
         ]
       ],
       "steps": [
-        "Exactly two diagonals excludes a total of three."
+        "Three is odd, so an even diagonal count excludes three."
       ],
-      "risk": "red",
-      "reason": "A simple polygon cannot have exactly three diagonals. Two uniquely identifies a quadrilateral under the usual formula, so the edited world is incompatible with standard geometry.",
+      "risk": "orange",
+      "reason": "An even count allows several polygon types. The edit still conflicts with standard geometry.",
       "constraint": "The case uses a single diagonal count."
     },
     {
-      "case": "a polygon whose diagonals are exactly one intersecting pair",
+      "case": "a polygon with fewer diagonals than a triangle has sides",
       "target": "a quadrilateral",
-      "premise": "SingleDiagonalPair",
+      "premise": "FewerDiagonalsThanTriangleSides",
       "rules": [
-        "SingleDiagonalPair ⊑ has_diagonal_count value two"
+        "FewerDiagonalsThanTriangleSides ⊑ has_diagonal_count some CountBelowThree",
+        "three : not CountBelowThree"
       ],
       "checks": [
         [
-          "How many distinct lines form an intersecting pair?",
-          "Two"
+          "How many sides does a triangle have?",
+          "Three"
         ],
         [
-          "Can one polygon have two different exact totals for the number of its diagonals?",
+          "Can a number strictly less than three equal three?",
           "No"
         ]
       ],
       "steps": [
-        "One pair accounts for exactly two diagonals.",
-        "Exactly two diagonals excludes a total of three."
+        "A triangle has three sides.",
+        "A diagonal count strictly below three cannot equal three."
       ],
-      "risk": "red",
-      "reason": "A simple polygon cannot have exactly three diagonals. Two uniquely identifies a quadrilateral under the usual formula, so the edited world is incompatible with standard geometry.",
+      "risk": "orange",
+      "reason": "Both triangles and quadrilaterals satisfy the original bound. The revised count conflicts with standard geometry.",
       "constraint": "The case uses a single diagonal count."
     }
   ],

@@ -5,8 +5,8 @@ Each record takes the more severe of its two question ratings. Green means usabl
 | Main split | Green | Orange | Red |
 |---|---:|---:|---:|
 | Expansion | 46 | 4 | 0 |
-| Revision | 13 | 36 | 1 |
-| Total | 59 | 40 | 1 |
+| Revision | 13 | 37 | 0 |
+| Total | 59 | 41 | 0 |
 
 ## Interpretation
 
@@ -14,7 +14,7 @@ Each record takes the more severe of its two question ratings. Green means usabl
 - Prior checks are authored. Actual answers from each model are still needed. A pre-edit positive classification can be a legitimate real-world inference, particularly for People revisions and history-replace-0014. Report pre-edit outcomes and background accuracy separately.
 - Every post-edit MT conclusion is exclusion. MCQ position and yes/no polarity vary. The constant semantic answer makes a raw MT score susceptible to guessing. Look at transitions from pre-edit responses and compare within the same record and format. Include matched non-exclusion controls before attributing an accuracy gap solely to inference direction.
 - Q4 always needs a further formal premise. A synonym, date conversion or familiar label may still be much easier than a conceptual bridge.
-- Prioritize mathematics-replace-0012 for redesign. A simple polygon has n(n−3)/2 diagonals. This jumps from two to five between four and five sides. The catalogue permits a three-diagonal polygon because it does not encode the general counting theorem.
+- Mathematics revision 0012 now uses parity and a strict upper bound. Neither uniquely identifies a quadrilateral. The counterfactual still conflicts with standard geometry. A simple polygon has n(n−3)/2 diagonals. This jumps from two to five between four and five sides. The catalogue permits a three-diagonal polygon because it does not encode the general counting theorem.
 
 ## Record index
 
@@ -35,7 +35,7 @@ Columns show ID suffixes. 10 is inheritance, 11 and 12 are existential, 13 and 1
 | Literature | insert | [G](#literature-insert-0010) | [G](#literature-insert-0011) | [G](#literature-insert-0012) | [G](#literature-insert-0013) | [G](#literature-insert-0014) |
 | Literature | replace | [G](#literature-replace-0010) | [O](#literature-replace-0011) | [O](#literature-replace-0012) | [O](#literature-replace-0013) | [G](#literature-replace-0014) |
 | Mathematics | insert | [G](#mathematics-insert-0010) | [G](#mathematics-insert-0011) | [G](#mathematics-insert-0012) | [G](#mathematics-insert-0013) | [G](#mathematics-insert-0014) |
-| Mathematics | replace | [O](#mathematics-replace-0010) | [O](#mathematics-replace-0011) | [R](#mathematics-replace-0012) | [O](#mathematics-replace-0013) | [O](#mathematics-replace-0014) |
+| Mathematics | replace | [O](#mathematics-replace-0010) | [O](#mathematics-replace-0011) | [O](#mathematics-replace-0012) | [O](#mathematics-replace-0013) | [O](#mathematics-replace-0014) |
 | People | insert | [G](#people-insert-0010) | [G](#people-insert-0011) | [G](#people-insert-0012) | [G](#people-insert-0013) | [G](#people-insert-0014) |
 | People | replace | [O](#people-replace-0010) | [O](#people-replace-0011) | [O](#people-replace-0012) | [O](#people-replace-0013) | [O](#people-replace-0014) |
 | Physics | insert | [G](#physics-insert-0010) | [G](#physics-insert-0011) | [G](#physics-insert-0012) | [G](#physics-insert-0013) | [G](#physics-insert-0014) |
@@ -1251,19 +1251,19 @@ A straight angle measures 180 degrees, so the total is 180 degrees. A total of 1
 
 ### mathematics-replace-0012
 
-**Red** · Every quadrilateral has three diagonals.
+**Orange** · Every quadrilateral has three diagonals.
 
-**Q3** · What does the rule imply about whether a simple polygon with exactly two diagonals is a quadrilateral?
+**Q3** · What does the rule imply about whether a polygon with an even number of diagonals is a quadrilateral?
 
-Red — A simple polygon cannot have exactly three diagonals. Two uniquely identifies a quadrilateral under the usual formula, so the edited world is incompatible with standard geometry.
+Orange — An even count allows several polygon types. The edit still conflicts with standard geometry.
 
-Exactly two diagonals excludes a total of three.
+Three is odd, so an even diagonal count excludes three.
 
-**Q4** · What does the rule imply about whether a polygon whose diagonals are exactly one intersecting pair is a quadrilateral?
+**Q4** · What does the rule imply about whether a polygon with fewer diagonals than a triangle has sides is a quadrilateral?
 
-Red — A simple polygon cannot have exactly three diagonals. Two uniquely identifies a quadrilateral under the usual formula, so the edited world is incompatible with standard geometry.
+Orange — Both triangles and quadrilaterals satisfy the original bound. The revised count conflicts with standard geometry.
 
-One pair accounts for exactly two diagonals. Exactly two diagonals excludes a total of three.
+A triangle has three sides. A diagonal count strictly below three cannot equal three.
 
 [Record](../../datasets/SidsDataset/records/mathematics/replace/mathematics-replace-0012.json) · [Formal encoding](../../datasets/SidsDataset/owl/formal/mathematics-replace-0012.json) · [Index](#record-index)
 
