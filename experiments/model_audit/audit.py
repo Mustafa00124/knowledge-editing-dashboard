@@ -244,6 +244,35 @@ def query_rows(records, variants=False):
     return rows
 
 
+def expansion_baselines(records, variants=False):
+    """Ask skipped expansion prompts without showing the edit or inventing a gold.
+    Only separately checked background facts may be supplied as extra context.
+    Keep these observations outside the prior-knowledge judge and summaries.
+    """
+    rows = []
+    for rec in records:
+        if rec["edit_operation"] != "insert":
+            continue
+        checked = {c["fact"] for c in rec.get("checks", [])}
+        for key, kind, lang, q in AQ.all_queries(rec, variants=variants):
+            if AQ.expected(rec, kind, q)[0] is not None:
+                continue
+            row = dict(record_id=rec["id"], topic=rec["topic"], box=rec["box"],
+                       edit_operation="insert", query_type=kind, language=lang,
+                       query_key=key, prompt=q["prompt"], format=AQ.question_format(kind, q),
+                       level="plain", judged=False, score=None, target=q.get("new_answer"))
+            rows.append(row)
+            if kind not in ("derived", "related"):
+                continue
+            facts = list(dict.fromkeys(f for f in SID.unstated_facts(q, rec)
+                                       if f in checked))
+            facts = AQ._without(facts, q["prompt"])
+            if facts:
+                rows.append(dict(row, level="bridge", base_key=key, query_key=key+"+bridge",
+                                 context_facts=facts, prompt=AQ.hint_prompt(facts, q["prompt"])))
+    return rows
+
+
 def in_context_rows(records, variants=False):
     """The in-context premise check (audit_queries.in_context_queries): the
     same question with the facts it rests on given first. Scored like an
@@ -789,6 +818,8 @@ def main():
     p.add_argument("--variants", type=int, default=0, choices=(0, 1),
                    help="1: also ask every question's modality variants (choice, yes/no), each with the same "
                         "hint levels as its question; 0: the questions in their own modality only")
+    p.add_argument("--expansion_baselines", action="store_true",
+                   help="Collect unscored expansion responses in expansion_baselines.jsonl")
     p.add_argument("--retry_unclear", action="store_true",
                    help="retry unclear verdicts on saved answers using the matching unsuffixed audit")
     p.add_argument("--only_types", default="",
@@ -847,6 +878,12 @@ def main():
         checks = [c for c in checks if c["query_type"] == "check_relation" or (c["record_id"], c.get("fact")) in needed]
         context = [c for c in context if c["base_key"].split("[")[0] in keep]
     rows += checks + context
+    observations = expansion_baselines(records, bool(args.variants)) if args.expansion_baselines else []
+    if args.only_types:
+        observations = [r for r in observations if r["query_type"] in keep]
+    if observations:
+        print(f"{len(observations)} additional unscored expansion prompts", flush=True)
+    generation_rows = rows + observations
     print(f"{len(records)} records, {len(rows) - len(checks) - len(context)} queries (locality included), "
           f"{len(checks)} checks, {len(context)} in-context questions", flush=True)
 
@@ -854,18 +891,22 @@ def main():
     # A model whose authors advise against worked examples (models.json "chat_shots") gets that many.
     if REGISTRY.get(args.model, {}).get("chat_shots") is not None and args.chat_shots == CHAT_SHOTS:
         args.chat_shots = REGISTRY[args.model]["chat_shots"]
-    responses, thoughts = generate_all(args.model, [r["prompt"] for r in rows], args.batch_size, args.max_new_tokens,
+    responses, thoughts = generate_all(args.model, [r["prompt"] for r in generation_rows], args.batch_size, args.max_new_tokens,
                                        timings, instruction, args.chat_shots, args.think_budget, args.backend)
-    for r, resp in zip(rows, responses, strict=True):
+    for r, resp in zip(generation_rows, responses, strict=True):
         r["response"] = resp
     if thoughts:
         # The reasoning itself goes to reasoning.jsonl.gz (one line per row, same order); rows keep its length.
         import gzip
         with gzip.open(os.path.join(out_dir, "reasoning.jsonl.gz"), "wt") as f:
-            for r, t in zip(rows, thoughts, strict=True):
+            for r, t in zip(generation_rows, thoughts, strict=True):
                 r["reasoning_chars"], r["think_forced"] = len(t["reasoning"]), t["forced"]
                 f.write(json.dumps({"record_id": r.get("record_id"), "query_key": r.get("query_key"),
                                     "query_type": r.get("query_type"), **t}, ensure_ascii=False) + "\n")
+    if observations:
+        with open(os.path.join(out_dir, "expansion_baselines.jsonl"), "w") as f:
+            for r in observations:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
     print(f"generated: {timings}", flush=True)
 
     began = time.time()
@@ -904,6 +945,8 @@ def main():
                                     and not is_contextual(r) for r in rows),
                "queries_judged": sum(not is_check(r) and not is_locality(r) and not is_in_context(r)
                                      and not is_contextual(r) for r in todo),
+               "expansion_baselines": len(observations),
+               "expansion_plain": sum(r["level"] == "plain" for r in observations),
                "contextual_asked": sum(map(is_contextual, rows)),
                "in_context_asked": sum(map(is_in_context, rows)),
                "locality_asked": sum(map(is_locality, rows)), "checks_asked": sum(map(is_check, rows)), "timings": timings, **summarise(rows, records),

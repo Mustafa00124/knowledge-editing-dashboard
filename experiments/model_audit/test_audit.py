@@ -704,5 +704,25 @@ class ArgumentTests(unittest.TestCase):
         self.assertTrue(all(o["value"] in audit.INSTRUCTIONS for o in fields["instruction"]["options"]))
 
 
+class ExpansionBaselineTests(unittest.TestCase):
+    def test_observe_all_modalities_and_use_only_known_background_as_context(self):
+        rec = _revamp(edit_operation="insert", reality="fictional",
+            edit={"statement": "Pip lives in Paris."},
+            checks=[{"fact": "Paris is in France."}],
+            queries={"derived": [{"prompt": "Where does Pip live?",
+                "new_answer": "France", "bridge": ["Pip lives in Paris.", "Paris is in France."],
+                "variants": [{"format": "yes_no", "prompt": "Does Pip live in France?", "new_answer": "yes"}]}],
+                "unrelated_far": [{"prompt": "What is 2 + 2?", "reference": "4"}]})
+        rows = audit.expansion_baselines([rec], variants=True)
+        self.assertEqual(len(rows), 4)
+        self.assertEqual([q["query_key"] for q in audit.query_rows([rec], True)], ["unrelated_far[0]"])
+        for row in rows:
+            self.assertFalse(row["judged"])
+            self.assertNotIn(rec["edit"]["statement"], row["prompt"])
+            if row["level"] == "bridge":
+                self.assertEqual(row["context_facts"], ["Paris is in France."])
+        self.assertEqual(audit.expansion_baselines([_revamp()]), [])
+
+
 if __name__ == "__main__":
     unittest.main()
