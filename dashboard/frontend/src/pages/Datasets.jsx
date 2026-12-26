@@ -7,6 +7,7 @@ import TriviaQueries from '../components/dataset/TriviaQueries.jsx'
 import RecordCard from '../components/dataset/RecordCard.jsx'
 import DatasetSummary from '../components/dataset/DatasetSummary.jsx'
 import SidsDatasetBrowser from '../components/dataset/SidsDatasetBrowser.jsx'
+import Sid2Browser from '../components/dataset/Sid2Browser.jsx'
 import SidsDatasetInfoModal from '../components/dataset/SidsDatasetInfoModal.jsx'
 import BenchmarkInfoModal from '../components/dataset/BenchmarkInfoModal.jsx'
 import QueryFormatsModal from '../components/dataset/QueryFormatsModal.jsx'
@@ -25,7 +26,7 @@ const EDIT_TYPES = [
   ['Text/Behavior Modification', 'Text / Behavior'],
 ]
 
-// The page shows one of two things: Sid's Dataset, or every other benchmark
+// The page shows either Sid dataset or another benchmark
 // (ours under datasets/ and the literature survey's, docs/benchmark_survey),
 // picked by type bucket first. The choice is remembered across visits.
 const MODE_KEY = 'datasets.mode'
@@ -35,7 +36,10 @@ function bucketCount(benchmarks, id) {
 }
 
 export default function Datasets() {
-  const [mode, setModeState] = useState(() => (localStorage.getItem(MODE_KEY) === 'other' ? 'other' : 'sid'))
+  const [mode, setModeState] = useState(() => {
+    const saved = localStorage.getItem(MODE_KEY)
+    return ['sid2', 'other'].includes(saved) ? saved : 'sid'
+  })
   // /api/dataset-buckets: buckets plus every benchmark with its bucket, or null until loaded.
   const [catalog, setCatalog] = useState(null)
   const [catalogError, setCatalogError] = useState(null)
@@ -83,7 +87,7 @@ export default function Datasets() {
   // Derived, not stored: switching to a subset with no companion locality
   // file silently drops back to its edits rather than showing an empty list.
   const localityActive = showLocality && Boolean(subset?.localityFile)
-  const { data, loading, error, page, setPage, totalPages } = useDatasetPage(benchmark, missing ? null : subset, viewMode, pageSize, localityActive)
+  const { data, loading, error, page, setPage, totalPages } = useDatasetPage(benchmark, missing || mode === 'sid2' ? null : subset, viewMode, pageSize, localityActive)
 
   // A download started here makes its benchmark
   // browsable as soon as it finishes, without a reload.
@@ -114,7 +118,7 @@ export default function Datasets() {
     setModeState(value)
     localStorage.setItem(MODE_KEY, value)
     if (value === 'sid') chooseBenchmark('SidsDataset')
-    else if (picked?.curated && BENCHMARKS[picked.curated]) chooseBenchmark(picked.curated)
+    else if (value === 'other' && picked?.curated && BENCHMARKS[picked.curated]) chooseBenchmark(picked.curated)
   }
 
   function pick(item) {
@@ -144,6 +148,7 @@ export default function Datasets() {
       <div className="datasets-mode-row">
         <span className="sids-rv-seg" role="radiogroup" aria-label="Which datasets to show">
           {[['sid', "Sid's Dataset", 'Our own dataset'],
+            ['sid2', 'Sid 2 Dataset', 'Compare fact and rule edits on paired scenarios'],
             ['other', `Other datasets${catalog ? ` · ${bucketCount(catalog.benchmarks, 'all')}` : ''}`,
               'Every other benchmark: ours under datasets/ and the ones from the literature survey, by type']]
             .map(([key, label, title]) => (
@@ -243,6 +248,7 @@ export default function Datasets() {
         </div>
       )}
 
+      {mode === 'sid2' && <Sid2Browser />}
       {mode === 'sid' && !missing && <SidsDatasetBrowser />}
 
       {showBenchmark && !missing && !hasSubsets && benchmark !== 'SidsDataset' && (
