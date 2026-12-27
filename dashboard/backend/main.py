@@ -1651,6 +1651,19 @@ def get_main_answers(source: str = results_headlines.DEFAULT_SOURCE):
         raise HTTPException(404, f"no source {source}")
 
 
+@app.get("/api/results/main/reviewed")
+def get_reviewed_headlines():
+    """Fixed, reviewed main cohort. Build offline with scripts/main_headlines."""
+    path = config.MAIN_RESULTS_DIR / "run_experiment" / "reviewed_headlines.json"
+    try:
+        report = json.loads(path.read_bytes())
+    except FileNotFoundError:
+        raise HTTPException(404, "The reviewed report has not been built. See scripts/main_headlines/README.md.")
+    if report.get("schema") != 1:
+        raise HTTPException(409, "The reviewed report needs to be rebuilt.")
+    return _json(report)
+
+
 @app.get("/api/results/main/headlines")
 def get_main_headlines(source: str = results_headlines.DEFAULT_SOURCE, before: str = "not_edit"):
     """The Results page's Headlines: tabs of questions answered from the main runs

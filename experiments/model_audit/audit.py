@@ -485,7 +485,7 @@ def strip_specials(text, tok):
     return text
 
 
-def generate_thinking(lm, tok, model_key, prompts, batch_size, timings, instruction, shots, budget, engine=None):
+def generate_thinking(lm, tok, model_key, prompts, batch_size, timings, instruction, shots, budget, engine=None, long_answer_tokens=None):
     """Answers and reasoning of a thinking model (budget forcing: a model
     still reasoning after `budget` tokens has its reasoning closed and writes
     the answer in ANSWER_TOKENS more). With a vLLM `engine` (lm None) the same
@@ -537,13 +537,13 @@ def generate_thinking(lm, tok, model_key, prompts, batch_size, timings, instruct
             answers[i] = tail
     for start in range(0, len(forced), batch_size):
         idx = forced[start:start + batch_size]
-        outs, n = run([texts[i] + raw[i] + close for i in idx], ANSWER_TOKENS)
+        outs, n = run([texts[i] + raw[i] + close for i in idx], long_answer_tokens or ANSWER_TOKENS)
         new_tokens += n
         for i, o in zip(idx, outs):
             answers[i] = o
     for i, a in enumerate(answers):
         a = strip_specials(a or "", tok)
-        answers[i] = a.strip().split("\n\n", 1)[0].strip()
+        answers[i] = a.strip() if long_answer_tokens else a.strip().split("\n\n", 1)[0].strip()
     timings["generated_tokens"] = new_tokens
     timings["think_budget"] = budget
     timings["think_forced"] = len(forced)

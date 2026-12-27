@@ -242,6 +242,19 @@ def revamp_record(**kw):
 
 
 class RevampProbeTests(unittest.TestCase):
+    def test_all_formats_use_variant_questions_and_answers_for_hints(self):
+        rec = revamp_record()
+        rec['queries']['derived'][0]['variants'] = [
+            {'format': 'open', 'prompt': 'What kind of landform is Jenolan Caves?',
+             'new_answer': 'volcanic', 'original_answer': 'karst'}]
+        probes = M.record_probes(rec, formats=('all',))
+        variant = [p for p in probes if p[2] == 'derived[0]@open']
+        self.assertEqual({p[4] for p in variant}, {'bridge', 'rule', 'both'})
+        self.assertTrue(all(p[3].endswith('what kind of landform is Jenolan Caves?') for p in variant))
+        self.assertEqual(M._base_queries(rec)['derived[0]@open']['new_answer'], 'volcanic')
+        self.assertEqual([p for p in probes if '@' not in p[2]], M.record_probes(rec))
+
+
     def test_every_reasoning_question_is_asked_plain_and_hinted_at_each_level(self):
         probes = M.record_probes(revamp_record())
         by_key = {k: (kind, base, q, lv) for k, kind, base, q, lv in probes}

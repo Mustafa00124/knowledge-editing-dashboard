@@ -206,6 +206,24 @@ def edit_subject(rec, prompt):
 EDIT_FORMATS = ("open", "choice", "yes_no")
 
 
+# Where a variant paraphrases the designated subject, locate the corresponding
+# words in the question stem. Keep the original prompt and target untouched.
+_VARIANT_SPANS = {
+    ("biology-replace-0019", "choice"): "hosting a pathogen",
+    ("finance-replace-0019", "choice"): "pegging a country's currency",
+    ("geography-replace-0009", "yes_no"): "Southern Hemisphere",
+    ("history-replace-0014", "yes_no"): "Julio-Claudian dynasty",
+    ("history-replace-0017", "choice"): "immediately succeeding",
+    ("history-replace-0019", "choice"): "founding a capital city",
+    ("mathematics-replace-0017", "choice"): "teach",
+    ("mathematics-replace-0019", "choice"): "share the credit for a result",
+    ("people-replace-0017", "choice"): "teacher",
+    ("physics-replace-0017", "choice"): "decay directly into",
+    ("physics-replace-0019", "choice"): "discoverer's",
+    ("technology-replace-0019", "choice"): "maker's",
+}
+
+
 def edit_versions(rec):
     """Every version of a record's edit: the direct question as written,
     then each of its format variants, as [{format, default, prompt,
@@ -223,10 +241,16 @@ def edit_versions(rec):
             'subject_occurrence': (span or {}).get('occurrence')}]
     for _, fmt, v in AQ.variant_items('direct', direct):
         vprompt = (v.get('prompt') or '').strip()
+        subject = edit_subject(rec, vprompt)
+        if subject not in vprompt:
+            subject = _VARIANT_SPANS.get((rec.get('id'), fmt), subject)
+        occurrence = (span or {}).get('occurrence') if op == 'delete' else None
+        if rec.get('box') in ('tbox', 'rbox') and subject and vprompt.count(subject) > 1:
+            occurrence = 1  # first mention in the stem, before any options
         out.append({'format': fmt, 'default': False, 'prompt': vprompt,
                     'target_new': ABSTAIN_TARGET if op == 'delete' else v.get('new_answer'),
-                    'ground_truth': v.get('original_answer'), 'subject': edit_subject(rec, vprompt),
-                    'subject_occurrence': (span or {}).get('occurrence') if op == 'delete' else None,
+                    'ground_truth': v.get('original_answer'), 'subject': subject,
+                    'subject_occurrence': occurrence,
                     'polarity': v.get('polarity')})
     return out
 
@@ -627,3 +651,55 @@ def preflight(records, methods):
             except SidsRequestError as e:
                 failures[(rec['id'], m)] = f'{type(e).__name__}: {e}'
     return failures
+
+
+COMBINED_FORMATS = {"combined": EDIT_FORMATS, "combined2": ("open", "choice")}
+
+
+def triple_protocol(spec, method, edit_mode):
+    """Keep a single joint update distinct from ROME's three ordered updates."""
+    if spec not in ('triple', 'triple_sequential'):
+        return None
+    if edit_mode != 'single':
+        raise ValueError('Three-format editing requires --edit_mode single (one record per reset)')
+    if spec == 'triple_sequential':
+        if method != 'rome':
+            raise ValueError('triple_sequential is for ROME only')
+        return 'sequential'
+    if method not in ('ft', 'lora', 'loco', 'alphaedit'):
+        raise ValueError('Joint triple editing requires FT, LoRA, LoCo or AlphaEdit. For ROME use triple_sequential.')
+    return 'joint'
+
+
+def supports_triple(request, optional_open=False):
+    """Require MCQ and positive yes/no. Combined also takes records without open."""
+    versions = select_edit_versions(request, EDIT_FORMATS)
+    actual = tuple(v['sids'].get('edit_format') for v in versions)
+    return ((actual == EDIT_FORMATS or (optional_open and actual == ('choice', 'yes_no')))
+            and versions[-1]['sids']['edit_operation'] in ('replace', 'insert')
+            and str(versions[-1]['target_new']).strip().lower().rstrip('.') == 'yes')
+
+
+def select_study(requests, operations, ids, formats, require_format, triple=False, combined=False):
+    """Filter within the selected split, before applying the run size limit."""
+    if operations:
+        ops = set(operations.split(','))
+        if not ops <= {'replace', 'insert', 'delete'}:
+            raise ValueError('Unknown Sid operation')
+        requests = [r for r in requests if r['sids']['edit_operation'] in ops]
+    if ids:
+        wanted = set(ids.split(','))
+        requests = [r for r in requests if r['sids']['id'] in wanted]
+        if len(requests) != len(wanted):
+            raise ValueError('Requested record outside selected split or operation')
+    if triple or combined:
+        requests = [r for r in requests if supports_triple(r, optional_open=combined)]
+        if ids and len(requests) != len(wanted):
+            raise ValueError('Requested record lacks a supported open, choice or positive yes/no edit')
+    elif require_format:
+        if len(formats) != 1 or formats[0] not in EDIT_FORMATS:
+            raise ValueError('Require one explicit Sid edit format')
+        requests = [r for r in requests if any(v['format'] == formats[0] for v in r['sids']['edit_versions'])]
+    if not requests:
+        raise ValueError('No matching Sid records')
+    return requests

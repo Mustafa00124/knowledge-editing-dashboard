@@ -199,7 +199,7 @@ def final_answer(text):
     return (lines[-1] if lines else ""), False
 
 
-def record_probes(rec, context_control=False):
+def record_probes(rec, context_control=False, formats=("default",)):
     """The extra probes of one record: (key, kind, base_key, question, level).
     kind is "hinted" or "reasoning"; base_key is the derived query's audit
     key; level is the hint level of a revamp record's hinted probe (bridge,
@@ -208,8 +208,11 @@ def record_probes(rec, context_control=False):
     op = rec["edit_operation"]
     revamp = AQ.is_revamp(rec)
     supplied = rec["edit"]["statement"] if context_control and op != "delete" else ""
-    for key, qtype, _, item in AQ.all_queries(rec):
+    for key, qtype, _, item in AQ.all_queries(rec, variants=True):
         if qtype not in SE.REASONED or item.get("world_answers"):
+            continue
+        variant = bool(AQ.split_key(key)[1])
+        if not AQ.wanted(formats, AQ.question_format(qtype, item), variant):
             continue
         if revamp:
             expected = item.get("new_answer") or ""
@@ -219,12 +222,12 @@ def record_probes(rec, context_control=False):
             hinted = None if item.get("bridge_in_prompt") else hint_question(item.get("bridge") or [], item["prompt"])
             if hinted:
                 out.append((f"hinted:{key}", "hinted", key, hinted, None))
-        if op != "delete" and item.get("chain"):
+        if not variant and op != "delete" and item.get("chain"):
             out.append((f"reasoning:{key}", "reasoning", key, item["prompt"], None))
     return out
 
 
-def collect_probes(requests, records, fmt, tok, generate, step, case_offset=0, context_control=False):
+def collect_probes(requests, records, fmt, tok, generate, step, case_offset=0, context_control=False, formats=("default",)):
     """Ask every extra probe of every request's record. `generate(prompts,
     long)` answers rendered prompts at once ([(answer, raw)]); long=True is
     the reasoning batch (no cut, REASONING_MAX_NEW_TOKENS). Returns the
@@ -233,7 +236,7 @@ def collect_probes(requests, records, fmt, tok, generate, step, case_offset=0, c
     for i, request in enumerate(requests):
         rid = request["sids"]["id"]
         rec = records[rid]
-        for key, kind, base, question, level in record_probes(rec, context_control):
+        for key, kind, base, question, level in record_probes(rec, context_control, formats):
             if context_control and step:
                 question = SE.edit_context(rec) + " " + question
             prompt = (render_reasoning(question, fmt, tok) if kind == "reasoning"
@@ -264,7 +267,7 @@ def collect_probes(requests, records, fmt, tok, generate, step, case_offset=0, c
 
 def _base_queries(rec):
     """{audit key: sid_evaluation query} of a record's related and derived queries."""
-    return {q["key"]: q for q in SE.record_queries(rec) if q["query_type"] in SE.REASONED and not q["variant"]}
+    return {q["key"]: q for q in SE.record_queries(rec) if q["query_type"] in SE.REASONED}
 
 
 def _items(rec):
@@ -315,7 +318,7 @@ def audit_path(model, runs_dir=None):
     return os.path.join(runs_dir or AUDIT_RUNS, model, "responses.jsonl")
 
 
-def load_audit(model, records, runs_dir=None):
+def load_audit(model, records, runs_dir=None, variants=False):
     """{(record id, audit key): status} for every plain question of the
     revamp records that the audit asks (audit_queries.audited_queries), read
     from the model's audit responses; status is one of AUDIT_STATUSES. Rows
@@ -329,7 +332,7 @@ def load_audit(model, records, runs_dir=None):
     wanted = {}
     for rid, rec in records.items():
         if AQ.is_revamp(rec):
-            wanted[rid] = {a["key"]: a["hash"] for a in AQ.audited_queries(rec)}
+            wanted[rid] = {a["key"]: a["hash"] for a in AQ.audited_queries(rec, variants=variants)}
     fresh, seen = {}, set()
     with open(path) as f:
         for line in f:
@@ -582,6 +585,7 @@ def compute_metrics(sid, items, probes=None, control=None, in_prompt=frozenset()
     (edit success, locality, fluency), its items, and the step's judged
     probe items if it asked them. Format variants (--sids_eval_formats) are
     left out: they are reported in sid's by_format only."""
+    all_items = items
     items = [i for i in items if not i.get("variant")]
     derived = [i for i in items if i["query_type"] in SE.REASONED]
     determinate = [i for i in derived if i["problem"] == "determinate"]
@@ -593,6 +597,18 @@ def compute_metrics(sid, items, probes=None, control=None, in_prompt=frozenset()
     if audit is not None:
         metrics["audit_filter"] = audit_filter_metrics(items, audit.get("model"), audit.get("available"))
     if probes is not None:
+        # Keep headline denominators on canonical questions. All variant
+        # probes retain their judgments and a separate per-format summary.
+        variants = [p for p in probes if p["kind"] == "hinted"]
+        if any(AQ.split_key(p["base_key"])[1] for p in variants):
+            fmt = {(i["record_id"], i["key"]): i.get("format") for i in all_items}
+            for p in variants:
+                p["format"] = fmt.get((p["record_id"], p["base_key"]))
+            metrics["hints_by_format"] = {lv: SE._by([p for p in variants if p.get("level") == lv], "format")
+                                          for lv in AQ.HINT_LEVELS}
+            probes = [p for p in probes if not AQ.split_key(p["base_key"])[1]]
+        if control is not None:
+            control = [p for p in control if not AQ.split_key(p["base_key"])[1]]
         metrics["hinted"] = hinted_metrics(items, probes, control, in_prompt)
         metrics["reasoning"] = reasoning_metrics(probes)
         if revamp:
@@ -615,7 +631,7 @@ def _load(paths):
     return out
 
 
-def finalize(run_dir, ckpt_path, records, judge, salt="", grouped=False, model=None, audit_runs=None):
+def finalize(run_dir, ckpt_path, records, judge, salt="", grouped=False, model=None, audit_runs=None, audit_run=None):
     """After sid_evaluation.finalize (whose judged samples it reads): judge
     the extra probes, write evaluations["sid_main"] into each checkpoint row,
     and return (summary entry, info). The summary entry is the last
@@ -632,7 +648,7 @@ def finalize(run_dir, ckpt_path, records, judge, salt="", grouped=False, model=N
     in_prompt = premises_in_prompt(records)
     revamp = frozenset(rid for rid, rec in records.items() if AQ.is_revamp(rec))
     # revamp records: "known" is the model audit's reading (3c), when the model has one
-    audit_known = load_audit(model, records, audit_runs) if revamp else None
+    audit_known = load_audit(audit_run or model, records, audit_runs, variants=bool(audit_run)) if revamp else None
     audit = {"model": model, "available": audit_known is not None} if revamp else None
 
     per_step, pooled, pooled_probes, pooled_sid = {}, [], [], []

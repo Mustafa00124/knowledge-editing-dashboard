@@ -108,6 +108,28 @@ class BuildRequestTests(unittest.TestCase):
 
 
 class RuleRevisionTests(unittest.TestCase):
+    def test_available_modalities_have_locatable_subjects(self):
+        import splits
+        if not os.path.isdir(RECORDS):
+            self.skipTest('no records')
+        rows = splits.select(s.load_sids_requests(RECORDS), RECORDS, 'test')
+        for fmt in ('open', 'choice', 'yes_no'):
+            selected = s.select_study(rows, 'replace,insert', None, (fmt,), True)
+            self.assertEqual({r['sids']['edit_operation'] for r in selected}, {'replace', 'insert'})
+            self.assertEqual({r['sids']['box'] for r in selected}, {'abox', 'tbox', 'rbox'})
+            for row in selected:
+                v, = s.select_edit_versions(row, (fmt,))
+                self.assertFalse(v['sids']['edit_format_fallback'])
+                if fmt == 'yes_no':
+                    self.assertEqual(v['target_new'].lower(), 'yes')
+                for method in ('alphaedit', 'rome'):
+                    s.check_request(v, method)
+                    edit = s.edit_request(v, method)
+                    self.assertEqual(edit['prompt'].format(edit['subject']), v['prompt'])
+        with self.assertRaises(ValueError):
+            s.select_study(rows, 'insert', 'biology-replace-0001', ('open',), True)
+
+
     def test_main_revision_splits_and_subjects(self):
         import splits
         from pathlib import Path

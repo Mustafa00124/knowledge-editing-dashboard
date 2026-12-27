@@ -474,9 +474,19 @@ def parse_args():
                         "and untouched target (the behaviour before 2026-10-31). auto: chat for CHAT_MODELS, "
                         "fewshot for the rest, raw for SCR/IKE. Recorded in hparams.yaml and summary.json")
     p.add_argument("--cue_bias_v1", action="store_true", help="Nine revision edits with paired cue probes")
+    p.add_argument("--sids_no_thinking", action="store_true",
+                   help="Skip native thinking evaluation while retaining explicit SID reasoning probes")
+    p.add_argument("--sids_shared_baseline", action="store_true",
+                   help="Reuse matching audit responses and share missing pre-edit generations across paired runs")
+    p.add_argument("--sids_thinking_audit", help="Also evaluate the same weights with native thinking and this audit")
+    p.add_argument("--sids_audit_run", help="Model-specific audit run name for the sid_main prior knowledge filter")
+    p.add_argument("--sids_operations", help="Comma-separated replace,insert,delete within the split")
+    p.add_argument("--sids_ids", help="Comma-separated record IDs within the split")
+    p.add_argument("--sids_require_format", action="store_true", help="Skip unavailable edit formats instead of falling back")
     p.add_argument("--sids_edit_formats", default="default",
                    help="Sid's Dataset only: which version(s) of the direct question an edit is made on "
-                        "(sids_requests.select_edit_versions). default: the question as written. Otherwise a "
+                        "(sids_requests.select_edit_versions). combined trains on MCQ, positive yes/no and open where available. combined2 omits yes/no. triple requires all three formats in one update. "
+                        "triple_sequential applies them in order for ROME. Both require --edit_mode single. default: the question as written. Otherwise a "
                         "comma list of default, open, choice, yes_no, or all: one edit per version the record "
                         "has (its own direct question counts for its format; versions are the direct "
                         "question's format variants); a record with none of them is edited on its default. "
@@ -492,7 +502,14 @@ def parse_args():
         p.error(f"--method {args.method} builds its own prompts from the fact; use --sids_prompt_format raw or auto")
     import sids_requests as _sr
     try:
-        args.sids_edit_formats = _sr.AQ.parse_formats(args.sids_edit_formats, _sr.EDIT_FORMATS)
+        args.sids_combined = args.sids_edit_formats in _sr.COMBINED_FORMATS
+        args.sids_combined_name = args.sids_edit_formats if args.sids_combined else None
+        if args.sids_combined and (args.edit_mode != 'single' or args.method not in ('ft','lora','loco','alphaedit')):
+            p.error("Combined modality requires single mode with FT, LoRA, LoCo or AlphaEdit")
+        args.sids_triple_protocol = _sr.triple_protocol(args.sids_edit_formats, args.method, args.edit_mode)
+        args.sids_edit_formats = (_sr.COMBINED_FORMATS[args.sids_combined_name] if args.sids_combined else
+                                  _sr.EDIT_FORMATS if args.sids_triple_protocol else
+                                  _sr.AQ.parse_formats(args.sids_edit_formats, _sr.EDIT_FORMATS))
         args.sids_eval_formats = _sr.AQ.parse_formats(args.sids_eval_formats)
     except ValueError as exc:
         p.error(str(exc))
@@ -635,6 +652,7 @@ def _now():
 
 def main():
     args = parse_args()
+    triple = args.sids_triple_protocol
     launch_guard.require_dashboard(args.out_root, args.untracked, "run_experiment")
     sys.path.insert(0, args.easyedit_path)
     sys.path.insert(0, EXP_DIR)
@@ -678,6 +696,8 @@ def main():
     # "the first 20" means the first 20 records of this split.
     import splits
     all_requests = load_requests(args.data_path, None)
+    if (triple or args.sids_combined) and not all("sids" in r for r in all_requests):
+        raise SystemExit("Multi-format editing requires Sid's Dataset")
     if args.smoke:
         if not all("sids" in r for r in all_requests):
             raise SystemExit("--smoke runs on Sid's Dataset only (--data_path datasets/SidsDataset/records)")
@@ -690,6 +710,11 @@ def main():
     # Smoke mode is the exhaustive compatibility check: its contract is to
     # exercise every Sid's Dataset record, regardless of the ordinary
     # experiment default of --ds_size 20.
+    if triple or args.sids_combined or (not args.smoke and (args.sids_operations or args.sids_ids or args.sids_require_format)):
+        import sids_requests as _sr
+        requests = _sr.select_study(requests, args.sids_operations, args.sids_ids,
+                                    args.sids_edit_formats, args.sids_require_format, triple=bool(triple),
+                                    combined=args.sids_combined)
     if not args.smoke:
         requests = requests[:args.ds_size]
     print(f"{len(requests)} edit requests from the {args.split} split of {args.data_path}")
@@ -710,8 +735,12 @@ def main():
             raise SystemExit("Cue study requires single main SID edits in one explicit format")
         import cue_bias
         requests, cue_bank = cue_bias.prepare(requests)
+    format_metadata = {}
+    formats_by_record = {}
     if is_sids:
         import sids_requests
+        if triple:
+            print(f"Three-format {triple} edit per record in order open, choice, positive yes/no")
 
         # Validate the selected split before loading a model or editing any
         # facts. A relation id may differ from its wording in the question.
@@ -725,6 +754,16 @@ def main():
             from collections import Counter as _Counter
             versions = [sids_requests.select_edit_versions(r, args.sids_edit_formats) for r in requests]
             per_record = _Counter(len(v) for v in versions)
+            if len(args.sids_edit_formats) > 1 or "all" in args.sids_edit_formats:
+                formats_by_record = {
+                    r["sids"]["id"]: [v["sids"]["edit_format"] for v in selected]
+                    for r, selected in zip(requests, versions)
+                }
+                format_metadata = {
+                    **({"sids_edit_modality": args.sids_combined_name} if args.sids_combined else {}),
+                    "sids_edit_format_counts": {str(n): count for n, count in per_record.items()},
+                    "sids_edit_formats_by_record": formats_by_record,
+                }
             fallback = sum(v[0]["sids"].get("edit_format_fallback", False) for v in versions)
             by_format = _Counter(x["sids"]["edit_format"] for v in versions for x in v)
             print(f"edit formats {','.join(args.sids_edit_formats)}: {sum(len(v) for v in versions)} edits for "
@@ -748,7 +787,40 @@ def main():
             # The main experiments' reading of Sid's Dataset (sid_main_evaluation.py).
             import sid_main_evaluation
 
+            if args.sids_audit_run:
+                if (os.path.basename(args.sids_audit_run) != args.sids_audit_run
+                        or not args.sids_audit_run.startswith(args.model + "_")
+                        or not os.path.isfile(sid_main_evaluation.audit_path(args.sids_audit_run))):
+                    raise SystemExit("Expected an existing SID audit run for this model")
             sid_main = True
+    # A hybrid model is edited once in ordinary chat mode. Native thinking
+    # is an additional evaluation of that very same single-edit checkpoint.
+    hybrid_single = (sid_main and args.model in ("qwen3-4b", "smollm3-3b")
+                       and args.edit_mode == "single" and not context_control
+                       and args.method not in ("scr", "ike"))
+    if args.sids_no_thinking and args.sids_thinking_audit:
+        raise SystemExit("Cannot request a thinking audit when native thinking is disabled")
+    paired_thinking = hybrid_single and not args.sids_no_thinking
+    if args.sids_thinking_audit and not paired_thinking:
+        raise SystemExit("Thinking evaluation requires a Qwen3 or SmolLM3 single-edit SID main run")
+    if paired_thinking:
+        if args.sids_prompt_format == "auto":
+            args.sids_prompt_format = "chat"
+        if args.sids_prompt_format != "chat":
+            raise SystemExit("Paired SID evaluation requires chat prompts for both modes")
+        if args.sids_audit_run:
+            expected = args.sids_audit_run.replace(args.model + "_", args.model + "-think_", 1)
+            if args.sids_thinking_audit and args.sids_thinking_audit != expected:
+                raise SystemExit("Mismatched thinking and non-thinking audit runs")
+            args.sids_thinking_audit = expected
+        if args.sids_thinking_audit and (not args.sids_audit_run or not os.path.isfile(
+                sid_main_evaluation.audit_path(args.sids_thinking_audit))):
+            raise SystemExit("Missing paired thinking audit")
+        import sid_thinking
+    if args.sids_shared_baseline:
+        if not (hybrid_single and args.sids_prompt_format == "chat" and args.sids_audit_run):
+            raise SystemExit("Shared baseline requires single SID main chat edits and a matching audit")
+        import sid_baseline
     if (args.method in LOCATE_AND_EDIT and LOCATE_AND_EDIT[args.method].get("needs_subject", True)
             and any("subject" not in r for r in requests)):
         raise SystemExit(
@@ -915,6 +987,7 @@ def main():
         if args.edit_mode in JOINT_MODES:
             run_name += f"_batch{args.edit_batch_size}"
     run_dir = os.path.join(args.out_root, "runs", run_name)
+    thinking_dir = os.path.join(run_dir, "thinking_on")
     samples_dir = os.path.join(run_dir, "samples")
     os.makedirs(samples_dir, exist_ok=True)
     import loss_log
@@ -958,6 +1031,9 @@ def main():
                 "dataset_subset": dataset_subset,
                 "sids_prompt_format": sids_prompt_format,
                 "sids_edit_formats": list(args.sids_edit_formats) if sids_prompt_format else None,
+                **({"sids_triple_protocol": triple} if triple else {}),
+                **format_metadata,
+                "sids_audit_run": args.sids_audit_run, "sids_thinking_audit": args.sids_thinking_audit, "paired_thinking": paired_thinking, "shared_baseline": args.sids_shared_baseline,
                 "sids_eval_formats": list(args.sids_eval_formats) if sids_prompt_format else None,
             },
             f,
@@ -1212,7 +1288,14 @@ def main():
                     text = sids_requests.clean_answer(text, sids_prompt_format)
                 return text
             return cached_answer(answer_cache, ("raw", question), generate)
-        if sid_records is not None:
+        if step == 0 and args.sids_shared_baseline:
+            baselines = [(run_dir, args.model, args.sids_audit_run)]
+            if paired_thinking:
+                baselines.append((thinking_dir, args.model + "-think", args.sids_thinking_audit))
+            for folder, key, source in baselines:
+                sid_baseline.collect(folder, args.out_root, model, tok, device, key, source,
+                                     scored_requests, sid_records, args.sids_eval_formats)
+        elif sid_records is not None:
             # Sid's Dataset's own evaluation: answers now, judged after the run
             # (sid_evaluation.finalize), once the edited model is unloaded.
             if args.method in ("scr", "ike"):
@@ -1228,6 +1311,10 @@ def main():
                 cue_bias.collect(cue_bank, scored_requests, sids_prompt_format, tok,
                                  lambda prompts: sid_evaluation.generate_answers(
                                      model, tok, prompts, device, sids_prompt_format), run_dir, step)
+            if step and formats_by_record:
+                for entry in payload["records"]:
+                    entry["trained_formats"] = formats_by_record[entry["record_id"]]
+                    entry["trained_format_count"] = len(entry["trained_formats"])
             with open(sid_evaluation.sample_path(run_dir, step), "w") as f:
                 json.dump(payload, f, indent=1, ensure_ascii=False)
             # The main evaluation's hinted and reasoning probes: before the
@@ -1243,9 +1330,17 @@ def main():
                     return sid_evaluation.generate_answers(model, tok, prompts, device, sids_prompt_format)
                 probes = sid_main_evaluation.collect_probes(scored_requests, sid_records, sids_prompt_format, tok,
                                                             generate_probes, step, group_start,
-                                                            context_control=context_control)
+                                                            context_control=context_control, formats=args.sids_eval_formats)
+                if step and formats_by_record:
+                    for entry in probes["records"]:
+                        entry["trained_formats"] = formats_by_record[entry["record_id"]]
+                        entry["trained_format_count"] = len(entry["trained_formats"])
                 with open(sid_main_evaluation.sample_path(run_dir, step), "w") as f:
                     json.dump(probes, f, indent=1, ensure_ascii=False)
+                if paired_thinking:
+                    print(f"[{run_name}] Native thinking evaluation step {step}", flush=True)
+                    sid_thinking.collect(thinking_dir, model, tok, args.model + "-think", scored_requests,
+                                         sid_records, step, group_start, args.sids_eval_formats)
         if semantic.modes:
             probes = collect_probes(scored_requests, answer, semantic_baseline, case_offset=group_start)
             # Save before scoring as well, so API/encoder failure cannot erase answers.
@@ -1476,7 +1571,10 @@ def main():
             # determinate only).
             main_final, main_info = sid_main_evaluation.finalize(run_dir, ckpt_path, sid_records, sid_judge,
                                                                  salt=args.model, grouped=bool(args.edit_mode),
-                                                                 model=args.model)
+                                                                 model=args.model, audit_run=args.sids_audit_run)
+        if paired_thinking:
+            thinking_result = sid_thinking.finalize(thinking_dir, ckpt_path, sid_records, sid_judge,
+                                                     args.model, args.sids_thinking_audit)
         sid_info["judge_sec"] = round(time.time() - t_judge, 2)
         del sid_judge
         gc.collect()
@@ -1512,6 +1610,9 @@ def main():
         "kb_distractors": distractor_counts,
         "sids_prompt_format": sids_prompt_format,
         "sids_edit_formats": list(args.sids_edit_formats) if sids_prompt_format else None,
+        **({"sids_triple_protocol": triple} if triple else {}),
+        **format_metadata,
+        "sids_audit_run": args.sids_audit_run, "sids_thinking_audit": args.sids_thinking_audit, "paired_thinking": paired_thinking, "shared_baseline": args.sids_shared_baseline,
         "sids_eval_formats": list(args.sids_eval_formats) if sids_prompt_format else None,
         "seed": args.seed,
         "seed_policy": args.seed_policy,
@@ -1555,6 +1656,8 @@ def main():
         summary.update({k: main_final[k] for k in ("edit_succ", "portability", "locality", "fluency")},
                        headline_evaluation="sid_main")
         summary["sid_main_evaluation"] = main_info
+    if paired_thinking:
+        summary["thinking_on"] = thinking_result
     # Written to a temporary file and renamed, so a run rebuilding the
     # manifest never reads a half-written summary (bug 19).
     tmp = os.path.join(run_dir, "summary.json.tmp")

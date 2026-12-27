@@ -92,6 +92,47 @@ class EditVersions(unittest.TestCase):
     def pick(self, spec):
         return sids_requests.select_edit_versions(self.request, AQ.parse_formats(spec, sids_requests.EDIT_FORMATS))
 
+    def test_triple_protocol(self):
+        for method in ('ft', 'lora', 'loco', 'alphaedit'):
+            self.assertEqual(sids_requests.triple_protocol('triple', method, 'single'), 'joint')
+        self.assertEqual(sids_requests.triple_protocol('triple_sequential', 'rome', 'single'), 'sequential')
+        for args in [('triple', 'rome', 'single'), ('triple', 'ft', 'batch'),
+                     ('triple_sequential', 'alphaedit', 'single')]:
+            with self.assertRaises(ValueError):
+                sids_requests.triple_protocol(*args)
+
+    def test_combined_modality(self):
+        two = copy.deepcopy(self.request)
+        two['sids']['edit_versions'].pop(0)
+        two['sids']['edit_versions'][0]['default'] = True
+        missing_positive = copy.deepcopy(two)
+        missing_positive['sids']['edit_versions'].pop()
+        selected = sids_requests.select_study([two, missing_positive, self.request], None, None,
+                                               sids_requests.EDIT_FORMATS, False, combined=True)
+        self.assertEqual(selected, [two, self.request])
+
+    def test_combined2_uses_combined_cohort_without_binary_edits(self):
+        two = copy.deepcopy(self.request)
+        two['sids']['edit_versions'].pop(0)
+        two['sids']['edit_versions'][0]['default'] = True
+        formats = sids_requests.COMBINED_FORMATS['combined2']
+        selected = sids_requests.select_study([two, self.request], None, None, formats, False, combined=True)
+        actual = [[v['sids']['edit_format'] for v in sids_requests.select_edit_versions(r, formats)]
+                  for r in selected]
+        self.assertEqual(actual, [['choice'], ['open', 'choice']])
+
+    def test_strict_triple_cohort(self):
+        incomplete = copy.deepcopy(self.request)
+        incomplete['sids']['edit_versions'].pop(1)
+        negative = copy.deepcopy(self.request)
+        negative['sids']['edit_versions'].pop()
+        selected = sids_requests.select_study([incomplete, negative, self.request], None, None,
+                                               sids_requests.EDIT_FORMATS, True, triple=True)
+        self.assertEqual(selected, [self.request])
+        versions = sids_requests.select_edit_versions(selected[0], sids_requests.EDIT_FORMATS)
+        self.assertEqual([r['sids']['edit_format'] for r in versions], ['open', 'choice', 'yes_no'])
+        self.assertEqual(versions[-1]['target_new'], 'yes')
+
     def test_default_is_unchanged(self):
         self.assertEqual(self.pick("default"), [self.request])
 

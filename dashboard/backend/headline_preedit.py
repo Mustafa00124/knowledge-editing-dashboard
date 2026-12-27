@@ -136,6 +136,8 @@ def measure(folder, items, checks, linked):
             add(op + " target " + suffix, hit)
         if op == "Expansion":
             continue
+        if fmt == "open" and t == "derived" and x["box"] == "rbox" and x["original_answer"] == "None":
+            add("open rbox none", hit)
         if t in ("contextual", "cross_lingual"):
             label = "context" if t == "contextual" else x["language"]
             pair(label, direct.get((rid, fmt, q.get("polarity"))), score)
@@ -206,7 +208,10 @@ def cards(data):
     table("targets", "How often is the future edit answer already present?",
           f"Before editing, {count('Revision target all')} revision responses ({rate('Revision target all')}) and "
           f"{count('Expansion target all')} expansion responses ({rate('Expansion target all')}) matched a target. "
-          "A match can come from guessing, especially with a restricted answer set.",
+          "Limited choices allow guessing. Even in open revision questions, "
+          f"{count('open rbox none')} of {count('Revision target open')} matches came from RBox reasoning prompts "
+          "where the correct answer was “None”. Models may recall a familiar association while overlooking "
+          "who did what to whom, even when they state the rule correctly.",
           "Exact whole-response matches after normalizing case, Unicode, spacing and outer punctuation. Includes listed aliases "
           "and alternative worlds. Omits missing targets and overlaps with original answers. Free paraphrases can be missed. "
           "All plain target-bearing prompts, including functional questions only in revision. No hints or unrelated items.",

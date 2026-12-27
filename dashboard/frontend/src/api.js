@@ -166,6 +166,7 @@ export const api = {
   // one registered type (see results_reader.py).
   manifest: (type) => req(`/results/manifest${resultsQuery(type)}`),
   mainAnswers: () => req('/results/main/answers'),
+  reviewedHeadlines: () => req('/results/main/reviewed'),
   mainHeadlines: (before = 'not_edit') => req(`/results/main/headlines?before=${encodeURIComponent(before)}`),
   checkpoints: (run, type, archived) =>
     req(`/results/runs/${encodeURIComponent(run)}/checkpoints${resultsQuery(type, archived)}`),
