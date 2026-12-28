@@ -9,7 +9,7 @@ import { GapBadge, LevelMarks, HINT_LEVELS } from '../../lib/gapReading.jsx'
 // fact itself; for a derived query the original fact, its bridge and
 // revision facts and the relation property its derivation relies on.
 
-const STATUS_LABEL = { green: 'green', red: 'red', yellow: 'not audited', na: 'not asked', given: 'given' }
+const STATUS_LABEL = { unscored: 'unscored', green: 'green', red: 'red', yellow: 'not audited', na: 'not asked', given: 'given' }
 const KIND_LABEL = {
   premise: 'Premise', bridge: 'Bridge', revision: 'Revision fact', relation: 'Relation property',
   side_fact: 'Side fact', fact: 'Original fact',
@@ -21,13 +21,13 @@ function Dot({ status }) {
 }
 
 function Judgment({ row }) {
-  const old = row.previous_judgment
+  const old = row.previous_judgment || row.previous
   return (
     <>
       <code>{row.label || 'no label'}</code>
       {row.overwritten_by_codex && <strong className="sids-ad-override">Overwritten by Codex</strong>}
       {row.reason && <> {row.reason}</>}
-      {row.overwritten_by_codex && old && (
+      {old && (row.overwritten_by_codex || (row.previous && old.score !== row.score)) && (
         <details className="sids-ad-original">
           <summary>Original judgment · {old.label}</summary>
           <div>{old.reason || 'No reason recorded'}</div>
@@ -50,7 +50,9 @@ function Answer({ q, showKey }) {
       </div>
       <p className="sids-ad-prompt">{q.prompt}</p>
       <dl className="sids-ad-fields">
-        <div><dt>Expected</dt><dd>{q.expected ?? 'none (not asked)'}{q.rule === 'not_new' ? ' (passes when NOT given)' : ''}</dd></div>
+        <div><dt>Expected</dt><dd>{q.expected ?? (q.status === 'unscored' ? 'Unknown before expansion' : 'none (not asked)')}{q.rule === 'not_new' ? ' (passes when NOT given)' : ''}</dd></div>
+        {q.asked && q.original_accept?.length > 0 && <div><dt>Also accepted</dt><dd>{q.original_accept.join(' · ')}</dd></div>}
+        {q.asked && q.grading_hint && <div><dt>Grading guide</dt><dd>{q.grading_hint}</dd></div>}
         {q.asked && <div><dt>Answered</dt><dd>{q.response || <em>empty</em>}</dd></div>}
         {q.asked && <div><dt>Judge</dt><dd><Judgment row={q} /></dd></div>}
       </dl>
@@ -127,7 +129,7 @@ function familyTally(fam, statuses, shown = () => true) {
 }
 const sizeLabel = (b) => (b == null ? '' : `${b >= 10 ? Math.round(b) : b}B`)
 
-export default function AuditDetailModal({ record, model: firstModel, models, statuses: firstStatuses, queryKey, queryLabel, labelOf, onClose, only }) {
+export default function AuditDetailModal({ record, model: firstModel, models, statuses: firstStatuses, queryKey, queryLabel, labelOf, onClose, only, answers }) {
   // Family tabs (one per model family) and variant subtabs (base, instruct,
   // thinking). `only` (the Edited view): just those models; otherwise every
   // audited model is reachable, not only the dot's quarters.
@@ -137,8 +139,9 @@ export default function AuditDetailModal({ record, model: firstModel, models, st
   const [data, setData] = useState(null)
   const [error, setError] = useState(null)
   useEffect(() => {
+    if (answers) return
     api.sidsDatasetAuditStatusRecord(record).then(setLayout).catch(() => setLayout(null))
-  }, [record])
+  }, [record, answers])
   const statuses = layout
     ? (queryKey === 'fact' ? layout.fact : layout.queries?.[queryKey]) || {}
     : firstStatuses
@@ -150,10 +153,11 @@ export default function AuditDetailModal({ record, model: firstModel, models, st
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
   useEffect(() => {
+    if (answers) return
     setData(null)
     setError(null)
     api.sidsDatasetAuditDetail(record, model).then(setData).catch((err) => setError(String(err.message || err)))
-  }, [record, model])
+  }, [record, model, answers])
 
   const isFact = queryKey === 'fact'
   const item = data && (isFact ? data.fact : data.queries[queryKey])
@@ -217,7 +221,8 @@ export default function AuditDetailModal({ record, model: firstModel, models, st
             </div>
           )}
           {error && <p className="archive-line archive-line-warn">{error}</p>}
-          {!data && !error && <p className="empty">Loading…</p>}
+          {answers && <Answer q={answers[model]} />}
+          {!answers && !data && !error && <p className="empty">Loading…</p>}
           {data && !item && <p className="empty">This record has no query {queryKey}.</p>}
           {item && (
             <>

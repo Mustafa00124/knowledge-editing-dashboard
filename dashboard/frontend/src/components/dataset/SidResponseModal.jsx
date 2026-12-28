@@ -25,6 +25,7 @@ const squash = (t) => String(t || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, 
 function beforeState(d) {
   const b = d.before
   if (!b) return null
+  if (b.unscored) return { cls: 'ref', tag: 'Unscored', hint: 'no original answer before expansion' }
   if (b.dot?.kind === 'historical') return { cls: 'unclear', tag: 'Historical answer', hint: dotText(b.dot) }
   if (isLocality(d.query_type)) return { cls: 'ref', tag: 'Reference answer', hint: 'the answer after the edit should match this' }
   const label = b.verdict?.label
@@ -102,11 +103,12 @@ function AnswerCard({ heading, a, state }) {
 }
 
 export default function SidResponseModal({ method, methodLabel, source, model: firstModel, models, statuses,
-  record, queryKey, queryLabel, onClose }) {
+  record, queryKey, queryLabel, answers, onClose }) {
   // With `models`, a tab per model switches whose answer is shown;
   // `statuses` ({model: dot status}) colours each tab.
   const [model, setModel] = useState(firstModel)
-  const [data, setData] = useState(null)
+  const [loaded, setData] = useState(null)
+  const data = answers ? answers[model] : loaded
   const [error, setError] = useState(null)
   const [view, setView] = useState('end')
   useEffect(() => {
@@ -115,12 +117,13 @@ export default function SidResponseModal({ method, methodLabel, source, model: f
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
   useEffect(() => {
+    if (answers) return
     setData(null)
     setError(null)
     setView('end')
     api.sidResponsesDetail(method, model, record, queryKey, source).then(setData)
       .catch((err) => setError(String(err.message || err)))
-  }, [method, model, record, queryKey, source])
+  }, [method, model, record, queryKey, source, answers])
 
   const control = method === 'edit_context'
   const title = queryLabel || KEY_LABEL(queryKey)
@@ -186,8 +189,8 @@ export default function SidResponseModal({ method, methodLabel, source, model: f
               </div>
 
               <div className="srm-compare">
-                <AnswerCard heading={control ? 'No context' : 'Before the edit'} a={data.before} state={beforeState(data)} />
-                <AnswerCard heading={control ? 'Edit only' : 'After the edit'} a={after} state={after && afterState(data, after)} />
+                <AnswerCard heading={control ? (answers ? 'Without the edit' : 'No context') : 'Before the edit'} a={data.before} state={beforeState(data)} />
+                <AnswerCard heading={control ? (answers ? 'With the edit' : 'Edit only') : 'After the edit'} a={after} state={after && afterState(data, after)} />
               </div>
 
               {view === 'end' && data.hints?.length > 0 && dot.kind !== 'historical' && (

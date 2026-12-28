@@ -383,6 +383,10 @@ def parse_args():
     p.add_argument("--hparams_file", default=None, help="Frozen algorithm configuration supplied by the dashboard")
     p.add_argument("--expected_hparams_hash", default=None)
     p.add_argument("--expected_dataset_hash", default=None)
+    p.add_argument("--comparison_attempt", type=int, default=0,
+                   help="Dashboard retry identifier for native comparisons, independent of the seed")
+    p.add_argument("--native_comparison", choices=("RippleEdits", "MQuAKE"),
+                   help="Frozen 100-case comparison with benchmark-specific cloze edits and scoring")
     from splits import CHOICES as split_choices
     p.add_argument("--split", choices=split_choices, default="test",
                    help="which records to edit (splits/, made by scripts/make_splits.py): test for "
@@ -695,10 +699,30 @@ def main():
     # The split is applied to the full file before --ds_size slices it, so
     # "the first 20" means the first 20 records of this split.
     import splits
-    all_requests = load_requests(args.data_path, None)
+    native = args.native_comparison
+    if native:
+        import benchmark_data
+        import benchmark_eval
+        sample = benchmark_data.load_sample(args.data_path, args.expected_dataset_hash)
+        if (sample["benchmark"] != native or args.split != "test" or args.smoke
+                or args.method not in ("ft", "lora", "alphaedit", "loco", "rome", "edit_context")
+                or args.edit_mode != (None if context_control else "single")
+                or args.evaluation_modes not in (["auto"], ["original"])
+                or args.sids_edit_formats != ("default",) or args.sids_eval_formats != ("default",)
+                or args.sids_operations or args.sids_ids or args.sids_require_format
+                or args.ds_size not in (None, benchmark_data.SIZE)):
+            raise SystemExit("Use scripts/benchmark_comparison.py for the frozen native comparison")
+        # The sampler already selected held-out examples before shuffling.
+        all_requests = sample["records"]
+        args.dataset_benchmark = native
+        args.dataset_subset = "sid-comparison-100"
+    else:
+        all_requests = load_requests(args.data_path, None)
     if (triple or args.sids_combined) and not all("sids" in r for r in all_requests):
         raise SystemExit("Multi-format editing requires Sid's Dataset")
-    if args.smoke:
+    if native:
+        requests = all_requests
+    elif args.smoke:
         if not all("sids" in r for r in all_requests):
             raise SystemExit("--smoke runs on Sid's Dataset only (--data_path datasets/SidsDataset/records)")
         requests = all_requests  # every record: the point is that each one runs
@@ -724,7 +748,7 @@ def main():
     # queries (ground_truth None). See evaluation_config.resolve_modes.
     from evaluation_config import resolve_modes
     is_sids = bool(all_requests) and all("sids" in r for r in all_requests)
-    if context_control:
+    if context_control and not native:
         if not is_sids or not requests:
             raise SystemExit("Edit in context requires Sid's Dataset records")
         args.evaluation_modes = ["sid_main"]
@@ -776,6 +800,8 @@ def main():
         raise SystemExit(str(exc))
     if modes_note:
         print(modes_note)
+    if native:
+        args.evaluation_modes = [native]
     sid_records = None
     sid_main = False
     if "sid" in args.evaluation_modes and not args.smoke:
@@ -822,7 +848,7 @@ def main():
             raise SystemExit("Shared baseline requires single SID main chat edits and a matching audit")
         import sid_baseline
     if (args.method in LOCATE_AND_EDIT and LOCATE_AND_EDIT[args.method].get("needs_subject", True)
-            and any("subject" not in r for r in requests)):
+            and not native and any("subject" not in r for r in requests)):
         raise SystemExit(
             f"--method {args.method} needs a 'subject' token to locate and edit, but --data_path "
             f"{args.data_path} doesn't provide one (see its load_*_requests function in eval_utils.py). "
@@ -838,7 +864,7 @@ def main():
             raise SystemExit(f"--method cake has circuit-guided training data only for {', '.join(CAKE_DATA)} "
                              "(upstream releases no generator for other datasets)")
 
-    dataset_hash = None
+    dataset_hash = args.expected_dataset_hash if native else None
     if is_sids and args.seed_policy == seed_control.POLICY:
         selected_ids = [r['sids']['id'] for r in requests]
         selected_records = {r['id']: r for r in sids_requests.load_records(args.data_path)}
@@ -992,6 +1018,14 @@ def main():
     os.makedirs(samples_dir, exist_ok=True)
     import loss_log
     loss_log.start(os.path.join(run_dir, "loss.jsonl"))
+    if native:
+        comparison = benchmark_eval.Evaluator(sample, context_control, samples_dir)
+        format_metadata["native_comparison"] = native
+        format_metadata["comparison_attempt"] = args.comparison_attempt
+        format_metadata["sample_seed"] = sample["seed"]
+        format_metadata["rewrite_count"] = sum(len(r["edits"]) for r in requests)
+    evaluation_config = (dict(benchmark=native, version=1, prompt_format="raw", do_sample=False)
+                         if native else semantic.metadata())
 
     # Written into hparams.yaml (not just summary.json) because that file
     # lands on disk immediately, before the model even loads - so a run
@@ -1006,7 +1040,7 @@ def main():
                 "edit_mode": args.edit_mode,
                 "reset_every": args.reset_every if args.edit_mode in SEQUENTIAL_MODES else None,
                 "edit_batch_size": args.edit_batch_size if args.edit_mode in JOINT_MODES else None,
-                "evaluation_config": semantic.metadata(),
+                "evaluation_config": evaluation_config,
                 "sid_evaluation": sid_evaluation.metadata() if sid_records is not None else None,
                 "sid_main_evaluation": sid_main_evaluation.metadata() if sid_main else None,
                 "started_at": started_at,
@@ -1166,6 +1200,8 @@ def main():
         under --sids_edit_formats one per version of each record's direct
         question (sids_requests.select_edit_versions). Steps, groups and
         evaluation stay per record; only what the method is handed grows."""
+        if native:
+            return benchmark_data.inputs(chunk, args.method)
         if sids_prompt_format is None or args.sids_edit_formats == ("default",):
             return chunk
         import sids_requests
@@ -1178,7 +1214,7 @@ def main():
         holding the subject (Llama 3.1's "Today Date: 26 Jul 2024" and the
         subject "6") is never edited. Evaluation uses the plain prompts."""
         if sids_prompt_format is None:
-            return chunk
+            return edit_set(chunk)
         import sids_requests
         return [sids_requests.edit_request(r, args.method) for r in edit_set(chunk)]
 
@@ -1192,7 +1228,11 @@ def main():
         kept = {}
         for call in calls:
             if return_orig_weights:
-                model, copied = apply_fn(model, tok, call, hparams, copy=False, return_orig_weights=True)
+                # AlphaEdit also accumulates a covariance cache across calls.
+                # Each comparison case starts with a fresh cache and weights.
+                options = {"reset_cache": True} if native and args.method == "alphaedit" else {}
+                model, copied = apply_fn(model, tok, call, hparams, copy=False,
+                                         return_orig_weights=True, **options)
                 for name, value in copied.items():
                     kept.setdefault(name, value)
             else:
@@ -1200,6 +1240,8 @@ def main():
         return model, kept
 
     def write_samples(step):
+        if native:
+            return  # The evaluator saved every response for this model state.
         if context_control:
             # sid_step already stores the actual answers. Generic samples
             # would ask the bare question again without the statement.
@@ -1224,6 +1266,10 @@ def main():
         do_fluency = step % args.fluency_every == 0 or step == total_steps
         answer_cache = {}
         evaluations = {}
+        if native:
+            evaluations[native] = comparison.evaluate(
+                scored_requests, step,
+                lambda prompts, limit: benchmark_eval.generate(model, tok, device, prompts, limit))
         if "original" in args.evaluation_modes:
             if args.method == "scr":
                 from scr import evaluate_requests_scr
@@ -1377,8 +1423,8 @@ def main():
                     for record in records:
                         f.write(json.dumps({"step": step, **record}) + "\n")
 
-        # Legacy headline fields remain Original-only, never silently relabeled.
-        original = evaluations.get("original", dict.fromkeys(("edit_succ", "portability", "locality", "fluency")))
+        # Only a named native comparison or the original evaluator fills these fields.
+        original = evaluations.get(native or "original", dict.fromkeys(("edit_succ", "portability", "locality", "fluency")))
         row = {
             "step": step,
             "total_steps": total_steps,
@@ -1623,7 +1669,7 @@ def main():
         # longer than total_sec, by however long the weights took to load.
         "started_at": started_at,
         "finished_at": _now(),
-        "evaluation_config": semantic.metadata(),
+        "evaluation_config": evaluation_config,
         "total_sec": round(time.time() - t_start, 2),
         # Editing alone, and evaluation alone (checkpoints, samples and Sid's
         # judge); total_sec also holds setup and weight restores.
@@ -1656,6 +1702,13 @@ def main():
         summary.update({k: main_final[k] for k in ("edit_succ", "portability", "locality", "fluency")},
                        headline_evaluation="sid_main")
         summary["sid_main_evaluation"] = main_info
+    if native:
+        # Aggregate the full set, weighting MQuAKE edits by rewrites and
+        # RippleEdits criteria only by records with eligible tests.
+        report = comparison.summary()
+        rates = benchmark_eval.headline(native, report["after"])
+        summary.update(rates, headline_evaluation=native, benchmark_scores=report)
+        summary["evaluations"] = {native: rates}
     if paired_thinking:
         summary["thinking_on"] = thinking_result
     # Written to a temporary file and renamed, so a run rebuilding the

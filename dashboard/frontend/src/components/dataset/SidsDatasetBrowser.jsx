@@ -8,7 +8,7 @@ import { RecordReview, ReviewDots, ReviewLegend } from './SidsReviewDots.jsx'
 import { BOXES, EDIT_OPERATIONS, FICTIONAL, TOPICS } from '../../lib/sidsDatasetTaxonomy.js'
 import RecordCard, { TabRow, matches, modelLabel } from './SidsRecordCard.jsx'
 import { queryKeyLabel } from '../../lib/sidsQueryLabel.js'
-import MethodDots, { QuarterDot } from './MethodDots.jsx'
+import MethodDots, { OriginalDot } from './MethodDots.jsx'
 import SidResponseModal from './SidResponseModal.jsx'
 
 // Browses the records under the categorization: topic, then belief revision
@@ -16,63 +16,12 @@ import SidResponseModal from './SidResponseModal.jsx'
 // holds given the layers above it, and the records at the selected coordinate
 // are listed below with every query. Tab rows and record cards: SidsRecordCard.jsx.
 
-const STATUS_TEXT = {
-  green: 'green (gave the expected pre-edit answer)',
-  red: 'red (did not give it)',
-  yellow: 'not audited (or stale since the record changed, or the judge could not label it)',
-}
-
-// One dot per model in the fixed order; a model the audit never asks this
-// query of (no pre-edit answer) gets an empty ring. Each dot is a button that
-// opens AuditDetailModal (what the model answered, and why it failed).
-// The pre-edit audit as one dot ("Original"), like a method dot: a
-// segment per edited model, green when the model gave the expected answer before
-// editing, red when not, yellow unclear or stale, empty when not asked.
-// Clicking opens the audit details with one tab per model.
-const AUDIT_AS_DOT = { green: { status: 'pass' }, red: { status: 'none' }, yellow: { status: 'unclear' } }
-
 // The models the main experiments edit (docs/main_configs/), in the method
 // dots' order: the Original dot and the method dots share these segments.
 // The models the main experiments edit (dashboard/backend/sid_responses.py RUN_MODELS).
 const RUN_MODELS = ['qwen3-4b', 'smollm3-3b', 'llama-3.1-8b-instruct']
 // Where the method dots come from: the main experiments (dashboard/backend/sid_responses.py SOURCES).
 const RESULT_SOURCE = 'main_shared'
-
-function OriginalDot({ statuses, models, onOpen }) {
-  if (!models?.length) return null
-  // One segment per edited model, as in the method dots.
-  const byModel = Object.fromEntries(models.map((m) => [m, AUDIT_AS_DOT[statuses?.[m]]]))
-  const asked = models.filter((m) => statuses?.[m] && statuses[m] !== 'na')
-  const title = 'Before editing: ' + models.map((m) => {
-    const st = statuses?.[m] || 'na'
-    return `${modelLabel(m)} ${st === 'na' ? 'not asked' : STATUS_TEXT[st] || st}`
-  }).join(', ')
-  // Many models (the whole audit): a tally of how many gave the expected
-  // answer, tinted by that share, instead of a dot with a segment per model.
-  if (models.length > 4) {
-    const green = asked.filter((m) => statuses[m] === 'green').length
-    const share = asked.length ? green / asked.length : 0
-    return (
-      <button type="button" className="sids-method-dot sids-audit-tally" disabled={!asked.length}
-        title={asked.length ? `${title}. Click for every model's answer.` : title}
-        style={{ background: `color-mix(in srgb, var(--good) ${Math.round(8 + 40 * share)}%, transparent)` }}
-        onClick={(ev) => { ev.stopPropagation(); onOpen(asked.find((m) => statuses[m] !== 'green') || asked[0]) }}>
-        {asked.length ? `${green}/${asked.length} knew it` : 'not asked'}
-      </button>
-    )
-  }
-  return (
-    <button type="button" className="sids-method-dot" disabled={!asked.length}
-      title={asked.length ? `${title}. Click for details.` : title}
-      onClick={(ev) => { ev.stopPropagation(); onOpen(asked[0]) }}>
-      <QuarterDot byModel={byModel} models={models} />
-      <span className="sids-method-name">Original</span>
-    </button>
-  )
-}
-
-// Which models the before-editing dots show: the edited models (always the
-// start), or every model the audit covered, loaded only when picked.
 
 // Review (CRITERIA.md manual rules): who is reviewing in this browser and
 // whether review mode is on (both remembered per browser).
@@ -291,7 +240,7 @@ export default function SidsDatasetBrowser() {
               modelDots={(key) => statusModels.length > 0 && (
                 // 'fact': direct and paraphrase (RBox: direct and the instance questions) held before the edit.
                 <span className="sids-dot-group">
-                  <OriginalDot statuses={key === 'fact' ? status?.records?.[rec.id]?.fact : status?.records?.[rec.id]?.queries?.[key]}
+                  <OriginalDot modelLabel={modelLabel} statuses={key === 'fact' ? status?.records?.[rec.id]?.fact : status?.records?.[rec.id]?.queries?.[key]}
                     models={dotModels}
                     onOpen={(m) => setAuditDot({ record: rec.id, model: m, key, label: queryKeyLabel(key, rec),
                       statuses: key === 'fact' ? status?.records?.[rec.id]?.fact : status?.records?.[rec.id]?.queries?.[key] })} />

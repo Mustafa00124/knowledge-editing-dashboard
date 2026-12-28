@@ -807,6 +807,14 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--model", required=True, choices=sorted(MODEL_PATHS))
     p.add_argument("--records", default=DEFAULT_RECORDS)
+    p.add_argument("--sid_copper_diagnostic", action="store_true",
+                   help="Isolated option-order and wording sensitivity audit for chemistry-07")
+    p.add_argument("--sid_open_trial_from", help="Only compare changed open premise/rule wording to this Core dataset SHA, without publishing")
+    p.add_argument("--sid_refresh_from_sha256", help="Audit both formats of probes changed since this DL Edit Core snapshot")
+    p.add_argument("--sid_locality_pairs", help="Only audit these comma-separated pair.near or pair.far controls")
+    p.add_argument("--sid_reasoning_regrade", help="Reuse saved DL Edit Core responses from this run suffix")
+    p.add_argument("--sid_grading_sha256", help="Pin the sibling grading.json for DL Edit Core")
+    p.add_argument("--sid_reasoning_sha256", help="Audit the pinned DL Edit Core MCQ and open export in --records")
     p.add_argument("--split", default="all", choices=("all", "main", "dev"),
                    help="main or dev only: audit that split's records (overrides --records); the dashboard "
                         "names such a run <model>_<split>, so it never overwrites the model's full run")
@@ -846,6 +854,12 @@ def main():
     launch_guard.require_dashboard(args.out_root, args.untracked, "model_audit")
     out_dir = os.path.join(args.out_root, "runs", args.run_name)
     os.makedirs(out_dir, exist_ok=True)
+    if (args.sid_reasoning_regrade or args.sid_grading_sha256 or args.sid_locality_pairs
+            or args.sid_copper_diagnostic or args.sid_refresh_from_sha256 or args.sid_open_trial_from) and not args.sid_reasoning_sha256:
+        p.error("DL Edit Core grading requires --sid_reasoning_sha256")
+    if args.sid_reasoning_sha256:
+        from reasoning_audit import run
+        return run(args, out_dir, generate_all, resolve_instruction(args.instruction), JUDGE_PATH, DEFAULT_OUT_ROOT)
 
     t0 = time.time()
     timings = {}

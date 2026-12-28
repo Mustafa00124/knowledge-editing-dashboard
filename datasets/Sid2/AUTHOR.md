@@ -1,36 +1,28 @@
-# Sid 2 authoring guide
+# Sid Reasoning Dataset authoring
 
-Each `revision/<topic>.json` and `expansion/<topic>.json` contains 20 records in slot order. Slots 01–10 are concepts and 11–20 are roles. The sequence in [build.py](build.py) fixes the intended inference in each slot. The same slot in both files identifies one pair.
+Edit one of the ten topic files in each operation folder. A pair shares a topic and slot, with a related real revision and fictional expansion. The slot mapping in [build.py](build.py) assigns 01–05 to concepts and 06–10 to roles. A slot is not a guarantee that a scenario survived the redesign unchanged.
 
-## Record fields
+## Inputs
 
-| Field | Meaning |
-|---|---|
-| `slot`, `type`, `title` | Two-digit slot string, intended inference and short reviewer title |
-| `fact`, `rule` | Alternative edit targets, each with its own direct and paraphrase prompts |
-| `premises` | Shared background, including bridges from the interventions to the intermediate and the two conclusions |
-| `before`, `after` | Intermediate conclusion before editing and after either intervention. Use null for expansion’s unknown baseline |
-| `support` | Expansion only. Key `fact` contains the complementary rule. Key `rule` contains the complementary assertion |
-| `dl` | Two distinct shared reasoning questions |
-| `near`, `far` | Stable nearby and unrelated controls |
-| `basis` | Source information for the underlying real-world claims |
+- Supply `slot`, `title`, `type`, `background` and `basis`. Background records bridges, assumptions and other fixed knowledge for review only. Basis may name a source or a topic to verify.
+- Write one `reasoning` object with a prompt, five distinct choices and an original answer for revision or null for expansion. Paired operations share the same option set. The builder assigns one order across both operations and every intervention.
+- Write `edits.p1`, optionally `edits.p2`, and `edits.rule`. Each has a direct prompt, a paraphrase, an original answer, an edit target, a list of foils and its own reasoning answer. Include three foils for revision and four for expansion. Each reasoning answer must be one of the shared choices. A revision must change the original reasoning answer.
+- For expansion, include a self-contained `statement` in each intervention. The builder withholds that statement and supplies every other statement for the selected reasoning test. Check that the missing link cannot be recovered from the supplied text alone.
+- Write `near` and `far` as arrays of prompt, stable answer and four foils. Keep both controls identical across the paired operations.
+- Universal restrictions have a concept assertion, a role assertion and a concept axiom. Role chains and transitivity have two role assertions and a role axiom. The other patterns use one editable assertion and one axiom. Additional fixed background is outside this count.
 
-The editable question arrays have these layouts.
+## Open and MCQ authoring
 
-```text
-revision   [prompt, paraphrase, old, new, foil]
-expansion  [prompt, paraphrase, null, new, foil, foil]
-locality   [prompt, stable, foil, foil]
-```
+The builder emits an `open` object next to each MCQ. Write each stem so it works without a list of options. Use `open_direct` or `open_paraphrase` on an edit, and `open_prompt` on reasoning when an option-dependent stem needs revision. The two formats should test the same link and consequence. All locality stems must stand alone. Keep expansion support separate from the edit.
 
-Use null in place of the paraphrase for each DL question. The builder assigns MCQ positions and creates the export. Never present raw author arrays to a model.
+Reasoning can supply `open_answers` mapping a choice to its short-answer equivalent and `accept` mapping a choice to a list of additional valid responses. Check the unedited answer and every intervention in both formats. Choose a precise question over an unbounded set of acceptable examples. A change of wording alone can retain the original proof. When a fact changes, check all dependent answers, explanations, expansion links, controls and evidence before updating the formal binding.
 
-## Review each intervention independently
+## Explaining and checking the inference
 
-1. Check the original fact, rule and background independently. Prefer familiar stored knowledge. For revision, change only one assertion or one rule. Check the original answer, the fact replacement with the old rule, and the old fact with the rule replacement.
-2. For expansion, use a related fictional entity, class or relation. Supply only the complementary premise for the selected edit. Remove the edit and confirm the DL answers no longer follow. State any necessary invented case facts in the relevant question. Reviewer notes are unavailable during evaluation.
-3. Both interventions must produce the same intermediate conclusion and the same answer to each shared DL question. Check two different properties, without relying on the other question. A paraphrase, negation, direct answer copy or second name for the same outcome does not qualify. A missing premise cannot establish a negative answer.
-4. Check scope, witnesses, inverse direction, uniqueness and alternative proofs. A universal restriction alone cannot supply an instance. For transitivity, establish both links. If a property normally works in both directions, make the queried direction explicit.
-5. Read every question in isolation. Avoid pronouns without referents and answer clues. Give three plausible options with one defensible target. Keep the direct answer options and order unchanged in the paraphrase. Match DL targets and choices across operations wherever valid.
-6. Verify that neither edit changes either locality answer. Reuse controls within a pair. Avoid reusing stems across pairs.
-7. Rebuild, run tests and inspect the diagnostic report and rendered record. Preserve the distinction between a structural check, a semantic review and a model audit. See [Sid 1 common issues](../SidsDataset/COMMON_ISSUES.md) for additional examples.
+Supply a `chain` of exactly three plain-language sentences or short passages. State both premises where applicable, explain the rule and relevant background, then give the consequence. In revision, include each intervention’s `explanation` of what changes and why. In expansion, the completed world must be the same regardless of which link is supplied last. A contrasting fact can accompany an expansion support sentence if its subject is distinct and it cannot provide a second path.
+
+Revision also needs `claim`, `why` and two distinct `probes`. Use short phrases or two clauses joined by AND to test the original consequence. Save the web samples for the exact searches produced by `evidence.searches` in `evidence.json`, with links for the sampled results. Read the results for direct assertions and change the scenario if the conclusion looks commonplace. Use `python datasets/Sid2/evidence.py --count` for missing corpus entries. The script counts both probes in Dolma 1.7 and repeats the higher-count query in RedPajama, taking the first in a tie. It calls the SID 1 shared counter and observes its cache, rate limits and stop signal. A changed prompt or answer requires a new search. A count of 100 or more in either corpus requires a documented review or a replacement. When a full Wikipedia article is available through the shared quote checker, store its URL, terms and match count under `articles` using the question and answer as the key. Check whole words after normalizing with `check_quotes.norm`. Write a review note for any matches. Keep unavailable pages separate from zero matches.
+
+## Review
+
+Check every edit in isolation. Confirm that changing one link selects the intended path, that a different path cannot still prove the old answer, and that no edited value needs another simultaneous change. Check the alternative source and its properties, entity identity, direction, witness existence and the scope of the edited rule. Keep each probe intelligible on its own and avoid directly copying the target into the reasoning answer. Review the actual ordered export after rebuilding. Use [Sid 1 common issues](../SidsDataset/COMMON_ISSUES.md) as an additional checklist.

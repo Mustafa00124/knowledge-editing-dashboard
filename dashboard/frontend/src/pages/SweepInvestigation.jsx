@@ -508,7 +508,7 @@ export default function SweepInvestigation() {
           onFix={fix}
           models={models}
           runSettings={[
-            ['Records', `${split === 'screen' ? 'the 10-edit screen (Sid’s Dataset)' : 'dev split'} only, ${dsSize === 'full' ? 'all of it' : `${dsSize} per subset`}; test records are never used`],
+            ['Records', `${split === 'screen' ? 'the 10-edit screen (DL Edit General)' : 'dev split'} only, ${dsSize === 'full' ? 'all of it' : `${dsSize} per subset`}; test records are never used`],
             ['Design', design === 'lhs' ? `Latin hypercube, ${samples} samples + the current settings`
               : design === 'factorial2' ? `two-level factorial, ${centrePoints} centre run${centrePoints === 1 ? '' : 's'} per method`
               : design === 'one_at_a_time' ? 'stage-wise: one setting at a time' : 'every combination'],

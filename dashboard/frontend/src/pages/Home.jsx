@@ -313,9 +313,15 @@ export default function Home() {
   return (
     <div className="home">
       <section className="home-hero">
-        <h1>Sid's Dataset</h1>
-        <p className="home-byline">A structured benchmark for knowledge editing and belief revision</p>
+        <h1>DL Edit</h1>
+        <p className="home-byline">A family of benchmarks for knowledge editing and belief revision</p>
         <div className="home-intro-body">
+          <p className="home-intro">
+            <strong>DL Edit Core 1</strong> tests how an edited premise or rule changes an immediate
+            conclusion. <strong>DL Edit Core 2</strong> uses the same edits and asks a follow-up
+            question that requires additional facts or rules. <strong>DL Edit General</strong> covers
+            a broader range of edits and their consequences.
+          </p>
           <p className="home-intro">
             Knowledge-editing research has increasingly recognized that successfully rewriting an individual
             fact does not necessarily mean that the model's knowledge has been updated. A successful edit must
@@ -326,7 +332,7 @@ export default function Home() {
             systematically organizing these connections and evaluating their consequences.
           </p>
           <p className="home-intro">
-            Sid's Dataset addresses this gap by organizing knowledge and its entailments through Description
+            DL Edit General addresses this gap by organizing knowledge and its entailments through Description
             Logic. ABox, TBox, and RBox distinguish facts about individuals, conceptual rules, and properties of
             relations, respectively. These structures determine what kinds of consequences can follow from an
             edit. The benchmark uses formally verified entailments to construct questions that test whether an
@@ -337,7 +343,7 @@ export default function Home() {
             replacement, and deletion, and to examine the inherent difficulties of modifying a knowledge
             system. In particular, whether knowledge is explicitly represented or only follows from other
             knowledge can fundamentally affect how it can be revised. Some revisions admit multiple logically
-            valid outcomes rather than a unique ground truth. Sid's Dataset explicitly identifies these cases,
+            valid outcomes rather than a unique ground truth. DL Edit General explicitly identifies these cases,
             allowing failures arising from inherent ambiguity to be distinguished from failures of the editing
             method itself.
           </p>

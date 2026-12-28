@@ -172,6 +172,7 @@ def dataset_status(name):
     return {
         "name": name,
         "repository": m.get("repository"),
+        "label": m.get("display_name", name),
         "bytes": sum(f["bytes"] for f in required),
         "present_bytes": sum(f["bytes"] for f in present),
         "installed": complete,
@@ -246,6 +247,8 @@ def download_dataset(name, parts=()):
         if _file_present(root, entry) and _sha256(dest) == entry["sha256"]:
             done += entry["bytes"]
             continue
+        if m.get("local"):
+            raise RuntimeError(f"{name} is a local dataset. Restore its files or rebuild using {m['generator']}.")
         _fetch(entry["url"], dest, entry["sha256"], entry["bytes"])
         done += entry["bytes"]
         say(f"  {entry['path']} ({done / 1e6:.1f} / {total / 1e6:.1f} MB)")
@@ -484,7 +487,7 @@ def catalog():
         items.append({"kind": "component", "name": key, **component, **component_status(key)})
     for name in dataset_names():
         status = dataset_status(name)
-        items.append({"kind": "dataset", "label": name, **status})
+        items.append({"kind": "dataset", **status})
     for model in models_reader.CATALOG:
         items.append({
             "kind": "model",

@@ -61,11 +61,11 @@ export default function SidsDatasetInfoModal({ onClose }) {
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
-        aria-label="About Sid's Dataset"
+        aria-label="About DL Edit General"
       >
         <div className="modal-header">
           <div className="modal-title-group">
-            <h2>Sid's Dataset</h2>
+            <h2>DL Edit General</h2>
             <span className="sids-info-tag">categorization reference</span>
           </div>
           <button type="button" className="btn-plain" onClick={onClose} aria-label="Close">✕</button>

@@ -251,6 +251,7 @@ const FORMAL_TEXT = {
 }
 // What each formal check means (reason.py and fol_check.py).
 const CHECK_NAME = {
+  p1: 'Premise 1', p2: 'Premise 2', rule: 'Rule',
   pre: 'Before the edit: the original answer follows',
   post_determinate: 'After the edit: the new answer follows',
   post_worlds: 'After the edit, in each world: its answer follows',
@@ -265,7 +266,7 @@ const CHECK_NAME = {
 
 // "check: status (detail)" -> {check, status, detail}
 function parseLine(line) {
-  const m = /^([a-z_]+): ([a-z_]+)(?: \((.*)\))?$/s.exec(line || '')
+  const m = /^([a-z0-9_]+): ([a-z_]+)(?: \((.*)\))?$/s.exec(line || '')
   return m ? { check: m[1], status: m[2], detail: m[3] || '' } : { check: '', status: '', detail: line }
 }
 
@@ -358,7 +359,7 @@ function FormalModal({ head, lines, just, onClose }) {
   )
 }
 
-function FormalMark({ status, lines, checker, theory, just }) {
+export function FormalMark({ status, lines, checker, theory, just }) {
   const [open, setOpen] = useState(false)
   if (!status) return null
   const mark = status === 'pass' ? '✓' : status === 'fail' ? '✗' : '–'
@@ -633,7 +634,7 @@ const LOGIC_LABEL = Object.fromEntries([...LOGIC, ...THEORY].map((l) => [l.key, 
 // under the tags whether or not the card is open.
 // The model dots (audit, before the edit) and method dots (after the edit)
 // on one line in a dotted box, the same size; the logic tick stays by the label.
-function DotBox({ models, methods }) {
+export function DotBox({ models, methods }) {
   if (!models && !methods) return null
   return <div className="sids-dot-box">{models}{methods}</div>
 }

@@ -4,6 +4,37 @@ Use [Common issues](COMMON_ISSUES.md) for review guidance and the [historical ar
 
 Keep this list for outstanding work. Record the scope, status, remaining action and how to verify completion. Move completed items to the change history with a commit or evidence link. Keep individual caveats on the records.
 
+## Potential confounds
+
+### 1. Paraphrase difficulty across ABox, TBox and RBox
+
+**Open · Main revision and expansion · 2026-12-26.** Two questions can express the same rule and still differ in difficulty. RBox paraphrases more often change what the model must generate. For example, “Always” becomes “There are no exceptions.” Some ask what a rule implies for arbitrary A, B and C instead of asking for the property name. These differences can affect paraphrase accuracy and the invariance, generalization and overall scores that include it.
+
+The table counts records where the direct and paraphrase MCQs have different target strings. It measures wording changes, including equivalent answers. It does not count incorrect gold labels.
+
+| Reviewed snapshot | ABox | TBox | RBox |
+|---|---:|---:|---:|
+| Revision, all records | 2/80 | 3/60 | 60/60 |
+| Expansion, all records | 0/80 | 3/60 | 40/60 |
+| Revision, eligible for the Headlines paraphrase comparison | 2/60 | 3/58 | 53/53 |
+| Expansion, eligible for the Headlines paraphrase comparison | 0/68 | 2/46 | 17/28 |
+
+The issue extends beyond MCQ. Among the 60 RBox expansion records, 40 open targets change and 30 yes/no pairs reverse polarity. Revision has no paired open variants. All 50 comparable revision yes/no pairs retain the same answer.
+
+**How to check.** Compare each original paraphrase with a version that changes only the question wording and preserves the direct question’s answer, polarity, options and required inference. Use the same edited weights and matched model–record pairs, split by operation and format. Report how the cross-box gaps change. Until then, the observed score difference cannot be attributed to wording alone. Keep logically equivalent paraphrases and label the additional demands separately.
+
+### 2. Role chain coverage across ABox and RBox
+
+**Open · Main revision and expansion.** Among the reviewed non-target MCQ questions, 249 of 260 ABox relational questions test chains, compared with 109 of 268 in RBox. A comparison across all relational questions therefore mixes the effect of the edit type with the difficulty of the reasoning steps.
+
+Headlines compares chain derivations on both sides and separately checks the 94 RBox questions where the edit itself is a chain. Keep the full-box result labeled as unadjusted. Before generalizing beyond chains, check whether each box has enough questions with the same derivation across models, operations and topics. ABox currently has no eligible inverse or symmetry questions and only two subproperty questions.
+
+### 3. Concept reasoning mix and depth across ABox and TBox
+
+**Open · Main revision and expansion.** The full ABox has 60 subsumption, 120 existential and 60 universal conceptual questions. TBox has 62, 147 and 122 respectively, plus 80 equivalence questions. The two operations have almost identical type counts within each box, but non-target filtering changes the balance. In the reviewed sample, 201 of 202 eligible ABox questions have one recorded hop. All 287 TBox questions have at least two.
+
+The Concept subtypes tab gives the three shared types equal weight as a sensitivity check. Compare the hop definitions and direction of inference before attributing residual differences to assertion versus axiom edits. Equivalence has no ABox comparison.
+
 ## Record quality
 
 | Scope | Status | Remaining work and completion check |

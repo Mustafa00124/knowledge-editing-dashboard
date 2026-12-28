@@ -33,11 +33,20 @@ class RealManifestTests(unittest.TestCase):
             with self.subTest(dataset=name):
                 self.assertTrue(m["files"])
                 paths = {f["path"] for f in m["files"]}
+                if m.get("local"):
+                    self.assertEqual(m["name"], name)
+                    self.assertTrue(m["display_name"].strip())
+                    self.assertTrue((sources.ROOT / m["generator"]).is_file())
+                    self.assertRegex(m["source_sha256"], r"^[a-f0-9]{64}$")
                 for f in m["files"]:
-                    self.assertTrue(f["url"].startswith("https://"), f["path"])
-                    self.assertEqual(len(f["sha256"]), 64, f["path"])
+                    self.assertRegex(f["sha256"], r"^[a-f0-9]{64}$", f["path"])
                     self.assertIsInstance(f["bytes"], int)
-                    self.assertNotIn(" ", f["url"], "URLs must be percent-encoded")
+                    if m.get("local"):
+                        self.assertNotIn("url", f)
+                        self.assertGreater(f["bytes"], 0)
+                    else:
+                        self.assertTrue(f["url"].startswith("https://"), f["path"])
+                        self.assertNotIn(" ", f["url"], "URLs must be percent-encoded")
                 for archive in m.get("extract", []):
                     self.assertIn(archive, paths)
                 for step in m.get("build", []):
@@ -88,6 +97,19 @@ class DownloadDatasetTests(unittest.TestCase):
         self.assertTrue((self.root / "bundle" / "inner.json").exists())
         self.assertFalse((self.root / "__MACOSX").exists(), "macOS archive junk is skipped")
         self.assertFalse(status["parts"]["extra"]["installed"], "optional parts stay opt-in")
+
+    def test_local_dataset_displays_its_label_and_never_downloads(self):
+        self.manifest.update(local=True, display_name="DL Edit Core", generator="generate.py")
+        for item in self.manifest["files"]:
+            item.pop("url")
+        (self.root / "SOURCE.json").write_text(json.dumps(self.manifest))
+        status = sources.dataset_status("Toy")
+        self.assertEqual(status["label"], "DL Edit Core")
+        self.assertEqual(status["name"], "Toy")
+        with mock.patch.object(sources, "_fetch") as fetch:
+            with self.assertRaisesRegex(RuntimeError, "generate.py"):
+                sources.download_dataset("Toy")
+            fetch.assert_not_called()
 
     def test_optional_part_downloads_when_asked(self):
         sources.download_dataset("Toy", ["extra"])

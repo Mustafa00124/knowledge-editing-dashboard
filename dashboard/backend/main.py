@@ -38,6 +38,7 @@ import registry
 import results_reader
 import results_headlines
 import sid_responses
+import sid_reasoning
 import sigcache
 import slurm
 from schemas import ArchiveRequest, DownloadRequest, PromoteRequest, SubmitExperimentRequest, SweepRequest, SeedSensitivityRequest
@@ -1629,6 +1630,18 @@ def get_sids_dataset_audit_detail(record: str, model: str):
         return model_audit_reader.audit_detail(record, model)
     except model_audit_reader.AuditRecordMissing:
         raise HTTPException(status_code=404, detail=f"no Sid's Dataset record {record}")
+
+
+@app.get("/api/sid-reasoning/status")
+def get_sid_reasoning_status(topic: str, operation: str, family: str,
+                             edit_format: str = "choice", eval_format: str = "choice",
+                             dataset: str = "Sid2"):
+    """One tab of pre-edit audits, method responses and formal checks."""
+    if dataset not in sid_reasoning.DATASETS:
+        raise HTTPException(status_code=422, detail="Unknown DL Edit Core dataset")
+    if edit_format not in sid_reasoning.FORMATS or eval_format not in sid_reasoning.FORMATS:
+        raise HTTPException(status_code=422, detail="Choose choice or open for each format")
+    return _json(sid_reasoning.status(topic, operation, family, edit_format, eval_format, dataset))
 
 
 @app.get("/api/sids-dataset/method-dots")

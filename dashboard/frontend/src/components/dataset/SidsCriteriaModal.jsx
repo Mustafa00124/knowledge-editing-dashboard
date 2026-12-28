@@ -152,7 +152,7 @@ export default function SidsCriteriaModal({ onClose, onJump }) {
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal sids-info-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true"
-        aria-label="Sid's Dataset criteria">
+        aria-label="DL Edit General criteria">
         <div className="modal-header">
           <div className="modal-title-group">
             <h2>Criteria</h2>

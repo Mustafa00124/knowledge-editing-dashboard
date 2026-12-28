@@ -310,6 +310,10 @@ def exact_answer_label(query, response, salt=""):
     """The verdict for a response that is exactly one candidate (bug 20), or
     None when the judge model has to decide. Only a whole-response match
     counts, so "X, not Y" or "X or Y" still go to the model."""
+    # The SID Reasoning audit already tried whole-answer matches preserving signs.
+    # Punctuation folding here would equate UTC+5 with UTC-5 and 0.92 with 0/92.
+    if query.get("grading_hint") and re.search(r"\d", str(response)):
+        return None
     key = _match_key(response)
     if not key:
         return None
@@ -426,6 +430,11 @@ def answer_prompt(query, response, salt=""):
     for shot, verdict in ANSWER_SHOTS:
         messages.append({"role": "user", "content": _answer_user(shot["question"], shot["response"], shot["candidates"])})
         messages.append({"role": "assistant", "content": json.dumps(verdict)})
+    if query.get("grading_hint"):
+        messages[0]["content"] += (
+            "\nApply this guidance only to the last question. Each listed alternative can satisfy the reference "
+            "by itself. Accept equivalent wording. Require the stated detail. An example alone cannot state "
+            "a general rule. " + query["grading_hint"])
     messages.append({"role": "user", "content": _answer_user(query["prompt"], response, candidates)})
     return messages, sides, values
 

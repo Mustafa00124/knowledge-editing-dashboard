@@ -26,10 +26,14 @@ const EDIT_TYPES = [
   ['Text/Behavior Modification', 'Text / Behavior'],
 ]
 
-// The page shows either Sid dataset or another benchmark
+// The page shows a DL Edit dataset or another benchmark
 // (ours under datasets/ and the literature survey's, docs/benchmark_survey),
 // picked by type bucket first. The choice is remembered across visits.
 const MODE_KEY = 'datasets.mode'
+const REASONING = {
+  SidReasoning1: ['DL Edit Core 1', 'The direct conclusion from one rule and one or two premises'],
+  SidReasoning2: ['DL Edit Core 2', 'Extended reasoning with explicit fixed facts and rules'],
+}
 
 function bucketCount(benchmarks, id) {
   return benchmarks.filter(b => (id === 'all' || b.bucket === id) && b.status !== 'no_data').length
@@ -38,8 +42,12 @@ function bucketCount(benchmarks, id) {
 export default function Datasets() {
   const [mode, setModeState] = useState(() => {
     const saved = localStorage.getItem(MODE_KEY)
-    return ['sid2', 'other'].includes(saved) ? saved : 'sid'
+    // The former Sid2 tab showed the extended questions.
+    if (saved === 'sid2') return 'SidReasoning2'
+    return saved === 'sid' || saved === 'other' || Object.hasOwn(REASONING, saved) ? saved : 'SidReasoning1'
   })
+  const reasoning = REASONING[mode]
+  const counterpart = mode === 'SidReasoning1' ? 'SidReasoning2' : 'SidReasoning1'
   // /api/dataset-buckets: buckets plus every benchmark with its bucket, or null until loaded.
   const [catalog, setCatalog] = useState(null)
   const [catalogError, setCatalogError] = useState(null)
@@ -87,7 +95,7 @@ export default function Datasets() {
   // Derived, not stored: switching to a subset with no companion locality
   // file silently drops back to its edits rather than showing an empty list.
   const localityActive = showLocality && Boolean(subset?.localityFile)
-  const { data, loading, error, page, setPage, totalPages } = useDatasetPage(benchmark, missing || mode === 'sid2' ? null : subset, viewMode, pageSize, localityActive)
+  const { data, loading, error, page, setPage, totalPages } = useDatasetPage(benchmark, missing || reasoning ? null : subset, viewMode, pageSize, localityActive)
 
   // A download started here makes its benchmark
   // browsable as soon as it finishes, without a reload.
@@ -147,8 +155,8 @@ export default function Datasets() {
 
       <div className="datasets-mode-row">
         <span className="sids-rv-seg" role="radiogroup" aria-label="Which datasets to show">
-          {[['sid', "Sid's Dataset", 'Our own dataset'],
-            ['sid2', 'Sid 2 Dataset', 'Compare fact and rule edits on paired scenarios'],
+          {[...Object.entries(REASONING).map(([id, labels]) => [id, ...labels]),
+            ['sid', 'DL Edit General', 'Our original dataset for generalization after editing'],
             ['other', `Other datasets${catalog ? ` · ${bucketCount(catalog.benchmarks, 'all')}` : ''}`,
               'Every other benchmark: ours under datasets/ and the ones from the literature survey, by type']]
             .map(([key, label, title]) => (
@@ -158,7 +166,7 @@ export default function Datasets() {
         </span>
         {mode === 'sid' && (
           <button type="button" className="dataset-help-btn" onClick={() => setInfoFor('SidsDataset')}
-            aria-label="About Sid's Dataset" title="Overview, rubrics and categorization">?</button>
+            aria-label="About DL Edit General" title="Overview, rubrics and categorization">?</button>
         )}
       </div>
 
@@ -248,7 +256,8 @@ export default function Datasets() {
         </div>
       )}
 
-      {mode === 'sid2' && <Sid2Browser />}
+      {reasoning && <Sid2Browser dataset={mode} label={reasoning[0]} description={reasoning[1]}
+        counterpart={REASONING[counterpart][0]} onCompare={() => setMode(counterpart)} />}
       {mode === 'sid' && !missing && <SidsDatasetBrowser />}
 
       {showBenchmark && !missing && !hasSubsets && benchmark !== 'SidsDataset' && (

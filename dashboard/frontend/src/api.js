@@ -222,6 +222,8 @@ export const api = {
   // Model audit (Sid's Dataset, before editing): per-model summaries, then one run's every response.
   modelAudit: () => req('/model-audit'),
   // Sid's Dataset records, for the Datasets page's SID browser.
+  sidReasoningStatus: (dataset, topic, operation, family, edit_format, eval_format) =>
+    req(`/sid-reasoning/status?${new URLSearchParams({ dataset, topic, operation, family, edit_format, eval_format })}`),
   sidsDatasetRecords: () => req('/sids-dataset/records'),
   sidsDatasetMethodDots: (source) =>
     req(`/sids-dataset/method-dots${source ? `?source=${encodeURIComponent(source)}` : ''}`),

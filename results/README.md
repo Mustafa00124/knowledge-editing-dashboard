@@ -1,5 +1,19 @@
 # Results
 
+## DL Edit
+
+| Dashboard tab | Main results | Dataset ID |
+| --- | --- | --- |
+| DL Edit Core 1 | `main/dl_edit_core_1/` | `SidReasoning1` |
+| DL Edit Core 2 | `main/dl_edit_core_2/` | `SidReasoning2` |
+| DL Edit General | `main/dl_edit_general/` (link to `main/run_experiment/`) | `SidsDataset` |
+
+The [paired report](main/dl_edit_paired/README.md) includes [premise and rule misses](main/dl_edit_paired/prerequisites.md).
+Each Core audit stores its raw files in `model_audit/runs/<run>/dl_edit_core_1/` or `dl_edit_core_2/`.
+On the shared filesystem the old numbered paths are relative links. The unnumbered `main/sid_reasoning/` stores the earlier single-edition results.
+
+## Directory layout
+
 Experiment output is written here and is normally not tracked by git. Two
 exceptions: `model_audit/`, whose four shared instruct-model audits include
 the response-level evidence displayed on the Model audit dashboard page, and
