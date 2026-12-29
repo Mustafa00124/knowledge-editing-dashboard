@@ -28,6 +28,56 @@ def norm(text):
     return ' '.join(str(text).lower().strip(' .').split())
 
 
+class AnswerRetractionTests(unittest.TestCase):
+    def test_context_only_retraction(self):
+        rid = "biology-replace-0001"
+        root = Path(__file__).resolve().parents[2] / "datasets/SidsDataset/records"
+        rec = json.loads((root / "biology/replace" / (rid + ".json")).read_text())
+        key = "functional@choice"
+        query = rec["queries"]["functional"]["variants"][0]
+        payloads = []
+        for step in (0, 1):
+            answer = query["new_answer" if step else "original_answer"]
+            generate = Mock(return_value=[(answer, answer)])
+            payload = S.collect_generations([{"sids": {"id": rid}}], {rid: rec}, "raw", None,
+                                            generate, step, formats=("choice",),
+                                            context_control=True, only_key=key)
+            prefix = S.edit_context(rec) + " " if step else ""
+            generate.assert_called_once_with([prefix + query["prompt"]])
+            self.assertEqual(list(payload["records"][0]["queries"]), [key])
+            payloads.append(payload)
+        S.judge_steps(payloads, {rid: rec}, FakeJudge())
+        base = S.baseline_labels(payloads[0], {rid: rec})
+        metrics = S.compute_metrics(S.scored_items(payloads[1], {rid: rec}, base))
+        self.assertEqual(metrics["records"], 1)
+        self.assertEqual(metrics["by_format"]["functional"]["choice"]["pass"], 1)
+
+
+    def test_revision_mcq_is_distinct_from_default(self):
+        path = Path(__file__).resolve().parents[2] / "datasets/SidsDataset/records/biology/replace/biology-replace-0001.json"
+        rec = json.loads(path.read_text())
+        queries = {q["key"]: q for q in S.record_queries(rec)}
+        self.assertEqual(queries["functional"]["format"], "yes_no")
+        q = queries["functional@choice"]
+        self.assertTrue(q["variant"])
+        self.assertEqual(q["format"], "choice")
+        self.assertEqual(q["original_answer"], "None of the above")
+        self.assertEqual(q["new_answer"], rec["edit"]["original"])
+        self.assertNotIn(rec["edit"]["object"], q["question"])
+        audit = {a["key"]: a for a in S.AQ.audited_queries(rec, variants=True)}
+        self.assertEqual(audit[q["key"]]["expected"], q["original_answer"])
+        self.assertNotIn(q["key"], {a["key"] for a in S.AQ.audited_queries(rec)})
+        opts = audit[q["key"]]["query"]["options"]
+        self.assertEqual(len(set(opts)), 5)
+        for prompt in [sids_requests.render_prompt(q["question"], "fewshot"),
+                       sids_requests.chat_messages(q["question"])[-1]["content"]]:
+            for option in opts:
+                self.assertEqual(prompt.count(option), 1)
+        for letter, answer in zip("ABCDE", opts):
+            side = "NEW" if answer == q["new_answer"] else "ORIGINAL" if answer == q["original_answer"] else "OTHER"
+            self.assertEqual(J.exact_answer_label(S.judge_query(q), letter)["label"], side)
+
+
 class FakeJudge:
     """Labels by exact (normalised) match against the candidates the real
     judge would be shown, through judge.answer_prompt, so the letter

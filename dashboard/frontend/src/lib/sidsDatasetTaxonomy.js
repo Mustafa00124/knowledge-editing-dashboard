@@ -82,7 +82,7 @@ export const EDITS_PER_CELL_GOAL = 10
 // records in the main revision split.
 export const QUERY_TYPES = [
   { key: 'direct', label: 'Direct', count: 1, metric: 'rewrite', description: "The edited fact asked as a question, in the edit's own wording." },
-  { key: 'functional', label: 'Functional', count: 1, metric: 'answer retraction', description: 'The old answer asked yes/no: after a revision it is ruled out (expects no; a many-valued edit still expects yes); after a contraction it expects "I don\'t know". None on expansion.' },
+  { key: 'functional', label: 'Answer retraction', count: 1, metric: 'answer retraction', description: 'Revision tests the old claim with a yes/no question and a multiple-choice question. Choose the false statement, or None of the above when all four are true. Contraction expects uncertainty where a yes/no question is available. Expansion has no old claim.' },
   {
     key: 'contextual',
     label: 'Contextual',

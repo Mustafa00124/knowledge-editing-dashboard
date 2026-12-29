@@ -1,4 +1,4 @@
-"""Pre-edit DL Edit Core MCQ and open questions. Keep these results outside DL Edit General's summary glob."""
+"""Pre-edit DL Edit Core MCQ and open questions. Keep these results outside GenKEdit's summary glob."""
 from collections import defaultdict
 import fcntl
 from hashlib import sha256

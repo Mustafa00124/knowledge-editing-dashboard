@@ -1,4 +1,9 @@
-# Sid's Dataset
+# GenKEdit
+
+For a fresh checkout, run `python datasets/SidsDataset/retraction_mcq.py --write`
+from the repository root to add the 200 answer retraction MCQs. Run the
+same command without `--write` to verify them. Download the [in-context
+results](https://github.com/Mustafa00124/knowledge-editing-dashboard/releases/tag/genkedit-retraction-20261229) for per-record responses and scores.
 
 *A structured benchmark for knowledge editing and belief revision*
 
@@ -12,7 +17,7 @@ requiring different forms of reasoning. Existing benchmarks investigate
 aspects of this problem, but lack a unified framework for systematically
 organizing these connections and evaluating their consequences.
 
-Sid's Dataset addresses this gap by organizing knowledge and its
+GenKEdit addresses this gap by organizing knowledge and its
 entailments through Description Logic. ABox, TBox, and RBox distinguish
 facts about individuals, conceptual rules, and properties of relations,
 respectively. These structures determine what kinds of consequences can
@@ -25,7 +30,7 @@ replacement, and deletion, and to examine the inherent difficulties of
 modifying a knowledge system. In particular, whether knowledge is explicitly
 represented or only follows from other knowledge can fundamentally affect how
 it can be revised. Some revisions admit multiple logically valid outcomes
-rather than a unique ground truth. Sid's Dataset explicitly identifies these
+rather than a unique ground truth. GenKEdit explicitly identifies these
 cases, allowing failures arising from inherent ambiguity to be distinguished
 from failures of the editing method itself.
 
@@ -113,6 +118,18 @@ dev split keeps the original single example.
 |  | Concept reasoning, relational reasoning or premise revision (by edit kind, below) | 4 | 4 on revision and expansion, 4 on contraction when both cases apply, otherwise 2 |
 | Locality | Unrelated near; Unrelated far | 1, 1 | 1, 1 |
 
+**Answer retraction**. Each of the 200 main revisions keeps its original
+yes/no probe and adds `functional@choice`. Four statements are true under
+the original record. Choose **None of the above** before editing, then
+select the old claim as false after revision. Three other statements concern
+the same topic and stay true. The new claim is omitted. The old claim appears
+five times in each position A through D per topic. Each position also holds
+20 ABox, 15 TBox and 15 RBox answers across topics. None is always E, so
+report baseline and post-edit scores separately and check position bias.
+Expansion has no old claim. Contraction withdraws a claim without making it
+false. Neither gets this variant. Use `python retraction_mcq.py` to check
+the records or add `--write` to rebuild. Earlier runs have no MCQ scores.
+
 Main revisions add two conditional questions after negation, conjunction and disjunction.
 Each asks about a different fictional beacon. The model chooses True, False or Unknown.
 Before revision both answers are Unknown. After revision the incoming claim establishes
@@ -129,7 +146,7 @@ that the other beacon is unlit by modus tollens. See [the rules](SPEC.md#proposi
 | RBox edit | Relational reasoning of the edited axiom’s kind |
 | Belief set revision, or an edit with two ways out | Premise revision: joint, conditional, forward |
 
-**Question modalities** (2026-12-12; called formats until 2026-12-13, and still `format` in the data and flags). Every question is tagged with its answer type, its modality, in `format`: `open` (a free answer), `choice` (options in the question), `yes_no` or `true_false` (the propositional questions). A question may also carry `variants`, the same question in other formats, each with its own prompt and answers (`options` for choice, `polarity` for yes/no: whether it asks about the new or the old value). A question with one right answer can have all three formats; one without (many valid answers, comparisons, absent facts) keeps choice and yes/no only. The functional question stays yes/no. Variant keys add `@<format>` to the question's key (`derived[2]@choice`, `direct@yes_no2` for a second yes/no). Runs edit and evaluate on the questions as written by default; `run_experiment.py --sids_edit_formats` builds the edit from the direct question's versions (one edit per chosen format) and `--sids_eval_formats` also asks variants, which are reported by format and never mixed into the headline scores. There are three modalities, open, choice and yes/no; true/false is the yes/no modality worded as a statement, used only by the propositional questions, and never a variant. Main reasoning questions carry variants where the other modalities are unambiguous (revision: ABox `staging/abox_variants.py`, TBox/RBox `staging/rule_reasoning.py`; contraction and expansion: `staging/align_contraction*.py`, `staging/align_expansion*.py`), and since 2026-12-13 so do the direct, contextual, paraphrase, cross-lingual and unrelated questions (`staging/modalities/`: `build_direct.py`, where a contextual question's variants are its direct question's behind the same sentence; `build_paraphrase.py`; `build_xl.py` and `build_xl_rbox.py`, written in Chinese and Spanish; `build_unrel.py`, whose yes/no versions carry `reference` and polarity `true` or `false`, since an unrelated question has no old or new value): an open question gets a choice version and yes/no in both polarities (the direct question only the new one where a functional question already asks the old value), a choice question yes/no in both, a yes/no question a choice version (and an open one where it reads naturally). The dashboard shows each question in its default modality; clicking its modality tag opens every modality it is written in. Tags: `question_formats.py --write` (main split; the frozen dev split is read from its wording). The shared rules live in `experiments/model_audit/audit_queries.py`.
+**Question modalities** (2026-12-12; called formats until 2026-12-13, and still `format` in the data and flags). Every question is tagged with its answer type, its modality, in `format`: `open` (a free answer), `choice` (options in the question), `yes_no` or `true_false` (the propositional questions). A question may also carry `variants`, the same question in other formats, each with its own prompt and answers (`options` for choice, `polarity` for yes/no: whether it asks about the new or the old value). A question with one right answer can have all three formats; one without (many valid answers, comparisons, absent facts) keeps choice and yes/no only. Answer retraction defaults to yes/no and adds a choice variant on revision. Variant keys add `@<format>` to the question's key (`derived[2]@choice`, `direct@yes_no2` for a second yes/no). Runs edit and evaluate on the questions as written by default; `run_experiment.py --sids_edit_formats` builds the edit from the direct question's versions (one edit per chosen format) and `--sids_eval_formats` also asks variants, which are reported by format and never mixed into the headline scores. There are three modalities, open, choice and yes/no; true/false is the yes/no modality worded as a statement, used only by the propositional questions, and never a variant. Main reasoning questions carry variants where the other modalities are unambiguous (revision: ABox `staging/abox_variants.py`, TBox/RBox `staging/rule_reasoning.py`; contraction and expansion: `staging/align_contraction*.py`, `staging/align_expansion*.py`), and since 2026-12-13 so do the direct, contextual, paraphrase, cross-lingual and unrelated questions (`staging/modalities/`: `build_direct.py`, where a contextual question's variants are its direct question's behind the same sentence; `build_paraphrase.py`; `build_xl.py` and `build_xl_rbox.py`, written in Chinese and Spanish; `build_unrel.py`, whose yes/no versions carry `reference` and polarity `true` or `false`, since an unrelated question has no old or new value): an open question gets a choice version and yes/no in both polarities (the direct question only the new one where a functional question already asks the old value), a choice question yes/no in both, a yes/no question a choice version (and an open one where it reads naturally). The dashboard shows each question in its default modality; clicking its modality tag opens every modality it is written in. Tags: `question_formats.py --write` (main split; the frozen dev split is read from its wording). The shared rules live in `experiments/model_audit/audit_queries.py`.
 
 ## 2. What we measure
 

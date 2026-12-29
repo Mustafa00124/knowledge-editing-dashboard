@@ -28,7 +28,7 @@ ORDER = {'model': MODELS, 'edit': FORMATS, 'op': ['replace', 'insert'],
          'box': ['abox', 'tbox', 'rbox'], 'fmtgroup': ['Open', 'MCQ', 'Yes/no · yes', 'Yes/no · no']}
 
 
-# Neither truth-value questions nor old-claim probes have format alternatives.
+# The reviewed cohort used only yes/no for truth-value and old-claim probes.
 FIXED = ('propositional', 'functional')
 CASE = ['model', 'rid', 'base']
 

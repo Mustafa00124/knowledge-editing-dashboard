@@ -4,7 +4,7 @@ import { api } from '../../api.js'
 import Markdown from '../../lib/miniMarkdown.jsx'
 
 // The CRITERIA.md checklist, as datasets/SidsDataset/criteria.py reports it.
-// Opened from the Criteria button above Sid's Dataset browser. Manual rules
+// Opened from the Criteria button above GenKEdit browser. Manual rules
 // come first and are informational: reviewers mark records and questions
 // green, orange or red on the record cards (SidsReviewDots); expanding a rule here
 // shows its guidance (the <details> part of CRITERIA.md), counts per reviewer and each flagged item. Automated
@@ -152,7 +152,7 @@ export default function SidsCriteriaModal({ onClose, onJump }) {
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal sids-info-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true"
-        aria-label="DL Edit General criteria">
+        aria-label="GenKEdit criteria">
         <div className="modal-header">
           <div className="modal-title-group">
             <h2>Criteria</h2>

@@ -1,4 +1,4 @@
-# Sid's Dataset: specification
+# GenKEdit: specification
 
 Our own knowledge-editing benchmark. This file is the specification the
 records are built against. The relations we use, their
@@ -1687,7 +1687,7 @@ declining to answer counts as `SAME`.
 
 ### Editing runs
 
-`run_experiment.py` scores every Sid's Dataset run this way, as evaluation
+`run_experiment.py` scores every GenKEdit run this way, as evaluation
 mode `sid` (`experiments/run_experiment/sid_evaluation.py`). It is the
 default and the only scoring for this dataset: `--evaluation_modes` `auto`
 (the runner's default) and `original` (the dashboard's default) both mean

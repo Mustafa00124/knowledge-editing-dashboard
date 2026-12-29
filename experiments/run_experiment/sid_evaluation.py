@@ -315,7 +315,7 @@ def generate_answers(model, tok, prompts, device, fmt, max_new_tokens=MAX_NEW_TO
 
 
 def collect_generations(requests, records, fmt, tok, generate, step, case_offset=0, answer_one=None,
-                        formats=("default",), context_control=False):
+                        formats=("default",), context_control=False, only_key=None):
     """Ask every query of every request's record, in the run's evaluation
     formats (--sids_eval_formats, audit_queries.wanted: by default each
     question as written, no variants). `generate(prompts)` answers
@@ -326,7 +326,12 @@ def collect_generations(requests, records, fmt, tok, generate, step, case_offset
     for i, request in enumerate(requests):
         rid = request["sids"]["id"]
         rec = records[rid]
-        for q in record_queries(rec):
+        queries = record_queries(rec)
+        if only_key is not None:
+            queries = [q for q in queries if q["key"] == only_key and AQ.wanted(formats, q["format"], q["variant"])]
+            if len(queries) != 1:
+                raise ValueError(f"Expected one eligible {only_key} on {rid}")
+        for q in queries:
             if not AQ.wanted(formats, q["format"], q["variant"]):
                 continue
             question = q["question"]
@@ -678,7 +683,7 @@ def compute_metrics(items, payloads_for_fluency=()):
         "by_operation": by_operation,
         "by_format": by_format(all_items),
         "labels": dict(sorted(labels.items())),
-        "records": len({i["record_id"] for i in items}),
+        "records": len({i["record_id"] for i in all_items}),
     }
 
 

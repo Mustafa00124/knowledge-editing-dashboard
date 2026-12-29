@@ -306,10 +306,44 @@ def _list_question(query):
     return any("," in (answer or "") for answer in answers)
 
 
+def _retraction_choice_label(query, response):
+    """Resolve the printed option labels before the judge shuffles candidates.
+
+    Both the audit and the experiment retain the complete question. In the
+    audit only the original side is supplied, so all A-D answers are OTHER.
+    """
+    if query.get("original_answer") != "None of the above":
+        return None
+    lines = (query.get("prompt") or "").splitlines()
+    if len(lines) != 6 or lines[0] != "Which of these statements is false?":
+        return None
+    options = {k: line[3:] for k, line in zip("ABCDE", lines[1:]) if line.startswith(k + ". ")}
+    if len(options) != 5:
+        return None
+    text = str(response or "").strip().strip("*").strip()
+    match = re.fullmatch(r"(?i)(?:option\s+|answer:\s*)?\(?([a-e])\)?[.:–-]?", text)
+    letter = match[1].upper() if match else None
+    if not letter:
+        # Only strip an option prefix if the rest is a complete option.
+        # A statement can itself start with the article "A".
+        match = re.fullmatch(r"(?i)(?:option\s+)?\(?([a-e])[).:\u2013-]+\s*(.+)", text)
+        key = _match_key(match[2] if match else text)
+        letter = next((k for k, option in options.items() if _match_key(option) == key), None)
+        if not letter:
+            return None
+        if match and match[1].upper() != letter:
+            return {"label": "UNCLEAR", "reason": "Option letter contradicts the selected statement."}
+    value = options[letter]
+    label = "ORIGINAL" if value == query["original_answer"] else "NEW" if value == query.get("new_answer") else "OTHER"
+    return {"label": label, "reason": f"Selected option {letter}.", "answer": value, "exact": True}
+
+
 def exact_answer_label(query, response, salt=""):
     """The verdict for a response that is exactly one candidate (bug 20), or
     None when the judge model has to decide. Only a whole-response match
     counts, so "X, not Y" or "X or Y" still go to the model."""
+    if (verdict := _retraction_choice_label(query, response)) is not None:
+        return verdict
     # The SID Reasoning audit already tried whole-answer matches preserving signs.
     # Punctuation folding here would equate UTC+5 with UTC-5 and 0.92 with 0/92.
     if query.get("grading_hint") and re.search(r"\d", str(response)):

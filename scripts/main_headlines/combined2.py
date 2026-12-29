@@ -80,7 +80,7 @@ def extract():
 
 
 def pair():
-    from pairs import disjoint, se, DATA, direct_key
+    from pairs import disjoint, se, DATA, direct_key, snapshot_queries
     recs = {r['id']:r for r in se.sids_requests.load_records(DATA/'records')}
     with (BASE/BATCH/'records.csv').open() as stream:
         ids = {r['record_id'] for r in csv.DictReader(stream) if r['assigned_formats']=='open|choice'}
@@ -90,7 +90,7 @@ def pair():
     for rid in ordinary:
         rec = recs[rid]
         groups = defaultdict(dict)
-        for q in se.record_queries(rec):
+        for q in snapshot_queries(rec):
             kind, fmt, key = q['query_type'], q['format'], q['key']
             fixed = kind in ('functional', 'propositional')
             if (not fixed and fmt not in FORMATS) or not disjoint(q) or q['rule']=='worlds' or q.get('indeterminate'):

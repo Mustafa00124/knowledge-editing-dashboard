@@ -135,7 +135,7 @@ export default function SweepInvestigation() {
   // factorial2: method -> fraction p ('' is the default), and centre runs.
   const [fraction, setFraction] = useState({})
   const [centrePoints, setCentrePoints] = useState(3)
-  // dev (Sid's Dataset: 40 edits), or screen (10 of them) for a Latin hypercube.
+  // dev (GenKEdit: 40 edits), or screen (10 of them) for a Latin hypercube.
   const [split, setSplit] = useState('dev')
   const [label, setLabel] = useState('')
   const [seed, setSeed] = useState(0)
@@ -508,7 +508,7 @@ export default function SweepInvestigation() {
           onFix={fix}
           models={models}
           runSettings={[
-            ['Records', `${split === 'screen' ? 'the 10-edit screen (DL Edit General)' : 'dev split'} only, ${dsSize === 'full' ? 'all of it' : `${dsSize} per subset`}; test records are never used`],
+            ['Records', `${split === 'screen' ? 'the 10-edit screen (GenKEdit)' : 'dev split'} only, ${dsSize === 'full' ? 'all of it' : `${dsSize} per subset`}; test records are never used`],
             ['Design', design === 'lhs' ? `Latin hypercube, ${samples} samples + the current settings`
               : design === 'factorial2' ? `two-level factorial, ${centrePoints} centre run${centrePoints === 1 ? '' : 's'} per method`
               : design === 'one_at_a_time' ? 'stage-wise: one setting at a time' : 'every combination'],

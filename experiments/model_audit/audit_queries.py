@@ -107,7 +107,7 @@ def infer_format(qtype, item):
     if qtype == "propositional":
         return "true_false"
     if qtype == "functional":
-        return "yes_no"
+        return "choice" if item.get("options") else "yes_no"
     answers = [item.get("original_answer"), item.get("new_answer")] if "reference" not in item \
         else [item.get("reference")]
     plain = [format_answer_key(a) for a in answers if a is not None]

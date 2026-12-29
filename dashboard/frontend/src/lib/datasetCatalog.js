@@ -170,7 +170,7 @@ export const PAGE_SIZES = [5, 10, 20, 50]
 // Display label where it differs from the object key (keys stay identifier-safe
 // since they're also the URL path segment / datasets/ directory name).
 export const BENCHMARK_LABELS = {
-  SidsDataset: "DL Edit General",
+  SidsDataset: "GenKEdit",
   AlteredRiddles: 'Altered Riddles',
 }
 

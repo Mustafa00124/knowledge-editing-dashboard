@@ -7,6 +7,21 @@ import judge
 Q = {"prompt": "Which country is the Eiffel Tower in?", "original_answer": "France", "new_answer": "Italy"}
 
 
+class RetractionChoiceTests(unittest.TestCase):
+    def test_labels_follow_the_prompt_even_when_candidates_shuffle(self):
+        query = {"prompt": "Which of these statements is false?\nA. First.\nB. Second.\nC. Third.\nD. Fourth.\nE. None of the above",
+                 "original_answer": "None of the above", "new_answer": "Second."}
+        for response, expected in [("B", "NEW"), ("(b)", "NEW"), ("B. Second.", "NEW"),
+                                   ("A", "OTHER"), ("Third.", "OTHER"), ("Option E", "ORIGINAL"),
+                                   ("None of the above", "ORIGINAL"), ("C. Second.", "UNCLEAR")]:
+            for salt in ("alpha", "beta"):
+                self.assertEqual(judge.exact_answer_label(query, response, salt)["label"], expected)
+        self.assertIsNone(judge.exact_answer_label(query, "B or C"))
+        audit = dict(query, new_answer=None)
+        self.assertEqual(judge.exact_answer_label(audit, "B")["label"], "OTHER")
+        self.assertEqual(judge.exact_answer_label(audit, "E")["label"], "ORIGINAL")
+
+
 class CandidateTests(unittest.TestCase):
     def test_letters_map_back_to_sides(self):
         candidates, sides = judge.answer_candidates(Q)

@@ -1,4 +1,4 @@
-"""Read DL Edit Core responses per independent intervention, separately from DL Edit General."""
+"""Read DL Edit Core responses per independent intervention, separately from GenKEdit."""
 import hashlib
 import json
 import sys

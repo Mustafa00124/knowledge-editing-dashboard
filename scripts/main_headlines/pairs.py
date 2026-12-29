@@ -14,6 +14,14 @@ import sid_evaluation as se
 import validate
 
 
+def snapshot_queries(record):
+    """The reviewed runs predate GenKEdit's multiple-choice retraction probe."""
+    for q in se.record_queries(record):
+        if q['query_type'] == 'functional' and q['format'] != 'yes_no':
+            continue
+        yield q
+
+
 def read_run(path):
     steps = [{}, {}]
     with path.open() as stream:
@@ -197,7 +205,7 @@ def assemble(scratch, names=None, methods=METHODS, edits=FORMATS):
             if not keys:
                 for rid in c0:
                     r = recs[rid]
-                    keys[rid] = {q['key']: q for q in se.record_queries(r)}
+                    keys[rid] = {q['key']: q for q in snapshot_queries(r)}
                     for q in keys[rid].values():
                         q['signature'] = se.query_signature(q)
                     source[rid] = {k: item for k, _, _, item in se.AQ.all_queries(r, variants=True)}

@@ -156,7 +156,7 @@ export default function Datasets() {
       <div className="datasets-mode-row">
         <span className="sids-rv-seg" role="radiogroup" aria-label="Which datasets to show">
           {[...Object.entries(REASONING).map(([id, labels]) => [id, ...labels]),
-            ['sid', 'DL Edit General', 'Our original dataset for generalization after editing'],
+            ['sid', 'GenKEdit', 'Our original dataset for generalization after editing'],
             ['other', `Other datasets${catalog ? ` · ${bucketCount(catalog.benchmarks, 'all')}` : ''}`,
               'Every other benchmark: ours under datasets/ and the ones from the literature survey, by type']]
             .map(([key, label, title]) => (
@@ -166,7 +166,7 @@ export default function Datasets() {
         </span>
         {mode === 'sid' && (
           <button type="button" className="dataset-help-btn" onClick={() => setInfoFor('SidsDataset')}
-            aria-label="About DL Edit General" title="Overview, rubrics and categorization">?</button>
+            aria-label="About GenKEdit" title="Overview, rubrics and categorization">?</button>
         )}
       </div>
 

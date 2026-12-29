@@ -201,8 +201,10 @@ function VariantsModal({ row, recOperation, label, dots, methodDots, onClose }) 
                     <DotBox methods={methodDots?.(v.key)} />
                   </td>
                   <td>
-                    {v.prompt}
-                    {v.options?.length > 0 && <span className="sids-variant-options">options: {v.options.join(' · ')}</span>}
+                    {row.key === 'functional' && v.format === 'choice'
+                      ? <span style={{ whiteSpace: 'pre-line' }}>{v.prompt}</span>
+                      : v.prompt}
+                    {row.key !== 'functional' && v.options?.length > 0 && <span className="sids-variant-options">options: {v.options.join(' · ')}</span>}
                     {v.polarity && recOperation !== 'insert' && v.reference == null && <span className="sids-variant-options">asks about the {v.polarity === 'new' ? 'new' : 'old'} value</span>}
                   </td>
                   <td className="sids-answer">{v.reference != null ? (

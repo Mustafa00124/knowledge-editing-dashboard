@@ -484,6 +484,8 @@ def parse_args():
                    help="Reuse matching audit responses and share missing pre-edit generations across paired runs")
     p.add_argument("--sids_thinking_audit", help="Also evaluate the same weights with native thinking and this audit")
     p.add_argument("--sids_audit_run", help="Model-specific audit run name for the sid_main prior knowledge filter")
+    p.add_argument("--sids_retraction_mcq_only", action="store_true",
+                   help="GenKEdit in-context control on functional@choice alone, before and after revision")
     p.add_argument("--sids_operations", help="Comma-separated replace,insert,delete within the split")
     p.add_argument("--sids_ids", help="Comma-separated record IDs within the split")
     p.add_argument("--sids_require_format", action="store_true", help="Skip unavailable edit formats instead of falling back")
@@ -748,10 +750,14 @@ def main():
     # queries (ground_truth None). See evaluation_config.resolve_modes.
     from evaluation_config import resolve_modes
     is_sids = bool(all_requests) and all("sids" in r for r in all_requests)
+    if args.sids_retraction_mcq_only and not (
+            context_control and is_sids and not native and args.sids_operations == "replace"
+            and args.sids_eval_formats == ("choice",) and not args.smoke):
+        raise SystemExit("Retraction MCQ requires edit_context, --sids_operations replace and --sids_eval_formats choice")
     if context_control and not native:
         if not is_sids or not requests:
             raise SystemExit("Edit in context requires Sid's Dataset records")
-        args.evaluation_modes = ["sid_main"]
+        args.evaluation_modes = ["sid"] if args.sids_retraction_mcq_only else ["sid_main"]
     if args.cue_bias_v1:
         if not (is_sids and args.edit_mode == 'single' and args.split == 'test' and
                 not args.smoke and args.evaluation_modes == ['sid'] and
@@ -760,6 +766,8 @@ def main():
         import cue_bias
         requests, cue_bank = cue_bias.prepare(requests)
     format_metadata = {}
+    if args.sids_retraction_mcq_only:
+        format_metadata["sids_query_key"] = "functional@choice"
     formats_by_record = {}
     if is_sids:
         import sids_requests
@@ -1352,7 +1360,8 @@ def main():
                 payload = sid_evaluation.collect_generations(
                     scored_requests, sid_records, sids_prompt_format, tok,
                     lambda prompts: sid_evaluation.generate_answers(model, tok, prompts, device, sids_prompt_format),
-                    step, group_start, formats=args.sids_eval_formats, context_control=context_control)
+                    step, group_start, formats=args.sids_eval_formats, context_control=context_control,
+                    only_key=format_metadata.get("sids_query_key"))
             if args.cue_bias_v1:
                 cue_bias.collect(cue_bank, scored_requests, sids_prompt_format, tok,
                                  lambda prompts: sid_evaluation.generate_answers(
