@@ -38,6 +38,38 @@ class EditContextTests(unittest.TestCase):
         rec["edit"]["statement"] = "A, a new concept, implies B."
         self.assertEqual({p.get("level") for p in probes(1).values()}, {None, "rule"})
 
+    def test_plain_variant_preserves_questions_and_baseline(self):
+        rec = records()[REPLACE]
+        rec["edit"]["statement"] = "A."
+        req = [{"sids": {"id": REPLACE}}]
+        for step in (0, 1):
+            for collect in (SE.collect_generations, M.collect_probes):
+                prompts = {}
+                for style in ("plain", "explicit"):
+                    seen = []
+                    def generate(batch, *args):
+                        seen.extend(batch)
+                        return [("ok", "ok")] * len(batch)
+                    payload = collect(req, {REPLACE: rec}, "raw", None, generate, step,
+                                      context_control=True, context_format=style)
+                    prompts[style] = seen
+                    if collect is SE.collect_generations:
+                        for item in payload["records"][0]["queries"].values():
+                            if step:
+                                self.assertEqual(item["edit_context"], SE.edit_context(rec, style))
+                            else:
+                                self.assertNotIn("edit_context", item)
+                self.assertTrue(prompts["explicit"])
+                explicit = SE.edit_context(rec)
+                self.assertEqual(prompts["plain"], [q.replace(explicit, "A.", 1) if step else q
+                                                    for q in prompts["explicit"]])
+        q = SE.record_queries(rec)[0]
+        answer = dict(question=q["question"], format=q["format"], expected=SE.expected_fields(q),
+                      edit_context="A.", edit_context_format="plain")
+        self.assertTrue(SE.compatible_answer(q, answer))
+        self.assertFalse(SE.compatible_answer(q, dict(answer, edit_context="B.")))
+        self.assertEqual(SE.edit_context(records()[DELETE], "plain"), SE.edit_context(records()[DELETE]))
+
     def test_same_questions_in_paired_scores(self):
         common = dict(record_id=REPLACE, box="abox", query_type="derived")
         plain = [dict(common, key=str(i), score=s) for i, s in enumerate([0, 1, None, 1])]

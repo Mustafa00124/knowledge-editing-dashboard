@@ -484,6 +484,8 @@ def parse_args():
                    help="Reuse matching audit responses and share missing pre-edit generations across paired runs")
     p.add_argument("--sids_thinking_audit", help="Also evaluate the same weights with native thinking and this audit")
     p.add_argument("--sids_audit_run", help="Model-specific audit run name for the sid_main prior knowledge filter")
+    p.add_argument("--edit_context_format", choices=("explicit", "plain"), default="explicit",
+                   help="GenKEdit in-context prefix. Plain gives just the statement before the question.")
     p.add_argument("--sids_retraction_mcq_only", action="store_true",
                    help="GenKEdit in-context control on functional@choice alone, before and after revision")
     p.add_argument("--sids_operations", help="Comma-separated replace,insert,delete within the split")
@@ -750,6 +752,8 @@ def main():
     # queries (ground_truth None). See evaluation_config.resolve_modes.
     from evaluation_config import resolve_modes
     is_sids = bool(all_requests) and all("sids" in r for r in all_requests)
+    if args.edit_context_format == "plain" and (not context_control or native):
+        raise SystemExit("Plain context requires GenKEdit with --method edit_context")
     if args.sids_retraction_mcq_only and not (
             context_control and is_sids and not native and args.sids_operations == "replace"
             and args.sids_eval_formats == ("choice",) and not args.smoke):
@@ -766,6 +770,8 @@ def main():
         import cue_bias
         requests, cue_bank = cue_bias.prepare(requests)
     format_metadata = {}
+    if context_control and is_sids:
+        format_metadata["edit_context_format"] = args.edit_context_format
     if args.sids_retraction_mcq_only:
         format_metadata["sids_query_key"] = "functional@choice"
     formats_by_record = {}
@@ -1361,7 +1367,7 @@ def main():
                     scored_requests, sid_records, sids_prompt_format, tok,
                     lambda prompts: sid_evaluation.generate_answers(model, tok, prompts, device, sids_prompt_format),
                     step, group_start, formats=args.sids_eval_formats, context_control=context_control,
-                    only_key=format_metadata.get("sids_query_key"))
+                    only_key=format_metadata.get("sids_query_key"), context_format=args.edit_context_format)
             if args.cue_bias_v1:
                 cue_bias.collect(cue_bank, scored_requests, sids_prompt_format, tok,
                                  lambda prompts: sid_evaluation.generate_answers(
@@ -1385,7 +1391,8 @@ def main():
                     return sid_evaluation.generate_answers(model, tok, prompts, device, sids_prompt_format)
                 probes = sid_main_evaluation.collect_probes(scored_requests, sid_records, sids_prompt_format, tok,
                                                             generate_probes, step, group_start,
-                                                            context_control=context_control, formats=args.sids_eval_formats)
+                                                            context_control=context_control, formats=args.sids_eval_formats,
+                                                            context_format=args.edit_context_format)
                 if step and formats_by_record:
                     for entry in probes["records"]:
                         entry["trained_formats"] = formats_by_record[entry["record_id"]]

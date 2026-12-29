@@ -142,6 +142,9 @@ def pick_runs(source=DEFAULT_SOURCE, *, include_control=False):
             continue
         method, model = summary.get("method"), summary.get("model")
         if method == CONTROL:
+            # A newer secondary prompt run must not replace the original control dots.
+            if summary.get("edit_context_format", "explicit") != "explicit":
+                continue
             if not include_control or source != "main_shared" or summary.get("split") == "dev":
                 continue
             if Path(summary.get("data_path") or "").name != "records":

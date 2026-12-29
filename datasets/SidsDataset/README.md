@@ -280,3 +280,16 @@ Humans and agents (Codex and Claude) mark every record and question green or red
 | Ambiguous framing | 8% | more than one fair answer, unclear negation or scope |
 | Record hygiene | 5% | out-of-date notes, wrong labels, evidence problems |
 | Edit design | 4% | clashes with firmly held knowledge, contested facts |
+
+### In-context prompt comparison
+
+[Download the full three-model comparison](https://github.com/Mustafa00124/knowledge-editing-dashboard/releases/tag/genkedit-context-20261229).
+Use the release ZIP for the paired CSV and judged responses. On the dashboard
+runner, pass `--edit_context_format plain` as an extra argument with
+`--method edit_context` to put the statement directly before each question.
+The default `explicit` format instructs the model to accept the edit even if
+it conflicts with prior knowledge. The comparison covers 200 revisions and
+200 expansions, all available modalities and the main evaluation probes.
+The plain variant removes the entire instruction. Neither version changes
+the underlying chat template. Contractions retain the withdrawal instruction
+and are outside this comparison.

@@ -227,7 +227,8 @@ def record_probes(rec, context_control=False, formats=("default",)):
     return out
 
 
-def collect_probes(requests, records, fmt, tok, generate, step, case_offset=0, context_control=False, formats=("default",)):
+def collect_probes(requests, records, fmt, tok, generate, step, case_offset=0, context_control=False, formats=("default",),
+                   context_format="explicit"):
     """Ask every extra probe of every request's record. `generate(prompts,
     long)` answers rendered prompts at once ([(answer, raw)]); long=True is
     the reasoning batch (no cut, REASONING_MAX_NEW_TOKENS). Returns the
@@ -238,7 +239,7 @@ def collect_probes(requests, records, fmt, tok, generate, step, case_offset=0, c
         rec = records[rid]
         for key, kind, base, question, level in record_probes(rec, context_control, formats):
             if context_control and step:
-                question = SE.edit_context(rec) + " " + question
+                question = SE.edit_context(rec, context_format) + " " + question
             prompt = (render_reasoning(question, fmt, tok) if kind == "reasoning"
                       else sids_requests.render_prompt(question, fmt, tok))
             rows[kind].append((i, rid, rec, key, kind, base, question, level, prompt))
