@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Reproduce the DL-Edit result tables or plan repeated dashboard runs."""
+import argparse
+import hashlib
+import os
+from pathlib import Path
+
+from scripts.reproduction import tuning
+
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "scripts/reproduction/data"
+
+
+def verify_files():
+    for line in (DATA / "SHA256SUMS").read_text().splitlines():
+        digest, name = line.split("  ")
+        if hashlib.sha256((DATA / name).read_bytes()).hexdigest() != digest:
+            raise SystemExit(f"Checksum mismatch in {name}. Restore the original snapshot.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, help="LaTeX output path (default results.tex)")
+    parser.add_argument("--audit", action="store_true", help="print additional robustness checks")
+    parser.add_argument("--strict", action="store_true", help="exit 1 on any numeric difference from PDF")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--paper", action="store_true", help="show nominal pre-rounding grid as in Table 13")
+    mode.add_argument("--sensitivity", action="store_true", help="try 16 alternate semantic judgments")
+    mode.add_argument("--run-experiments", action="store_true", help="dashboard dry run unless --submit")
+    group = parser.add_argument_group("experiment mode")
+    action = group.add_mutually_exclusive_group()
+    action.add_argument("--plan-only", action="store_true", help="print commands offline")
+    action.add_argument("--submit", action="store_true", help="submit after dashboard validation")
+    group.add_argument("--suite", choices=["current", "earlier", "both", "tuning"])
+    group.add_argument("--method", choices=list(tuning.EDITORS))
+    group.add_argument("--model", choices=list(tuning.MODELS))
+    group.add_argument("--edit-format", choices=["choice", "open"])
+    args = parser.parse_args()
+    verify_files()
+    if args.run_experiments:
+        if args.output or args.audit or args.strict:
+            parser.error("Table options cannot be used with --run-experiments.")
+        from scripts.reproduction.experiments import run_experiments
+        run_experiments(suite=args.suite or "current", method=args.method, model=args.model,
+                        edit_format=args.edit_format, plan_only=args.plan_only, submit=args.submit)
+        return 0
+    if any([args.plan_only, args.submit, args.suite, args.method, args.model, args.edit_format]):
+        parser.error("Experiment options require --run-experiments.")
+    for var in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
+        os.environ[var] = "1"
+    from scripts.reproduction import analysis, latex, tables
+    configs, selected, passing = tuning.select(DATA)
+    print(f"Tuning: {passing}/{sum(map(len, configs.values()))} eligible, {len(selected)} winners.")
+    if args.audit:
+        from scripts.reproduction import audit, tuning_audit
+        audit.check_inputs(DATA)
+        total = tuning_audit.verify(DATA)
+        print(f"Verified {total:,} paired tuning probes.")
+    results = tables.build(DATA, *analysis.compute(DATA, args.sensitivity, args.audit))
+    note = ("Matched formats, archived grades. Table 13 shows the executed grid. "
+            "The paper gives 1.875 for the smallest Qwen and SmolLM LTI factors. "
+            "Both ran at 1.88.")
+    output = ROOT / "results.tex"
+    if args.paper:
+        # Derive the planned quarter-step from the unscaled centre, never from the PDF.
+        row = next(r for r in results[13] if r[0] == "NLL factor")
+        for j in range(1, len(row)):
+            grid = row[j].split(", ")
+            nominal = float(grid[2])/4
+            if float(grid[0]) != float(f"{nominal:.3g}"):
+                raise ValueError("Unexpected quarter-step on NLL grid")
+            grid[0] = f"{nominal:g}"
+            row[j] = ", ".join(grid)
+        note = ("Manuscript comparison using archived grades. Table 13 shows nominal quarter-steps. "
+                "The actual Qwen and SmolLM minima were 1.88 after rounding to three significant digits.")
+        output = ROOT / "results-paper.tex"
+    if args.sensitivity:
+        note = r"\textbf{Sensitivity check.} Sixteen alternative grading decisions. " + note.split(". ", 1)[1]
+        output = ROOT / "results-sensitivity.tex"
+    output = args.output or output
+    differences = tables.compare(results)
+    for n, label, col, ref, val in differences:
+        print(f"  Table {n} | {label} | {col} | paper {ref} | computed {val}")
+    output.write_text(latex.document(results, note), encoding="utf8")
+    print(f"Wrote {output}. Total numeric differences: {len(differences)}.")
+    known = [(13, "NLL factor", m, "1.875", "1.88") for m in ["Qwen", "SmolLM"]]
+    if args.strict:
+        return int(bool(differences))
+    return int(not args.sensitivity and differences != ([] if args.paper else known))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

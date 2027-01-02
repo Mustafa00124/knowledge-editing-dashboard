@@ -1,0 +1,837 @@
+diff --git a/experiments/run_experiment/run_experiment.py b/experiments/run_experiment/run_experiment.py
+index 1e6d60ca52ab00e77392491a89c777e7a4c83c2b..b6c9a86e4d7c877275758f5f1fa630001c633044 100644
+--- a/experiments/run_experiment/run_experiment.py
++++ b/experiments/run_experiment/run_experiment.py
+@@ -385,6 +385,15 @@ def parse_args():
+     p.add_argument("--expected_dataset_hash", default=None)
+     p.add_argument("--comparison_attempt", type=int, default=0,
+                    help="Dashboard retry identifier for native comparisons, independent of the seed")
++    core_mode = p.add_mutually_exclusive_group()
++    core_mode.add_argument("--core1_collect", choices=("choice", "open", "gold"), help="Pinned Core 1 raw response collection")
++    core_mode.add_argument("--core1_trial", action="store_true", help="Pinned, small DL Edit Core 1 compatibility trial")
++    p.add_argument("--core1_tune", action="store_true",
++                   help="With --core1_collect choice: hyperparameter tuning on the record subset in "
++                        "experiments/dl_edit_tuning/subset.json, written to results/investigations/dl_edit_tuning")
++    p.add_argument("--core1_best", action="store_true",
++                   help="With --core1_collect: the full Core 1 run at the tuned settings, written to "
++                        "results/main/dl_edit_best_settings so the default main runs stay as they are")
+     p.add_argument("--native_comparison", choices=("RippleEdits", "MQuAKE"),
+                    help="Frozen 100-case comparison with benchmark-specific cloze edits and scoring")
+     from splits import CHOICES as split_choices
+@@ -661,6 +670,17 @@ def _now():
+ def main():
+     args = parse_args()
+     triple = args.sids_triple_protocol
++    if args.core1_tune:
++        if args.core1_collect != "choice":
++            raise SystemExit("--core1_tune needs --core1_collect choice")
++        if args.out_root == DEFAULT_OUT_ROOT:
++            # Tuning runs never share a folder with the main runs.
++            args.out_root = os.path.join(PROJECT_ROOT, "results/investigations/dl_edit_tuning")
++    if args.core1_best:
++        if not args.core1_collect or args.core1_tune:
++            raise SystemExit("--core1_best needs --core1_collect and not --core1_tune")
++        if args.out_root == DEFAULT_OUT_ROOT:
++            args.out_root = os.path.join(PROJECT_ROOT, "results/main/dl_edit_best_settings")
+     launch_guard.require_dashboard(args.out_root, args.untracked, "run_experiment")
+     sys.path.insert(0, args.easyedit_path)
+     sys.path.insert(0, EXP_DIR)
+@@ -703,23 +723,31 @@ def main():
+     # The split is applied to the full file before --ds_size slices it, so
+     # "the first 20" means the first 20 records of this split.
+     import splits
+-    native = args.native_comparison
++    core1 = args.core1_trial or args.core1_collect
++    if core1 and args.native_comparison:
++        raise SystemExit("Choose a single comparison")
++    native = ("Core1Trial" if args.core1_trial else "Core1") if core1 else args.native_comparison
+     if native:
+         import benchmark_data
+         import benchmark_eval
+-        sample = benchmark_data.load_sample(args.data_path, args.expected_dataset_hash)
++        if core1:
++            import core1_smoke
++            sample = core1_smoke.sample(args)
++        else:
++            sample = benchmark_data.load_sample(args.data_path, args.expected_dataset_hash)
+         if (sample["benchmark"] != native or args.split != "test" or args.smoke
+-                or args.method not in ("ft", "lora", "alphaedit", "loco", "rome", "edit_context")
++                or (args.method not in ("ft", "lora", "alphaedit", "loco", "rome", "edit_context")
++                    and not (core1 and args.method == "lti"))
+                 or args.edit_mode != (None if context_control else "single")
+                 or args.evaluation_modes not in (["auto"], ["original"])
+                 or args.sids_edit_formats != ("default",) or args.sids_eval_formats != ("default",)
+                 or args.sids_operations or args.sids_ids or args.sids_require_format
+-                or args.ds_size not in (None, benchmark_data.SIZE)):
++                or (args.ds_size is not None if core1 else args.ds_size not in (None, benchmark_data.SIZE))):
+             raise SystemExit("Use scripts/benchmark_comparison.py for the frozen native comparison")
+         # The sampler already selected held-out examples before shuffling.
+         all_requests = sample["records"]
+         args.dataset_benchmark = native
+-        args.dataset_subset = "sid-comparison-100"
++        args.dataset_subset = ("core1-smoke" if args.core1_trial else "tune-choice" if args.core1_tune else args.core1_collect) if core1 else "sid-comparison-100"
+     else:
+         all_requests = load_requests(args.data_path, None)
+     if (triple or args.sids_combined) and not all("sids" in r for r in all_requests):
+@@ -1033,12 +1061,17 @@ def main():
+     import loss_log
+     loss_log.start(os.path.join(run_dir, "loss.jsonl"))
+     if native:
+-        comparison = benchmark_eval.Evaluator(sample, context_control, samples_dir)
++        if core1:
++            tok = AutoTokenizer.from_pretrained(hparams.model_name)
++            core1_smoke.render(requests, tok)
++            comparison = core1_smoke.Evaluator(context_control, samples_dir, tok, requests)
++        else:
++            comparison = benchmark_eval.Evaluator(sample, context_control, samples_dir)
+         format_metadata["native_comparison"] = native
+         format_metadata["comparison_attempt"] = args.comparison_attempt
+         format_metadata["sample_seed"] = sample["seed"]
+         format_metadata["rewrite_count"] = sum(len(r["edits"]) for r in requests)
+-    evaluation_config = (dict(benchmark=native, version=1, prompt_format="raw", do_sample=False)
++    evaluation_config = (dict(benchmark=native, version=1, prompt_format="chat" if core1 else "raw", do_sample=False)
+                          if native else semantic.metadata())
+
+     # Written into hparams.yaml (not just summary.json) because that file
+@@ -1215,6 +1248,11 @@ def main():
+         question (sids_requests.select_edit_versions). Steps, groups and
+         evaluation stay per record; only what the method is handed grows."""
+         if native:
++            if core1 and args.method == "lti":
++                inputs = benchmark_data.inputs(chunk, "rome")
++                for item, row in zip(inputs, chunk, strict=True):
++                    item["sids"] = dict(statement=row["statement"])
++                return inputs
+             return benchmark_data.inputs(chunk, args.method)
+         if sids_prompt_format is None or args.sids_edit_formats == ("default",):
+             return chunk
+diff --git a/experiments/run_experiment/sid_reasoning_protocol.py b/experiments/run_experiment/sid_reasoning_protocol.py
+index 16428202ee4d16d12e90d25a1aadb8ce7b86c8f3..b5718b6d49495709ec5793f8bd8e306f3d9587a0 100644
+--- a/experiments/run_experiment/sid_reasoning_protocol.py
++++ b/experiments/run_experiment/sid_reasoning_protocol.py
+@@ -1,5 +1,9 @@
+ """Independent edit and evaluation formats for one DL Edit Core intervention."""
+
++from itertools import combinations
++import re
++
++
+ # Dataset IDs are part of the audited records and their hashes. Result paths
+ # can change independently, with the legacy Sid2 archive kept separate.
+ DATASET_FOLDERS = {
+@@ -51,20 +55,114 @@ def probe(record, edit, key, fmt):
+     return result
+
+
+-def request(record, arm, edit_format, eval_format):
+-    """Return one edit and its five evaluations. Reset between requests."""
++def _plain(text):
++    return " ".join(re.findall(r"\w+", text.casefold()))
++
++
++def _links(record, paths, world):
++    """Read only active premise/rule declarations, in the verified proof's order."""
++    if record.get("dataset") != "SidReasoning1" or record["operation"] != "revision":
++        raise ValueError("Revision hints require a DL Edit Core 1 revision")
++    edits = {e["key"]: e for e in record["interventions"]}
++    if not paths or world not in paths or not paths[world]:
++        raise ValueError(f"Missing proof for {record['id']} / {world}")
++    *facts, conclusion = paths[world]
++    target = (record["reasoning"]["original_answer"] if world == "before"
++              else edits[world]["reasoning_answer"])
++    if conclusion.get("kind") != "conclusion" or conclusion.get("text") != target:
++        raise ValueError(f"Stale proof conclusion for {record['id']} / {world}")
++    allowed = {key: "rule" if key == "rule" else "premise" for key in edits}
++    fixed = {q["key"]: "rule" if q["kind"] == "rule" else "premise"
++             for q in record.get("fixed_knowledge", []) if world in q["applies_to"]}
++    allowed.update(fixed)
++    links = {}
++    for step in facts:
++        key, text = step.get("key"), step.get("text")
++        if (key not in allowed or key in links or step.get("kind") != allowed[key]
++                or not text or "?" in text or _plain(text) == _plain(target)):
++            raise ValueError(f"Invalid support in {record['id']} / {world}: {key}")
++        links[key] = text
++    if (sum(allowed[k] == "rule" for k in links) != 1 or len(links) not in (2, 3)
++            or fixed.keys() - links.keys()
++            or (world == "before" and links.keys() != edits.keys())
++            or (world != "before" and world not in links)):
++        raise ValueError(f"Incomplete proof for {record['id']} / {world}")
++    return links
++
++
++def _with_support(query, support, answer):
++    """Exactly the same declaration-prefix convention as an expansion."""
++    prefix = " ".join(support.values())
++    # A proper supporting fact can contain the answer word. Preserve it for
++    # the full-support diagnostic and flag possible copying for analysis.
++    overlap = bool(_plain(answer)) and f" {_plain(answer)} " in f" {_plain(prefix)} "
++    return dict(query, prompt=" ".join([*support.values(), query["prompt"]]),
++                support=support, hint_keys=list(support), answer_in_support=overlap)
++
++
++def revision_hints(record, paths, fmt):
++    """Pre-edit diagnostics over every subset of the original Core 1 links.
++
++    Pass the record's paths mapping from chains.json. Level names use the
++    intervention order even if the proof starts with p2. Keep 'none' as the
++    shared baseline and 'all' strictly as an unedited-model diagnostic.
++    """
++    links = _links(record, paths, "before")
++    # No edit, post-edit answers or edited declarations in the audit prompt.
++    base = probe(record, dict(record["interventions"][0], support={}), "reasoning", fmt)
++    base.pop("new_answer")
++    base.pop("new_accept", None)
++    keys = [e["key"] for e in record["interventions"]]
++    levels = {}
++    for size in range(len(keys) + 1):
++        for given in combinations(keys, size):
++            name = "none" if not given else "all" if size == len(keys) else "+".join(given)
++            support = {k: v for k, v in links.items() if k in given}
++            levels[name] = _with_support(base, support, base["original_answer"])
++    return levels
++
++
++def request(record, arm, edit_format, eval_format, *, paths=None, hint="none"):
++    """One edit and its five evaluations. Reset before each independent edit.
++
++    By default keep the original revision baseline or expansion support.
++    For Core 1 revisions, 'others' supplies every other active declaration
++    on the edited path. Use specific keys (e.g. 'p2+alt_class') for subsets.
++    For expansions, 'others' uses the plain declarations without contrast examples.
++    Only the reasoning probe changes. Never give the edited link itself.
++    """
+     edit = next((e for e in record["interventions"] if e["key"] == arm), None)
+     if edit is None:
+         raise ValueError(f"Missing intervention {record['id']} {arm}")
+     direct = probe(record, edit, "direct", edit_format)
++    queries = {key: probe(record, edit, key, eval_format) for key in PROBES}
++    if hint != "none":
++        if record["operation"] == "expansion":
++            links = {e["key"]: e.get("declaration") for e in record["interventions"] if e["key"] != arm}
++            if (hint != "others" or not all(links.values()) or links.keys() != edit["support"].keys()):
++                raise ValueError("Expansion comparison requires all other declarations")
++            if paths is not None:
++                proof = {s["key"]: s["text"] for s in paths["complete"] if s.get("key") in links}
++                if links != proof:
++                    raise ValueError("Stale expansion declarations")
++                links = proof
++            queries["reasoning"] = probe(record, dict(edit, support={}), "reasoning", eval_format)
++        else:
++            links = _links(record, paths, arm)
++            del links[arm]
++        keys = list(links) if hint == "others" else hint.split("+")
++        if not keys or len(set(keys)) != len(keys) or set(keys) - links.keys():
++            raise ValueError(f"Unavailable post-edit hint {hint!r} for {record['id']} / {arm}")
++        support = {k: v for k, v in links.items() if k in keys}
++        q = queries["reasoning"]
++        queries["reasoning"] = _with_support(q, support, q["new_answer"])
+     return dict(record_id=record["id"], operation=record["operation"], arm=arm,
+                 edit_format=edit_format, eval_format=eval_format,
+-                edit={"prompt": direct["prompt"], "target": direct["new_answer"]},
+-                queries={key: probe(record, edit, key, eval_format) for key in PROBES})
++                edit={"prompt": direct["prompt"], "target": direct["new_answer"]}, queries=queries)
+
+
+ def fixed_probe(item, fmt):
+-    """A pre-edit check on a non-intervened link, never supplied to the model as context."""
++    """Standalone pre-edit knowledge check for a link outside the set of edits."""
+     if fmt not in FORMATS:
+         raise ValueError(f"Unknown format {fmt}")
+     q = dict(format=fmt, prompt=item["prompt"], original_answer=item["original_answer"])
+diff --git a/experiments/run_experiment/core1_smoke.py b/experiments/run_experiment/core1_smoke.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..712d82ed1d30948d55bed5d8fd90116d7c086ff3
+--- /dev/null
++++ b/experiments/run_experiment/core1_smoke.py
+@@ -0,0 +1,160 @@
++"""Core 1 compatibility trials and pinned raw response collection. Grade separately."""
++from hashlib import sha256
++import json
++from pathlib import Path
++
++from itertools import combinations
++from sid_reasoning_protocol import FORMATS, request, revision_hints, completed_probe
++from core_success import match_target
++from sids_requests import render_prompt, training_target
++
++ROOT = Path(__file__).resolve().parents[2]
++BASE = ROOT / "datasets/SidReasoning1"
++SCREEN = ROOT / "results/main/dl_edit_paired/expansion_screen/core1_strict.json"
++SUBJECTS = ROOT / "datasets/SidPaired/core1_subjects.json"
++CASES = {"biology-01-revision", "biology-06-expansion"}
++# Hyperparameter tuning: a fixed record subset, edited and asked in multiple choice only.
++TUNING = ROOT / "experiments/dl_edit_tuning/subset.json"
++TUNING_ROOT = ROOT / "results/investigations/dl_edit_tuning"
++
++
++def sources():
++    files = [p.read_bytes() for p in (BASE / "records.json", SCREEN, BASE / "chains.json")]
++    digest = sha256(b"core1-hints-v1\0" + b"".join(files) + SUBJECTS.read_bytes()).hexdigest()
++    live, screened, chains = map(json.loads, files)
++    pool = [r for r in live if r["operation"] == "revision"] + screened
++    if len(pool) != 200 or len({r["id"] for r in pool}) != 200:
++        raise ValueError("Incomplete joint Core 1 set")
++    return digest, pool, {r["id"]: r["paths"] for r in chains}
++
++
++def hint_queries(record, paths, arm, edit_format, fmt, first):
++    """Keep original-world hints and post-edit proof hints separate."""
++    before, after = {}, {}
++    def hinted(level):
++        return request(record, arm, edit_format, fmt, paths=paths, hint=level)["queries"]["reasoning"]
++
++    others = hinted("others")
++    after["others"] = others
++    if record["operation"] == "revision":
++        # Pre-edit diagnostics are shared across arms, including the full original chain.
++        if first:
++            before = {k: v for k, v in revision_hints(record, paths, fmt).items() if k != "none"}
++        keys = others["hint_keys"]
++        for n in range(1, len(keys)):
++            for subset in combinations(keys, n):
++                key = "+".join(subset)
++                after[key] = hinted(key)
++    else:
++        # Standard expansion support includes examples. Also test plain declarations.
++        before["others"] = others
++        if first:
++            before["complete"] = completed_probe(record, fmt)
++    if any(arm in q["hint_keys"] for q in after.values()):
++        raise ValueError("Post-edit hint supplies the intervention")
++    return {"before": before, "after": after}
++
++
++def sample(args):
++    digest, records, chains = sources()
++    subjects = json.loads(SUBJECTS.read_bytes())
++    mode = getattr(args, "core1_collect", None)
++    if mode and ((mode == "gold") != (args.method == "edit_context")):
++        raise ValueError("The gold condition is exclusive to edit_context")
++    if (Path(args.data_path).resolve() != (BASE / "records.json").resolve()
++            or args.expected_dataset_hash != digest or (not mode and "trial_runs" not in Path(args.out_root).parts)):
++        raise ValueError("Core 1 smoke requires pinned inputs and a trial folder for smoke runs")
++    tune = getattr(args, "core1_tune", False)
++    keep = set(json.loads(TUNING.read_bytes())["records"]) if tune else None
++    if tune:
++        out = Path(args.out_root).resolve()
++        if (mode != "choice" or not keep or not keep <= {r["id"] for r in records}
++                or (out != TUNING_ROOT.resolve() and "trial_runs" not in out.parts)):
++            raise ValueError("Core 1 tuning edits its own record subset in multiple choice, outside the main results")
++    evals = ("choice",) if tune else FORMATS
++    rows = []
++    for rec in records:
++        rid = rec["id"]
++        if (rid not in keep) if tune else (not mode and rid not in CASES):
++            continue
++        for edit in rec["interventions"]:
++            arm = edit["key"]
++            spans = subjects[rid][arm]
++            if rec["operation"] == "revision":
++                statement, = [s["text"] for s in chains[rid][arm] if s.get("key") == arm]
++            else:
++                statement = edit["declaration"]
++            formats = (mode,) if mode else (("gold",) if args.method == "edit_context" else FORMATS)
++            for fmt in formats:
++                subject = spans if isinstance(spans, str) else spans[int(fmt == "open")]
++                pair = {ev: request(rec, arm, "choice" if fmt == "gold" else fmt, ev) for ev in evals}
++                direct = next(iter(pair.values()))["edit"]
++                prompt = direct["prompt"]
++                if not subject or prompt.split(" A. ", 1)[0].count(subject) != 1:
++                    raise ValueError((rid, arm, subject, prompt))
++                inp = dict(prompt=prompt, subject=subject, target_new=training_target(direct["target"]),
++                           ground_truth=pair["open" if fmt == "open" else "choice"]["queries"]["direct"]["original_answer"])
++                # Tuning scores the plain questions only, so it asks no hinted ones.
++                hints = {ev: dict(before={}, after={}) if tune else
++                         hint_queries(rec, chains[rid], arm, "choice" if fmt == "gold" else fmt,
++                                      ev, edit is rec["interventions"][0]) for ev in evals}
++                rows.append(dict(hints=hints, id=f"{rid}/{arm}/{fmt}", edits=[inp], statement=statement,
++                                 queries={k:v["queries"] for k,v in pair.items()}))
++    wanted = sum(len(r["interventions"]) for r in records if r["id"] in keep) if tune else 490
++    if len(rows) != (wanted if mode else 5 if args.method == "edit_context" else 10):
++        raise ValueError("Incomplete smoke selection")
++    return dict(records=rows, seed=args.seed, benchmark="Core1" if mode else "Core1Trial")
++
++
++def render(rows, tok):
++    for row in rows:
++        edit, = row["edits"]
++        raw = edit["prompt"]
++        chat = render_prompt(raw, "chat", tok)
++        pos = chat.rindex(raw) + raw.index(edit["subject"])
++        edit.update(prompt=chat, template=chat[:pos] + "{}" + chat[pos+len(edit["subject"]):])
++        if edit["template"].format(edit["subject"]) != chat:
++            raise ValueError("Subject does not reconstruct edit")
++
++
++class Evaluator:
++    def __init__(self, context, folder, tok, rows):
++        self.expected = {phase: sum(len(r["queries"][fmt]) + len(r["hints"][fmt][phase])
++                                     for r in rows for fmt in r["queries"]) for phase in ("before", "after")}
++        self.context, self.folder, self.tok = context, Path(folder), tok
++        self.empty = []
++        self.counts = {"before": 0, "after": 0}
++
++    def evaluate(self, rows, step, ask):
++        from sid_evaluation import edit_context
++        traces = []
++        for row in rows:
++            prefix = ""
++            if self.context and step:
++                prefix = edit_context(dict(edit=dict(statement=row["statement"]), edit_operation="replace")) + " "
++            for fmt, queries in row["queries"].items():
++                levels = row["hints"][fmt]["after" if step else "before"]
++                for kind, q in list(queries.items()) + [("reasoning:" + k, v) for k,v in levels.items()]:
++                    traces.append(dict(id=row["id"], fmt=fmt, kind=kind, prompt=prefix + q["prompt"],
++                                       target=q.get("new_answer", q["original_answer"]), original=q["original_answer"],
++                                       support=q.get("support"), answer_in_support=q.get("answer_in_support"),
++                                       original_accept=q.get("original_accept", []),
++                                       accept=q.get("new_accept", []), options=q.get("options")))
++        for start in range(0, len(traces), 10):
++            batch = traces[start:start+10]
++            answers = ask([render_prompt(x["prompt"], "chat", self.tok) for x in batch], 32)
++            for x, answer in zip(batch, answers, strict=True):
++                if not answer.strip():
++                    self.empty.append((step, x["id"], x["fmt"], x["kind"]))
++                rid, arm, _ = x["id"].split("/")
++                x["response"] = answer
++                x["literal_match"] = bool(match_target(rid, arm, dict(options=x["options"], new_answer=x["target"]),
++                                                       x["fmt"], x))
++        self.counts["after" if step else "before"] += len(traces)
++        (self.folder / f"core1_step_{step:06d}.json").write_text(json.dumps(traces, indent=2))
++        return dict.fromkeys(("edit_succ", "portability", "locality", "fluency"))
++
++    def summary(self):
++        if self.counts != self.expected:
++            raise ValueError(f"Incomplete trial {self.counts}")
++        return dict(before={}, after={}, responses=self.counts, empty=self.empty)
+diff --git a/experiments/run_experiment/core_success.py b/experiments/run_experiment/core_success.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..595e0a7aa6df78c10cfa77a4bee0ef87a5f78de0
+--- /dev/null
++++ b/experiments/run_experiment/core_success.py
+@@ -0,0 +1,153 @@
++"""DL Edit Core pre-edit eligibility. Only call after generation. No targets enter prompts."""
++
++import re
++from collections import defaultdict
++
++
++def normalize(text):
++    text = text.casefold().strip().translate(str.maketrans("’−", "'-")).rstrip(".! ")
++    return re.sub(r"^(a|an|the) ", "", " ".join(text.split()))
++
++
++# Reviewed equivalents scoped to the question and target, never substring matches.
++EQUIVALENTS = {
++    ("biology-06-revision", "p1", "donkey"): ("female donkey",),
++    ("biology-07-revision", "p1", "tiger"): ("male tiger",),
++    ("chemistry-01-revision", "p1", "base-forming gas"): ("basic",),
++    ("chemistry-09-revision", "rule", "fully miscible"): ("they mix uniformly",),
++    ("finance-01-revision", "p1", "euro area"): ("eurozone",),
++    ("finance-06-revision", "rule", "acquired firm's"): ("subsidiary",),
++    ("finance-07-revision", "p1", "pepsico alone"): ("pepsico",),
++    ("geography-03-revision", "p1", "on the right"): ("right",),
++    ("geography-03-revision", "rule", "keep to the right lane"): ("right lane", "right-hand lane"),
++    ("history-04-revision", "rule", "right to left"): ("from right to left",),
++    ("physics-04-revision", "p1", "shorter wavelengths"): ("shorter",),
++    ("physics-05-revision", "rule", "forces balance"): ("equal",),
++    ("physics-08-revision", "p1", "down toward the floor"): ("downward",),
++    ("technology-08-revision", "p1", "draws from the phone"): (
++        "from phone to pack",
++        "from the iphone 12 to the magsafe battery pack",
++        "iphone 12",
++    ),
++    ("biology-01-expansion", "rule", "mammals"): ("mammalia",),
++    ("biology-07-expansion", "rule", "father"): ("their father",),
++    ("chemistry-03-expansion", "rule", "one more than the row number"): (
++        "add row number to 1", "add 1 to the row number", "row number + 1",
++    ),
++    ("chemistry-07-expansion", "p2", "silvery gray"): ("silver",),
++    ("finance-01-expansion", "rule", "euro"): ("estonian euro",),
++    ("finance-08-expansion", "rule", "it extends through the second link"): ("yes",),
++    ("finance-09-expansion", "rule", "mutual rivalry"): (
++        "lira challenge creates a reciprocal relationship",
++    ),
++    ("geography-03-expansion", "rule", "keep right"): ("right", "right side", "right lane"),
++    ("geography-09-expansion", "rule", "list the first country in return"): ("symmetrically",),
++    ("geography-10-expansion", "rule", "it drains into that sea"): (
++        "it flows into the sea",
++        "it flows to the sea",
++    ),
++    ("history-01-expansion", "rule", "defeat"): ("lost", "all gull alliance countries lost"),
++    ("history-06-expansion", "rule", "issuer's realm"): ("issuer country",),
++    ("history-07-expansion", "rule", "host city's country"): ("host nation",),
++    ("literature-04-expansion", "rule", "chitin fibers"): ("chitin",),
++    ("mathematics-02-expansion", "rule", "triangle"): ("triangles", "triangular"),
++    ("people-07-expansion", "rule", "country containing the birth city"): ("composer's country of birth",),
++    ("people-08-expansion", "rule", "nominating them"): ("nominate", "nominating"),
++    ("people-06-expansion", "p2", "daughter"): ("she is the daughter of king farel",),
++    ("technology-06-expansion", "rule", "file type's registered program"): (
++        "it uses the default program associated with the file type",
++    ),
++    ("technology-09-expansion", "rule", "it cannot send over nuro either"): (
++        "pavo blocks nuro in the opposite direction",
++    ),
++}
++
++
++def match_target(rid, arm, question, fmt, audit):
++    if audit.get("label") == "POST_EDIT":
++        return "reviewed"
++    text = (audit.get("response") or "").strip()
++    if not text:
++        return None
++    target = normalize(question["new_answer"])
++    if fmt == "choice":
++        options = question["options"]
++        bare = re.fullmatch(r"(?:option\s+)?\(?([a-e])\)?[.)]?", text, re.I)
++        if bare:
++            text = options["ABCDE".index(bare[1].upper())]
++            return "letter" if normalize(text) == target else None
++        # Match the grader's precedence for a conflicting letter and explicit text.
++        text = re.sub(r"^(?:option\s+)?\(?[a-e]\)?[.):]\s+", "", text, flags=re.I)
++    value = normalize(text)
++    if value == target:
++        return "text"
++    if target == value + " degrees" and value.isdigit():
++        return "degrees"
++    if fmt == "open" and value in EQUIVALENTS.get((rid, arm, target), ()):
++        return "equivalent"
++    return None
++
++
++def pre_edit(record, edit, fmt, queries, model):
++    """Use both wordings for one model and evaluation format, independently of edit format."""
++    q = edit["direct"] if fmt == "choice" else edit["direct"].get("open")
++    hits, original, missing = {}, [], []
++    for kind in ("direct", "paraphrase"):
++        row = queries.get(kind, {}).get("audit", {}).get(model)
++        if not q or not row or row.get("stale") or row.get("response") is None:
++            missing.append(kind)
++            continue
++        hit = match_target(record["id"], edit["key"], q, fmt, row)
++        if hit:
++            hits[kind] = hit
++        if row.get("score") == 1 and q["original_answer"] is not None:
++            original.append(kind)
++    state = "target" if hits else "missing" if missing else "original" if original else "other"
++    return dict(state=state, eligible=state in ("original", "other"), matches=hits, original=original)
++
++
++def primary_counts(observations):
++    """Input pairs are (pre_edit decision, raw post-edit direct score)."""
++    counts = defaultdict(
++        int, total=0, excluded_target=0, missing_audit=0, unscored=0, correct=0, scored=0
++    )
++    for decision, score in observations:
++        counts["total"] += 1
++        if not decision["eligible"]:
++            counts["excluded_target" if decision["state"] == "target" else "missing_audit"] += 1
++        elif score is None:
++            counts["unscored"] += 1
++        elif score in (0, 1):
++            counts["scored"] += 1
++            counts["correct"] += int(score)
++        else:
++            raise ValueError("Expected a binary direct score or None")
++    return dict(counts, accuracy=counts["correct"] / counts["scored"] if counts["scored"] else None)
++
++
++def annotate(record, saved):
++    """Attach derived flags separately from the raw score and verdict."""
++    for edit in record["interventions"]:
++        arm = saved.get("interventions", {}).get(edit["key"], {})
++        for fmt in ("choice", "open"):
++            queries = arm.get("formats", {}).get(fmt, {}).get("queries", {})
++            rows = [queries.get(k, {}).get("audit", {}) for k in ("direct", "paraphrase")]
++            for model in set().union(*rows):
++                decision = pre_edit(record, edit, fmt, queries, model)
++                for group in rows:
++                    if model in group:
++                        group[model]["pre_edit"] = decision
++
++
++def direct_results(queries, edit_format, eval_format):
++    direct = queries.get("direct", {})
++    legacy = direct.get("methods", {}) if edit_format == eval_format == "choice" else {}
++    methods = direct.get("methods_by_edit", {}).get(edit_format, legacy)
++    for method, models in methods.items():
++        for model, row in models.items():
++            after = row.get("after") or {}
++            label = (after.get("verdict") or {}).get("label")
++            score = after.get(
++                "score", int(label == "NEW") if label in ("NEW", "ORIGINAL", "OTHER", "NONE") else None
++            )
++            yield method, model, score
+diff --git a/experiments/dl_edit_best/dashboard.json b/experiments/dl_edit_best/dashboard.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..5d88aff92ec630ab095bae9506879f5b814a104e
+--- /dev/null
++++ b/experiments/dl_edit_best/dashboard.json
+@@ -0,0 +1,114 @@
++{
++ "name": "dl_edit_best",
++ "label": "DL Edit, tuned settings",
++ "description": "The full DL Edit Core 1 run (all 200 records, 490 edits, edited in multiple choice or open form) at the best setting each method reached in the DL Edit tuning (experiments/dl_edit_tuning/best.json). A comparison run: the default main runs in results/main/run_experiment are not touched. Launched by scripts/dl_edit_tuning.py full.",
++ "script": "../run_experiment/run_experiment.py",
++ "venv": "${PROJECT_ROOT}/venvs/easyedit_venv/bin/python",
++ "out_root": "${PROJECT_ROOT}/results/main/dl_edit_best_settings",
++ "queue": false,
++ "resources": {
++  "partition": "AAIL",
++  "gres": "gpu:1",
++  "cpus_per_task": 2,
++  "mem": "32G"
++ },
++ "run_name_always": [
++  "method",
++  "model"
++ ],
++ "fields": [
++  {
++   "name": "method",
++   "label": "Method",
++   "type": "string",
++   "default": "ft",
++   "sweepable": true,
++   "run_name_bare": true,
++   "options": [
++    {
++     "label": "FT-M",
++     "value": "ft"
++    },
++    {
++     "label": "LoRA",
++     "value": "lora"
++    },
++    {
++     "label": "LoCo",
++     "value": "loco"
++    },
++    {
++     "label": "ROME",
++     "value": "rome"
++    },
++    {
++     "label": "AlphaEdit",
++     "value": "alphaedit"
++    },
++    {
++     "label": "LTI",
++     "value": "lti"
++    }
++   ]
++  },
++  {
++   "name": "model",
++   "label": "Model",
++   "type": "string",
++   "default": "qwen3-4b",
++   "sweepable": true,
++   "run_name_bare": true,
++   "options": [
++    {
++     "label": "Qwen3-4B",
++     "value": "qwen3-4b",
++     "model_type": "chat",
++     "available": true
++    },
++    {
++     "label": "SmolLM3-3B",
++     "value": "smollm3-3b",
++     "model_type": "chat",
++     "available": true
++    },
++    {
++     "label": "Llama-3.1-8B-Instruct",
++     "value": "llama-3.1-8b-instruct",
++     "model_type": "chat",
++     "available": true
++    }
++   ]
++  },
++  {
++   "name": "data_path",
++   "label": "Dataset",
++   "type": "string",
++   "sweepable": false,
++   "default": "${PROJECT_ROOT}/datasets/SidReasoning1/records.json",
++   "note": "pinned: DL Edit Core 1"
++  },
++  {
++   "name": "ds_size",
++   "label": "Dataset size",
++   "type": "string",
++   "default": "full",
++   "sweepable": false,
++   "note": "every intervention of all 200 records"
++  },
++  {
++   "name": "edit_mode",
++   "label": "Edit mode",
++   "type": "string",
++   "default": "single",
++   "sweepable": false,
++   "note": "one edit at a time, weights restored after each"
++  },
++  {
++   "name": "evaluation_modes",
++   "label": "Evaluation",
++   "type": "string",
++   "default": "original",
++   "sweepable": false
++  }
++ ]
++}
+diff --git a/experiments/dl_edit_tuning/dashboard.json b/experiments/dl_edit_tuning/dashboard.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b526469d3ccf55802474ab48206ca358f3556ae8
+--- /dev/null
++++ b/experiments/dl_edit_tuning/dashboard.json
+@@ -0,0 +1,114 @@
++{
++ "name": "dl_edit_tuning",
++ "label": "DL Edit tuning",
++ "description": "Hyperparameter tuning on DL Edit Core 1: one setting changed at a time around the current main configuration, on the 18 tuning records (one scenario pair per rule subtype), edited and asked in multiple choice. Planned and scored by scripts/dl_edit_tuning.py.",
++ "script": "../run_experiment/run_experiment.py",
++ "venv": "${PROJECT_ROOT}/venvs/easyedit_venv/bin/python",
++ "out_root": "${PROJECT_ROOT}/results/investigations/dl_edit_tuning",
++ "queue": false,
++ "resources": {
++  "partition": "AAIL",
++  "gres": "gpu:1",
++  "cpus_per_task": 2,
++  "mem": "32G"
++ },
++ "run_name_always": [
++  "method",
++  "model"
++ ],
++ "fields": [
++  {
++   "name": "method",
++   "label": "Method",
++   "type": "string",
++   "default": "ft",
++   "sweepable": true,
++   "run_name_bare": true,
++   "options": [
++    {
++     "label": "FT-M",
++     "value": "ft"
++    },
++    {
++     "label": "LoRA",
++     "value": "lora"
++    },
++    {
++     "label": "LoCo",
++     "value": "loco"
++    },
++    {
++     "label": "ROME",
++     "value": "rome"
++    },
++    {
++     "label": "AlphaEdit",
++     "value": "alphaedit"
++    },
++    {
++     "label": "LTI",
++     "value": "lti"
++    }
++   ]
++  },
++  {
++   "name": "model",
++   "label": "Model",
++   "type": "string",
++   "default": "qwen3-4b",
++   "sweepable": true,
++   "run_name_bare": true,
++   "options": [
++    {
++     "label": "Qwen3-4B",
++     "value": "qwen3-4b",
++     "model_type": "chat",
++     "available": true
++    },
++    {
++     "label": "SmolLM3-3B",
++     "value": "smollm3-3b",
++     "model_type": "chat",
++     "available": true
++    },
++    {
++     "label": "Llama-3.1-8B-Instruct",
++     "value": "llama-3.1-8b-instruct",
++     "model_type": "chat",
++     "available": true
++    }
++   ]
++  },
++  {
++   "name": "data_path",
++   "label": "Dataset",
++   "type": "string",
++   "sweepable": false,
++   "default": "${PROJECT_ROOT}/datasets/SidReasoning1/records.json",
++   "note": "pinned: DL Edit Core 1"
++  },
++  {
++   "name": "ds_size",
++   "label": "Dataset size",
++   "type": "string",
++   "default": "full",
++   "sweepable": false,
++   "note": "every intervention of the tuning records"
++  },
++  {
++   "name": "edit_mode",
++   "label": "Edit mode",
++   "type": "string",
++   "default": "single",
++   "sweepable": false,
++   "note": "one edit at a time, weights restored after each"
++  },
++  {
++   "name": "evaluation_modes",
++   "label": "Evaluation",
++   "type": "string",
++   "default": "original",
++   "sweepable": false
++  }
++ ]
++}
+diff --git a/experiments/dl_edit_tuning/subset.json b/experiments/dl_edit_tuning/subset.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..53979b9db29e5bb01982c2826f7eb733a0a86ace
+--- /dev/null
++++ b/experiments/dl_edit_tuning/subset.json
+@@ -0,0 +1,25 @@
++{
++ "about": "DL Edit Core 1 tuning records: one scenario pair (its revision and its expansion record) per rule subtype, each from a different topic. Nine subtypes, so 18 records and 42 interventions; people is the topic left out. These records are tuning data: report main results with and without them.",
++ "pairs": {
++  "subsumption": "biology-01",
++  "existential": "chemistry-02",
++  "universal": "geography-03",
++  "equivalence": "history-05",
++  "chain": "technology-06",
++  "inverse": "literature-08",
++  "subproperty": "physics-10",
++  "symmetry": "mathematics-09",
++  "transitivity": "finance-08"
++ },
++ "records": [
++  "biology-01-revision", "biology-01-expansion",
++  "chemistry-02-revision", "chemistry-02-expansion",
++  "geography-03-revision", "geography-03-expansion",
++  "history-05-revision", "history-05-expansion",
++  "technology-06-revision", "technology-06-expansion",
++  "literature-08-revision", "literature-08-expansion",
++  "physics-10-revision", "physics-10-expansion",
++  "mathematics-09-revision", "mathematics-09-expansion",
++  "finance-08-revision", "finance-08-expansion"
++ ]
++}
